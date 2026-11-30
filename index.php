@@ -18,7 +18,7 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
     <meta name="description" content="My Career Dream helps Kenyan learners discover careers, choose subject combinations and build a shareable career profile.">
     <title>My Career Dream | My Future, My Choice, My Journey</title>
     <link rel="stylesheet" href="style.css?v=33">
-    <link rel="stylesheet" href="home.css?v=30">
+    <link rel="stylesheet" href="home.css?v=31">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 
@@ -66,54 +66,67 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
     <main class="landing-main">
         <section class="module-section">
             <div class="section-heading">
-                <p class="guide-eyebrow">System modules</p>
-                <h2>Everything you need to plan your future</h2>
-                <p>Explore the tools that help learners, parents and teachers make informed career choices.</p>
+                <p class="guide-eyebrow">Your journey</p>
+                <h2>Your path, step by step</h2>
+                <p>Follow the steps from first exploration to your final career choice.</p>
             </div>
             <div class="module-grid">
-                <div class="module-card">
-                    <span class="module-icon">&#128218;</span>
-                    <h3>Career Guides</h3>
-                    <p>Read duties, subjects, skills, training and institutions for every career.</p>
-                </div>
-                <div class="module-card">
-                    <span class="module-icon">&#128203;</span>
-                    <h3>Subject Combinations</h3>
-                    <p>Browse <?= $combinationCount ?> combinations across STEM, Social Sciences and Arts &amp; Sports Science.</p>
-                </div>
-                <div class="module-card">
+                <a class="module-card" href="career-toolkit.php">
+                    <span class="module-step">STEP 1</span>
                     <span class="module-icon">&#128214;</span>
-                    <h3>Career Toolkit</h3>
-                    <p>Follow the 11 guidance steps from early learning to career assessment.</p>
-                </div>
-                <div class="module-card">
-                    <span class="module-icon">&#127919;</span>
-                    <h3>Create Profile</h3>
-                    <p>Build your career profile and generate a shareable digital career card.</p>
-                </div>
-                <div class="module-card">
+                    <h3>Explore the toolkit</h3>
+                    <p>Start with the 11 guidance steps, from early learning to career assessment.</p>
+                </a>
+                <a class="module-card" href="quest.php">
+                    <span class="module-step">STEP 2</span>
+                    <span class="module-icon">&#127918;</span>
+                    <h3>Play Career Quest</h3>
+                    <p>Unlock real subject combinations in a timed game — your choices reveal your direction.</p>
+                </a>
+                <a class="module-card" href="quiz.php">
+                    <span class="module-step">STEP 3</span>
                     <span class="module-icon">&#10067;</span>
-                    <h3>Career Quiz</h3>
-                    <p>Discover careers that match your interests and strengths.</p>
-                </div>
-                <div class="module-card">
+                    <h3>Take the career quiz</h3>
+                    <p>Answer five short questions to discover careers that match your interests.</p>
+                </a>
+                <a class="module-card" href="careers.php">
+                    <span class="module-step">STEP 4</span>
+                    <span class="module-icon">&#128218;</span>
+                    <h3>Read career guides</h3>
+                    <p>See duties, subjects, skills, training, pay and institutions for every career.</p>
+                </a>
+                <a class="module-card" href="subject-combinations.php">
+                    <span class="module-step">STEP 5</span>
+                    <span class="module-icon">&#128203;</span>
+                    <h3>Choose combinations</h3>
+                    <p>Browse <?= $combinationCount ?> combinations across the three senior school pathways.</p>
+                </a>
+                <a class="module-card" href="career-map.php">
+                    <span class="module-step">STEP 6</span>
                     <span class="module-icon">&#128506;</span>
-                    <h3>Pathway Map</h3>
-                    <p>See how careers connect across the three senior school pathways.</p>
-                </div>
-                <div class="module-card">
+                    <h3>See the pathway map</h3>
+                    <p>Understand how subjects and careers connect across all three pathways.</p>
+                </a>
+                <a class="module-card" href="create.php">
+                    <span class="module-step">STEP 7</span>
+                    <span class="module-icon">&#127919;</span>
+                    <h3>Create your profile</h3>
+                    <p>Save your dream career and generate a shareable digital career card.</p>
+                </a>
+                <a class="module-card" href="schools.php">
+                    <span class="module-step">STEP 8</span>
                     <span class="module-icon">&#127979;</span>
-                    <h3>Schools &amp; Faculties</h3>
-                    <p>Browse schools, faculties and the programmes they offer.</p>
-                </div>
-                <div class="module-card">
+                    <h3>Find a school</h3>
+                    <p>Browse schools and faculties, and the programmes that lead to your career.</p>
+                </a>
+                <a class="module-card" href="support.php">
+                    <span class="module-step">STEP 9</span>
                     <span class="module-icon">&#128222;</span>
-                    <h3>Support &amp; Resources</h3>
-                    <p>FAQs, manuals, training videos and helpdesk contacts.</p>
-                </div>
+                    <h3>Get support</h3>
+                    <p>FAQs, manuals, training videos and helpdesk contacts whenever you need help.</p>
+                </a>
             </div>
         </section>
-
         <section class="impact-section">
             <div class="impact-grid">
                 <div>

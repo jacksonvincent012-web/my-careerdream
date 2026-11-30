@@ -461,3 +461,15 @@
         grid-template-columns: 1fr 1fr;
     }
 }
+
+.module-step {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #1E2E8A;
+    color: #ffffff !important;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
