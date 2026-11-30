@@ -95,7 +95,7 @@ $total = count($combined);
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Explore career guides for Kenyan learners: duties, required subjects, skills, training, institutions, salary ranges, and demand.">
     <title>Career Guides | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
     <link rel="stylesheet" href="hero.css?v=29">
     <link rel="stylesheet" href="showcase.css?v=8">
 <link rel="stylesheet" href="mobile.css?v=2">

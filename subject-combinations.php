@@ -43,7 +43,7 @@ $quickSubjects = [
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Explore subject combinations for the STEM, Social Sciences, and Arts & Sports Science pathways.">
     <title>Subject Combinations | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
     <link rel="stylesheet" href="toolkit.css?v=28">
     <link rel="stylesheet" href="combinations.css?v=28">
 <link rel="stylesheet" href="mobile.css?v=2">

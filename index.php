@@ -17,7 +17,7 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="My Career Dream helps Kenyan learners discover careers, choose subject combinations and build a shareable career profile.">
     <title>My Career Dream | My Future, My Choice, My Journey</title>
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
     <link rel="stylesheet" href="home.css?v=31">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
@@ -35,7 +35,7 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
                 <a href="subject-combinations.php">Combinations</a>
                 <a href="career-toolkit.php">Toolkit</a>
                 <a href="schools.php">Schools</a>
-                <a href="support.php">Support</a>
+                <a href="support.php">Support</a> <a href="help.php">Help</a>
             </nav>
             <div class="site-header-actions">
                 <a class="btn ghost" href="school/login.php">School Login</a>

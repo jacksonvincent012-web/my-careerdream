@@ -117,7 +117,7 @@ if (!$c) {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Career not found | My Career Dream</title>
-        <link rel="stylesheet" href="style.css?v=33">
+        <link rel="stylesheet" href="style.css?v=34">
     <link rel="stylesheet" href="mobile.css?v=2">
     </head>
 
@@ -171,7 +171,7 @@ if ($relatedSlugs) {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<?= e($c['summary']) ?>">
     <title><?= e($c['career_name']) ?> Career Guide | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
 </head>
 
 <body class="create-page guide-page">

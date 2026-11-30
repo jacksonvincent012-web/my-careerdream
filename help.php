@@ -1,0 +1,119 @@
+<?php
+header('Content-Type: text/html; charset=utf-8');
+require 'helper.php';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Simple step-by-step guide on how to use the My Career Dream website.">
+    <title>How to Use | My Career Dream</title>
+    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="home.css?v=31">
+    <link rel="stylesheet" href="mobile.css?v=2">
+</head>
+<body class="create-page guide-page">
+    <header class="top">
+        <h1>MY CAREER DREAM</h1>
+        <p>How to use this website</p>
+    </header>
+
+    <main class="guide-wrap">
+        <section class="guide-hero guide-hero--bold">
+            <p class="guide-eyebrow">Help &amp; guidelines</p>
+            <h2>How to use My Career Dream</h2>
+            <p class="guide-summary">
+                Follow these simple steps. You do not need any special skills — just click and read.
+            </p>
+            <div class="guide-quick">
+                <a class="guide-quick-pill" href="#quick">Quick start</a>
+                <a class="guide-quick-pill" href="#learner">For learners</a>
+                <a class="guide-quick-pill" href="#teacher">For teachers &amp; schools</a>
+                <a class="guide-quick-pill" href="#admin">For admins</a>
+                <a class="guide-quick-pill" href="#faq">FAQ</a>
+            </div>
+        </section>
+
+        <section id="quick" class="guide-section">
+            <h2>Quick start (4 steps)</h2>
+            <ol class="guide-steps-list">
+                <li><strong>Discover</strong> — Play <a href="quest.php">Career Quest</a> or take the <a href="quiz.php">career quiz</a>.</li>
+                <li><strong>Explore</strong> — Read <a href="careers.php">career guides</a> and <a href="subject-combinations.php">subject combinations</a>.</li>
+                <li><strong>Decide</strong> — <a href="create.php">Create your profile</a> and download your career card.</li>
+                <li><strong>Get help</strong> — Visit <a href="support.php">support</a> or call <a href="tel:+254726542434">0726542434</a>.</li>
+            </ol>
+        </section>
+
+        <section id="learner" class="guide-section">
+            <h2>For learners (step by step)</h2>
+            <h3 class="tk-sub">1. Create your career profile</h3>
+            <p>Go to <a href="create.php">Get Started</a>. Enter your name, grade, school, subjects and the career you dream about. Click <strong>Save</strong>.</p>
+            <h3 class="tk-sub">2. Get your career card</h3>
+            <p>After saving, your profile page shows a digital card with your name, career, and a QR code. Click <strong>Download card</strong> or <strong>Share on WhatsApp</strong>.</p>
+            <h3 class="tk-sub">3. Read career guides</h3>
+            <p>Open <a href="careers.php">Career Guides</a>. Click any career to read what the work involves, subjects needed, where to study in Kenya and typical pay.</p>
+            <h3 class="tk-sub">4. Choose subject combinations</h3>
+            <p>Open <a href="subject-combinations.php">Subject Combinations</a>. Pick a pathway (STEM, Social Sciences or Arts &amp; Sports Science) and browse combinations. Click a combination to see its careers and ask the advisor.</p>
+            <h3 class="tk-sub">5. Ask the career advisor</h3>
+            <p>On any combination page, scroll to <strong>Ask the career advisor</strong>. Type a question like "Tell me about Doctor" or click <strong>Rate my subjects</strong> to get career recommendations based on your grades.</p>
+            <h3 class="tk-sub">6. Play Career Quest</h3>
+            <p>Open <a href="quest.php">Career Quest</a>. Play the games to unlock combinations — your choices also feed the advisor.</p>
+            <h3 class="tk-sub">7. Use your phone</h3>
+            <p>Open <a href="mobile.php">Mobile page</a> for a QR code that opens the site on your phone.</p>
+        </section>
+
+        <section id="teacher" class="guide-section">
+            <h2>For teachers &amp; schools</h2>
+            <h3 class="tk-sub">1. Log in</h3>
+            <p>Open <a href="school/login.php">School login</a> (or <a href="admin/login.php">Admin login</a>) and sign in.</p>
+            <h3 class="tk-sub">2. View learners</h3>
+            <p>In the admin dashboard, open <strong>Learners</strong> to see profiles and combinations chosen.</p>
+            <h3 class="tk-sub">3. Print a report</h3>
+            <p>Click <strong>Print this report</strong> on the dashboard — it prints a clean paper copy (no menus).</p>
+            <h3 class="tk-sub">4. Support learners</h3>
+            <p>Use <a href="career-toolkit.php">Career Toolkit</a> and <a href="subject-combinations.php">Subject Combinations</a> to guide learners. The <a href="careers.php">career guides</a> give full details.</p>
+            <h3 class="tk-sub">5. Onboard your school</h3>
+            <p>Go to <a href="schools.php">Schools</a> and submit a request, or register at <a href="school/register.php">School register</a>.</p>
+        </section>
+
+        <section id="admin" class="guide-section">
+            <h2>For admins</h2>
+            <p>Sign in at <a href="admin/login.php">Admin login</a>. From the dashboard you can:</p>
+            <ul class="guide-list">
+                <li>View career profiles, today's submissions, schools and counties.</li>
+                <li>See bar graphs: most selected careers, pathways, students by grade, schools with enrolled students.</li>
+                <li>Manage learners, schools and school requests.</li>
+                <li>View analytics and audit logs, and export data.</li>
+                <li>Use <strong>Teacher tools</strong> to print a report and open quick links.</li>
+            </ul>
+            <p>Admin bypass works only on localhost/LAN for quick local testing.</p>
+        </section>
+
+        <section id="faq" class="guide-section">
+            <h2>Frequently asked questions</h2>
+            <div class="guide-faq">
+                <h4>Do I need to create an account?</h4>
+                <p>No. Learners can browse freely. You only create a profile if you want to save your dream career and get a card.</p>
+                <h4>Is it free?</h4>
+                <p>Yes — browsing, guides, toolkit, quiz, quest and combinations are all free.</p>
+                <h4>Can I use it on my phone?</h4>
+                <p>Yes. The site is mobile-friendly. Open <a href="mobile.php">Mobile page</a> for a QR code.</p>
+                <h4>How do I print a page?</h4>
+                <p>Press Ctrl+P (or Cmd+P). The print version removes menus and buttons automatically.</p>
+                <h4>Where is my data stored?</h4>
+                <p>In a secure database on the school/admin server. Admins can export it.</p>
+                <h4>Who do I contact for help?</h4>
+                <p>Call <a href="tel:+254726542434">0726542434</a> or email <a href="mailto:support@mycareerdream.co.ke">support@mycareerdream.co.ke</a>.</p>
+            </div>
+        </section>
+
+        <div class="guide-cta">
+            <a class="guide-btn guide-btn-primary" href="index.php">BACK TO HOME</a>
+            <a class="guide-btn guide-btn-outline" href="support.php">CONTACT SUPPORT</a>
+        </div>
+    </main>
+
+    <footer class="guide-footer">My Future. My Choice. My Journey.</footer>
+</body>
+</html>

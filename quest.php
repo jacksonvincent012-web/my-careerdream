@@ -32,7 +32,7 @@ $subjects = array_values($pool);
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Play Career Quest — a timed career challenge game for Kenyan learners.">
     <title>Career Quest | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
     <link rel="stylesheet" href="quest.css?v=4">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>

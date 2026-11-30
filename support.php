@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Support &amp; Resources | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
     <link rel="stylesheet" href="home.css?v=30">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
@@ -21,7 +21,7 @@
                 <a href="subject-combinations.php">Combinations</a>
                 <a href="career-toolkit.php">Toolkit</a>
                 <a href="schools.php">Schools</a>
-                <a href="support.php">Support</a>
+                <a href="support.php">Support</a> <a href="help.php">How to use</a>
             </nav>
             <div class="site-header-actions">
                 <a class="btn ghost" href="school/login.php">School Login</a>
@@ -119,7 +119,7 @@
                     <li><a href="careers.php">Career Guides</a></li>
                     <li><a href="subject-combinations.php">Subject Combinations</a></li>
                     <li><a href="career-toolkit.php">Career Toolkit</a></li>
-                    <li><a href="support.php">Support</a></li>
+                    <li><a href="support.php">Support</a> <a href="help.php">How to use</a></li>
                 </ul>
             </div>
             <div>
