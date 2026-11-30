@@ -66,64 +66,34 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
     <main class="landing-main">
         <section class="module-section">
             <div class="section-heading">
-                <p class="guide-eyebrow">Your journey</p>
-                <h2>Your path, step by step</h2>
-                <p>Follow the steps from first exploration to your final career choice.</p>
+                <p class="guide-eyebrow">How it works</p>
+                <h2>Just 4 simple steps</h2>
+                <p>From discovering your interests to holding your career card.</p>
             </div>
             <div class="module-grid">
-                <a class="module-card" href="career-toolkit.php">
-                    <span class="module-step">STEP 1</span>
-                    <span class="module-icon">&#128214;</span>
-                    <h3>Explore the toolkit</h3>
-                    <p>Start with the 11 guidance steps, from early learning to career assessment.</p>
-                </a>
-                <a class="module-card" href="quest.php">
-                    <span class="module-step">STEP 2</span>
-                    <span class="module-icon">&#127918;</span>
-                    <h3>Play Career Quest</h3>
-                    <p>Unlock real subject combinations in a timed game — your choices reveal your direction.</p>
-                </a>
                 <a class="module-card" href="quiz.php">
-                    <span class="module-step">STEP 3</span>
-                    <span class="module-icon">&#10067;</span>
-                    <h3>Take the career quiz</h3>
-                    <p>Answer five short questions to discover careers that match your interests.</p>
+                    <span class="module-step">STEP 1</span>
+                    <span class="module-icon">&#127918;</span>
+                    <h3>Discover</h3>
+                    <p>Play Career Quest or take the quiz to find careers that fit you.</p>
                 </a>
                 <a class="module-card" href="careers.php">
-                    <span class="module-step">STEP 4</span>
+                    <span class="module-step">STEP 2</span>
                     <span class="module-icon">&#128218;</span>
-                    <h3>Read career guides</h3>
-                    <p>See duties, subjects, skills, training, pay and institutions for every career.</p>
-                </a>
-                <a class="module-card" href="subject-combinations.php">
-                    <span class="module-step">STEP 5</span>
-                    <span class="module-icon">&#128203;</span>
-                    <h3>Choose combinations</h3>
-                    <p>Browse <?= $combinationCount ?> combinations across the three senior school pathways.</p>
-                </a>
-                <a class="module-card" href="career-map.php">
-                    <span class="module-step">STEP 6</span>
-                    <span class="module-icon">&#128506;</span>
-                    <h3>See the pathway map</h3>
-                    <p>Understand how subjects and careers connect across all three pathways.</p>
+                    <h3>Explore</h3>
+                    <p>Read career guides and see which subjects and combinations lead there.</p>
                 </a>
                 <a class="module-card" href="create.php">
-                    <span class="module-step">STEP 7</span>
+                    <span class="module-step">STEP 3</span>
                     <span class="module-icon">&#127919;</span>
-                    <h3>Create your profile</h3>
-                    <p>Save your dream career and generate a shareable digital career card.</p>
-                </a>
-                <a class="module-card" href="schools.php">
-                    <span class="module-step">STEP 8</span>
-                    <span class="module-icon">&#127979;</span>
-                    <h3>Find a school</h3>
-                    <p>Browse schools and faculties, and the programmes that lead to your career.</p>
+                    <h3>Decide</h3>
+                    <p>Pick your path, create your profile and download your career card.</p>
                 </a>
                 <a class="module-card" href="support.php">
-                    <span class="module-step">STEP 9</span>
+                    <span class="module-step">STEP 4</span>
                     <span class="module-icon">&#128222;</span>
-                    <h3>Get support</h3>
-                    <p>FAQs, manuals, training videos and helpdesk contacts whenever you need help.</p>
+                    <h3>Get help</h3>
+                    <p>Toolkit, schools, manuals and the help desk — whenever you need them.</p>
                 </a>
             </div>
         </section>
