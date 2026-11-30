@@ -33,7 +33,7 @@ $subjects = array_values($pool);
     <meta name="description" content="Play Career Quest — a timed career challenge game for Kenyan learners.">
     <title>Career Quest | My Career Dream</title>
     <link rel="stylesheet" href="style.css?v=33">
-    <link rel="stylesheet" href="quest.css?v=3">
+    <link rel="stylesheet" href="quest.css?v=4">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 <body class="create-page guide-page">
@@ -45,13 +45,13 @@ $subjects = array_values($pool);
     <main class="quest-shell">
         <section class="quest-head">
             <h2>🎮 Career Quest: Pathway Challenge</h2>
-            <p>3 worlds. 3 stages each. Timed questions, three lives, streak bonuses and a boss round. Play smart — your choices quietly build your career profile.</p>
+            <p>3 worlds. 3 stages each. Timed questions, three lives, streak bonuses — and a boss with 100 HP. Wrong answers heal it. Play smart: your choices quietly build your career profile.</p>
         </section>
 
         <!-- START SCREEN -->
         <section class="quest-card" id="screenStart">
             <h3>Choose your world</h3>
-            <p>Each world has a Combo Round, a Detective Round and a Boss Round. A wrong answer or a expired timer costs one life.</p>
+            <p>Each world has a Combo Round, a Detective Round and a Boss Round. Correct hits damage the boss; wrong answers or expired timers cost one life and heal it. Defeat the boss before its 12 questions run out.</p>
             <div class="world-grid" id="worldGrid"></div>
             <div class="quest-card" style="box-shadow:none;margin-top:16px">
                 <h3>🏆 Hall of Fame</h3>
@@ -68,6 +68,7 @@ $subjects = array_values($pool);
                 <div class="quest-hearts" id="hudHearts">♥♥♥</div>
             </div>
             <div class="quest-timebar"><i id="timeFill"></i></div>
+            <div class="quest-bossbar hidden" id="bossBar">👾 BOSS HP <div class="bar"><i id="bossFill"></i></div><span id="bossHpText">100</span></div>
             <div class="quest-stage" id="qStageLabel"></div>
             <div class="quest-question" id="qQuestion"></div>
             <div class="quest-options" id="qOptions"></div>
@@ -130,7 +131,11 @@ $subjects = array_values($pool);
             { q:'Which pathway includes Technical Studies as a track?', o:['STEM','Social Sciences','Arts & Sports Science'], a:'STEM' },
             { q:'Which pathway focuses on languages, commerce and human institutions?', o:['Social Sciences','STEM','Arts & Sports Science'], a:'Social Sciences' },
             { q:'Which pathway includes Music and Dance and Fine Arts?', o:['Arts & Sports Science','STEM','Social Sciences'], a:'Arts & Sports Science' },
-            { q:'How many elective subjects does a learner usually choose in senior school?', o:['3','1','5'], a:'3' }
+            { q:'How many elective subjects does a learner usually choose in senior school?', o:['3','1','5'], a:'3' },
+            { q:'A learner wants Medicine and Engineering. Which pathway should they start in?', o:['STEM','Social Sciences','Arts & Sports Science'], a:'STEM' },
+            { q:'Which pathway would most likely lead to journalism and translation work?', o:['Social Sciences','STEM','Arts & Sports Science'], a:'Social Sciences' },
+            { q:'Which combination rule is correct?', o:['At least 2 electives from the chosen pathway','All 3 electives must come from one pathway','Electives do not matter'], a:'At least 2 electives from the chosen pathway' },
+            { q:'A career in film production and stage design sits mainly in which pathway?', o:['Arts & Sports Science','STEM','Social Sciences'], a:'Arts & Sports Science' }
         ];
 
         var session = null;
@@ -205,18 +210,67 @@ $subjects = array_values($pool);
             return { q: c.q, options: shuffle(c.o.slice()), answer: c.a, career: c.a, seconds: 20 };
         }
 
+        function twoStepChallenge(world) {
+            var keys = Object.keys(comboMap).filter(function (k) { return comboMap[k].pathway === world.key; });
+            var key = keys[Math.floor(Math.random() * keys.length)];
+            var combo = comboMap[key];
+            var correct = combo.subjects.split(',').map(function (s) { return s.trim(); });
+            var firstTwo = [correct[0], correct[1]];
+            var answer = correct.join(' | ');
+            var options = [answer];
+            var guard = 0;
+            while (options.length < 4 && guard < 200) {
+                guard++;
+                var fake = firstTwo.slice();
+                fake.push(subjectPool[Math.floor(Math.random() * subjectPool.length)]);
+                var fkey = fake.map(function (s) { return s.toLowerCase(); }).sort().join('|');
+                if (comboMap[fkey]) { continue; }
+                var text = fake.join(' | ');
+                if (options.indexOf(text) !== -1 || text.indexOf(firstTwo[0]) === -1 || text.indexOf(firstTwo[1]) === -1) { continue; }
+                options.push(text);
+            }
+            return {
+                q: 'A learner enjoys ' + firstTwo[0] + ' and ' + firstTwo[1] + '. Which real ' + world.name + ' combination includes both?',
+                options: shuffle(options), answer: answer, combo: combo, seconds: 8
+            };
+        }
+
+        function oddChallenge(world) {
+            var keys = Object.keys(comboMap).filter(function (k) { return comboMap[k].pathway === world.key; });
+            var key = keys[Math.floor(Math.random() * keys.length)];
+            var combo = comboMap[key];
+            var correct = combo.subjects.split(',').map(function (s) { return s.trim(); });
+            var extra = subjectPool[Math.floor(Math.random() * subjectPool.length)];
+            var guard = 0;
+            while (correct.map(function (s) { return s.toLowerCase(); }).indexOf(extra.toLowerCase()) !== -1 && guard < 100) {
+                extra = subjectPool[Math.floor(Math.random() * subjectPool.length)]; guard++;
+            }
+            return {
+                q: 'Three of these are a real ' + world.name + ' combination. Which one is the INTRUDER?',
+                options: shuffle(correct.concat([extra])), answer: extra, seconds: 6
+            };
+        }
+
         function bossChallenge(world) {
             var roll = Math.random();
-            if (roll < 0.4) { return comboChallenge(world); }
-            if (roll < 0.8) { return clueChallenge(world); }
-            var p = pathwayQuestions[Math.floor(Math.random() * pathwayQuestions.length)];
-            return { q: p.q, options: shuffle(p.o.slice()), answer: p.a, seconds: 12 };
+            var ch;
+            if (roll < 0.25) { ch = comboChallenge(world); }
+            else if (roll < 0.5) { ch = clueChallenge(world); }
+            else if (roll < 0.75) { ch = twoStepChallenge(world); }
+            else if (roll < 0.9) { ch = oddChallenge(world); }
+            else {
+                var p = pathwayQuestions[Math.floor(Math.random() * pathwayQuestions.length)];
+                ch = { q: p.q, options: shuffle(p.o.slice()), answer: p.a, seconds: 8 };
+            }
+            ch.seconds = session.bossRound > 8 ? 6 : 8;
+            return ch;
         }
 
         function startGame(world) {
             session = {
                 world: world, stage: 0, round: 0, lives: 3, score: 0, streak: 0,
-                challenge: null, answered: false, timer: null, timeLeft: 0, bossRound: 0
+                challenge: null, answered: false, timer: null, timeLeft: 0,
+                bossRound: 0, bossHp: 100, bossDefeated: false
             };
             $('screenStart').classList.add('hidden');
             $('screenEnd').classList.add('hidden');
@@ -232,7 +286,7 @@ $subjects = array_values($pool);
 
             if (session.stage === 0 && session.round >= 2) { session.stage = 1; session.round = 0; }
             if (session.stage === 1 && session.round >= 2) { session.stage = 2; session.round = 0; session.bossRound = 0; }
-            if (session.stage === 2 && session.bossRound >= 8) { finish(true); return; }
+            if (session.stage === 2 && session.bossRound >= 12) { finish(session.bossDefeated); return; }
 
             var ch;
             if (session.stage === 0) { ch = comboChallenge(session.world); }
@@ -243,10 +297,19 @@ $subjects = array_values($pool);
             session.answered = false;
             session.round++;
 
+            var bossBar = $('bossBar');
+            if (session.stage === 2) {
+                bossBar.classList.remove('hidden');
+                $('bossFill').style.width = Math.max(0, session.bossHp) + '%';
+                $('bossHpText').textContent = Math.max(0, session.bossHp) + ' HP';
+            } else {
+                bossBar.classList.add('hidden');
+            }
+
             $('hudWorld').textContent = session.world.name;
             $('hudStage').textContent = session.stage === 0 ? 'COMBO ROUND ' + session.round + '/2'
                 : session.stage === 1 ? 'DETECTIVE ROUND ' + session.round + '/2'
-                : 'BOSS ROUND ' + session.bossRound + '/8';
+                : 'BOSS ROUND ' + session.bossRound + '/12';
             $('qStageLabel').textContent = session.stage === 0 ? 'Round 1 of 3 · Combo Builder'
                 : session.stage === 1 ? 'Round 2 of 3 · Career Detective' : 'Final round · Boss';
             $('qQuestion').textContent = ch.q;
@@ -310,10 +373,30 @@ $subjects = array_values($pool);
                 persist();
                 feedback.textContent = 'Correct! +' + gain + ' points' + (multiplier > 1 ? ' (x' + multiplier + ' streak)' : '') + '. ' + ch.answer + '.';
                 badge('First Strike');
+                if (session.stage === 2) {
+                    var damage = 18 + Math.floor(Math.random() * 9);
+                    session.bossHp -= damage;
+                    if (session.bossHp <= 0) {
+                        session.bossHp = 0;
+                        session.bossDefeated = true;
+                        session.score += 500;
+                        feedback.textContent += ' BOSS DEFEATED! +500 bonus points!';
+                    } else {
+                        feedback.textContent += ' Boss takes ' + damage + ' damage!';
+                    }
+                }
             } else {
                 session.lives--;
                 session.streak = 0;
                 feedback.textContent = timedOut ? 'Time up! The answer was: ' + ch.answer : 'Wrong answer. The answer was: ' + ch.answer;
+                if (session.stage === 2) {
+                    session.bossHp = Math.min(100, session.bossHp + 10);
+                    feedback.textContent += ' The boss heals 10 HP.';
+                }
+            }
+            if (session.stage === 2) {
+                $('bossFill').style.width = Math.max(0, session.bossHp) + '%';
+                $('bossHpText').textContent = Math.max(0, session.bossHp) + ' HP';
             }
             updateHud();
             if (session.lives <= 0) { setTimeout(function () { finish(false); }, 900); return; }
@@ -342,7 +425,7 @@ $subjects = array_values($pool);
             if (completed) {
                 badge('World Cleared');
                 if (session.lives === 3) { badge('Flawless Victory'); }
-                if (session.stage === 2 && session.bossRound >= 8) { badge('Boss Slayer'); }
+                if (session.bossDefeated) { badge('Boss Slayer'); }
             }
             persist();
 
@@ -373,7 +456,9 @@ $subjects = array_values($pool);
             renderBoard();
         }
 
-        $('qNext').addEventListener('click', function () { nextChallenge(); });
+        $('qNext').addEventListener('click', function () {
+            if (session.bossDefeated) { finish(true); } else { nextChallenge(); }
+        });
         $('playAgain').addEventListener('click', function () { startGame(session.world); });
         $('backWorlds').addEventListener('click', function () {
             $('screenEnd').classList.add('hidden');
@@ -387,4 +472,5 @@ $subjects = array_values($pool);
     </script>
 </body>
 </html>
+
 
