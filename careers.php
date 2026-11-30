@@ -25,6 +25,7 @@ foreach ($pdo->query('SELECT career_id, career_name, slug, pathway, summary, sal
 }
 
 $toolkit = require __DIR__ . '/career_toolkit_data.php';
+require_once __DIR__ . '/toolkit_guide.php';
 $directorySources = [
     'stemLinkage' => 'STEM',
     'socialLinkage' => 'Social Sciences',
@@ -53,15 +54,16 @@ foreach ($directory as $name => $sources) {
     if (isset($seen[$key])) {
         continue;
     }
+    $generated = toolkitGuide($name);
     $combined[] = [
-        'type' => 'toolkit',
+        'type' => 'guide',
         'career_id' => null,
         'career_name' => $name,
         'slug' => null,
         'pathway' => $sources[0] ?? 'Toolkit',
-        'summary' => 'Career from the career guidance toolkit. See related subjects and combinations.',
-        'salary_range' => null,
-        'demand' => null,
+        'summary' => mb_substr($generated['description'] ?? ($generated['summary'] ?? 'Explore the ' . $name . ' career: subjects, training and job outlook in Kenya.'), 0, 150) . (mb_strlen($generated['description'] ?? '') > 150 ? '...' : ''),
+        'salary_range' => $generated['salary_range'] ?? null,
+        'demand' => $generated['demand'] ?? null,
     ];
     $seen[$key] = true;
 }
@@ -267,7 +269,7 @@ $total = count($combined);
                                     <div class="showcase-category">
                                         <?= $pathwayIcons[$pathway] ?? '' ?>
                                         <span><?= e($pathway) ?></span>
-                                        <span class="career-type-badge"><?= $c['type'] === 'guide' ? 'Full guide' : 'Toolkit career' ?></span>
+                                        <span class="career-type-badge">Full guide</span>
                                     </div>
                                 </div>
                             </a>
