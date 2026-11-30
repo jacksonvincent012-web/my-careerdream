@@ -1411,3 +1411,64 @@ a[href^="tel:"]:hover {
 	}
 }
 
+
+
+/* ===== Print: clean paper output for teachers ===== */
+@media print {
+	body {
+		background: #ffffff !important;
+		color: #1c2430 !important;
+		font-size: 12pt;
+	}
+	header.top,	nav,	footer,
+	.top,
+	.guide-footer,
+	.guide-nav,
+	.tk-jump,
+	.tk-filters,
+	.tk-quick,
+	.tk-callout,
+	.combo-steps,
+	.combo-anatomy,
+	.guide-note,
+	.guide-cta,
+	.hero-actions,
+	.tk-hero,
+	.hero-cta,
+	.guide-stats,
+	.no-print {
+		display: none !important;
+	}
+	.guide-wrap,
+	.wrap,
+	main,
+	.guide-section,
+	.guide-hero,
+	.guide-content,
+	.card,
+	.career-cards-section,
+	.career-card,
+	.profile-panel {
+		background: #ffffff !important;
+		color: #1c2430 !important;
+		box-shadow: none !important;
+		border: 1px solid #dbeafe !important;
+		break-inside: avoid;
+	}
+	.guide-wrap,
+	.wrap,
+	main,
+	.guide-section,
+	.guide-hero,
+	.guide-content,
+	.card,
+	.career-cards-section {
+		width: 100% !important;
+		max-width: 100% !important;
+		margin: 0 !important;
+	}
+	a {
+		color: #1e2e8a !important;
+		text-decoration: none !important;
+	}
+}

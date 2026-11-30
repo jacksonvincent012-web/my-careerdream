@@ -130,7 +130,7 @@ ksort($directory, SORT_NATURAL | SORT_FLAG_CASE);
 
     <title>Career Guidance Toolkit | My Career Dream</title>
 
-    <link rel="stylesheet" href="style.css?v=32">
+    <link rel="stylesheet" href="style.css?v=33">
 
     <link rel="stylesheet" href="toolkit.css?v=28">
 

@@ -45,7 +45,7 @@ foreach ($comboSets as $set) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Create My Career Profile</title>
-    <link rel="stylesheet" href="style.css?v=32">
+    <link rel="stylesheet" href="style.css?v=33">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 

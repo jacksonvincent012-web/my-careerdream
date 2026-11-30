@@ -17,7 +17,7 @@ if (!$school) {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>School not found | My Career Dream</title>
-        <link rel="stylesheet" href="style.css?v=32">
+        <link rel="stylesheet" href="style.css?v=33">
     <link rel="stylesheet" href="mobile.css?v=2">
     </head>
 
@@ -56,7 +56,7 @@ if (!empty($school['related'])) {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<?= e($school['description']) ?>">
     <title><?= e($school['name']) ?> | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=32">
+    <link rel="stylesheet" href="style.css?v=33">
 </head>
 
 <body class="create-page guide-page">
