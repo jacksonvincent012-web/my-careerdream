@@ -136,7 +136,7 @@ if ($combo) {
     <link rel="stylesheet" href="style.css?v=33">
     <link rel="stylesheet" href="toolkit.css?v=28">
     <link rel="stylesheet" href="combinations.css?v=28">
-    <link rel="stylesheet" href="chat.css?v=1">
+    <link rel="stylesheet" href="chat.css?v=2">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 
@@ -220,6 +220,22 @@ if ($combo) {
                 <button type="button" data-q="What does each subject involve?">Each subject</button>
                 <button type="button" data-q="Is this combination right for me?">Is it right for me?</button>
             </div>
+            <div class="advisor-assess" id="advisorAssess" hidden>
+                <p class="advisor-assess-title">How are you doing in these subjects?</p>
+                <div class="advisor-grades" id="advisorGrades"></div>
+                <p class="advisor-assess-title">What do you enjoy? (optional)</p>
+                <div class="advisor-suggest" id="advisorInterests">
+                    <button type="button" data-interest="Helping people">Helping people</button>
+                    <button type="button" data-interest="Working with numbers">Numbers</button>
+                    <button type="button" data-interest="Building">Building &amp; fixing</button>
+                    <button type="button" data-interest="Creating">Art &amp; music</button>
+                    <button type="button" data-interest="Outdoors">Outdoors</button>
+                    <button type="button" data-interest="Leading">Leading people</button>
+                    <button type="button" data-interest="Technology">Technology</button>
+                    <button type="button" data-interest="Languages">Languages</button>
+                </div>
+                <p style="margin:12px 0 0;"><button type="button" class="advisor-recommend" id="advisorRecommend">Show my best careers</button></p>
+            </div>
             <form class="advisor-input" id="advisorForm">
                 <label class="sr-only" for="advisorText">Your question about this combination</label>
                 <input id="advisorText" type="text" placeholder="Ask about this combination..." autocomplete="off" required>
@@ -240,8 +256,38 @@ if ($combo) {
         var form = document.getElementById('advisorForm');
         var input = document.getElementById('advisorText');
         var suggest = document.getElementById('advisorSuggest');
-        if (!log || !form || !input) { return; }
+        var assess = document.getElementById('advisorAssess');
+        var gradesBox = document.getElementById('advisorGrades');
+        var interestsBox = document.getElementById('advisorInterests');
+        var recommendBtn = document.getElementById('advisorRecommend');
+        if (!log || !form || !input || !gradesBox) { return; }
         var code = <?= json_encode($combo['code']) ?>;
+
+        var subjects = ['English', 'Kiswahili', 'Mathematics', 'Biology', 'Chemistry', 'Physics',
+            'Computer Studies', 'Business Studies', 'Geography', 'History & Citizenship',
+            'Fine Arts', 'Music & Dance', 'Agriculture', 'General Science', 'Literature in English',
+            'Fasihi ya Kiswahili'];
+        var levels = [['', 'Not rated'], ['A', 'Excellent (A)'], ['B', 'Good (B)'],
+            ['C', 'Average (C)'], ['D', 'Needs work (D)'], ['E', 'Weak (E)']];
+        var selectedInterests = {};
+
+        subjects.forEach(function (name) {
+            var row = document.createElement('div');
+            row.className = 'advisor-grade-row';
+            var label = document.createElement('label');
+            label.textContent = name;
+            var select = document.createElement('select');
+            select.setAttribute('data-subject', name);
+            levels.forEach(function (level) {
+                var option = document.createElement('option');
+                option.value = level[0];
+                option.textContent = level[1];
+                select.appendChild(option);
+            });
+            row.appendChild(label);
+            row.appendChild(select);
+            gradesBox.appendChild(row);
+        });
 
         function render(text, el) {
             var parts = String(text).split('**');
@@ -264,21 +310,15 @@ if ($combo) {
             log.scrollTop = log.scrollHeight;
         }
 
-        function ask(question) {
-            question = String(question || '').trim();
-            if (!question) { return; }
-            add(question, 'user');
+        function callAdvisor(fields, userText) {
+            if (userText) { add(userText, 'user'); }
             var typing = document.createElement('div');
             typing.className = 'advisor-msg bot advisor-typing';
             typing.textContent = 'Thinking...';
             log.appendChild(typing);
             log.scrollTop = log.scrollHeight;
-
-            var data = new FormData();
-            data.append('code', code);
-            data.append('message', question);
-
-            fetch('combo_advisor.php', { method: 'POST', body: data })
+            fields.append('code', code);
+            fetch('combo_advisor.php', { method: 'POST', body: fields })
                 .then(function (response) { return response.json(); })
                 .then(function (result) {
                     typing.remove();
@@ -290,15 +330,60 @@ if ($combo) {
                 });
         }
 
+        function ask(question) {
+            question = String(question || '').trim();
+            if (!question) { return; }
+            var data = new FormData();
+            data.append('message', question);
+            callAdvisor(data, question);
+        }
+
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.setAttribute('data-action', 'assess');
+        toggle.textContent = 'Rate my subjects';
+        suggest.insertBefore(toggle, suggest.firstChild);
+
+        suggest.addEventListener('click', function (event) {
+            var button = event.target.closest ? event.target.closest('button') : null;
+            if (!button) { return; }
+            if (button.getAttribute('data-action') === 'assess') {
+                assess.hidden = !assess.hidden;
+                return;
+            }
+            var question = button.getAttribute('data-q');
+            if (question) { ask(question); }
+        });
+
+        interestsBox.addEventListener('click', function (event) {
+            var button = event.target.closest ? event.target.closest('button[data-interest]') : null;
+            if (!button) { return; }
+            var value = button.getAttribute('data-interest');
+            if (selectedInterests[value]) {
+                delete selectedInterests[value];
+                button.classList.remove('is-on');
+            } else {
+                selectedInterests[value] = true;
+                button.classList.add('is-on');
+            }
+        });
+
+        recommendBtn.addEventListener('click', function () {
+            var grades = {};
+            Array.prototype.forEach.call(gradesBox.querySelectorAll('select'), function (select) {
+                if (select.value) { grades[select.getAttribute('data-subject')] = select.value; }
+            });
+            var data = new FormData();
+            data.append('intent', 'recommend');
+            data.append('grades', JSON.stringify(grades));
+            data.append('interests', Object.keys(selectedInterests).join(','));
+            callAdvisor(data, 'Here is my performance — please recommend the best career for me.');
+        });
+
         form.addEventListener('submit', function (event) {
             event.preventDefault();
             ask(input.value);
             input.value = '';
-        });
-
-        suggest.addEventListener('click', function (event) {
-            var button = event.target.closest ? event.target.closest('button[data-q]') : null;
-            if (button) { ask(button.getAttribute('data-q')); }
         });
     })();
     </script>

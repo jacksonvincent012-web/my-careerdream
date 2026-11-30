@@ -58,6 +58,180 @@ function findCareer(string $question, array $kb): ?array
     return $best;
 }
 
+function cnorm(string $value): string
+{
+    $value = mb_strtolower($value);
+    $value = str_replace('&', ' and ', $value);
+    $value = preg_replace('/[^a-z0-9]+/', ' ', $value);
+    $key = trim((string)$value);
+    $aliases = [
+        'maths' => 'mathematics', 'math' => 'mathematics',
+        'comp' => 'computer studies', 'computer' => 'computer studies', 'ict' => 'computer studies',
+        'bio' => 'biology', 'chem' => 'chemistry', 'phy' => 'physics',
+        'swahili' => 'kiswahili', 'history' => 'history and citizenship',
+        'citizenship' => 'history and citizenship', 'geog' => 'geography',
+        'science' => 'general science', 'agric' => 'agriculture',
+    ];
+    return $aliases[$key] ?? $key;
+}
+
+/** Split "Mathematics, Physics or Chemistry, English" into alternative groups. */
+function requiredGroups(string $text): array
+{
+    $groups = [];
+    foreach (preg_split('/\s*,\s*/', $text) as $part) {
+        $part = trim($part);
+        if ($part === '') {
+            continue;
+        }
+        $groups[] = array_map('cnorm', preg_split('/\s+or\s+/i', $part));
+    }
+    return $groups;
+}
+
+/** Extract performance from a free-text message like "I am good at Maths, weak in English". */
+function parsePerformance(string $question): array
+{
+    $q = mb_strtolower($question);
+    $grades = [];
+    $map = [
+        'excellent' => 'A', 'very good' => 'A', 'a ' => 'A',
+        'good' => 'B', 'b ' => 'B',
+        'average' => 'C', 'fair' => 'C', 'okay' => 'C', 'ok' => 'C', 'c ' => 'C',
+        'weak' => 'D', 'poor' => 'D', 'bad' => 'D', 'struggling' => 'D', 'd ' => 'D', 'e ' => 'D',
+    ];
+    // "good at maths, physics and english" / "weak in english"
+    foreach ($map as $word => $level) {
+        if (preg_match('/\b' . preg_quote(trim($word), '/') . '\b\s+(?:at|in)\s+([a-z&,\/ ]+?)(?:[.]|$| but |, while |, however )/', $q, $m)) {
+            $list = preg_split('/\s*,\s*|\s+and\s+|\s*\/\s*/', $m[1]);
+            foreach ($list as $subject) {
+                $key = cnorm($subject);
+                if ($key !== '') {
+                    $grades[$key] = $level;
+                }
+            }
+        }
+    }
+    // "my grades: maths A, physics B"
+    if (preg_match('/\b(?:grades?|marks?)\s*[:\-]?\s*(.+)$/', $q, $m)) {
+        foreach (preg_split('/\s*,\s*/', $m[1]) as $pair) {
+            if (preg_match('/^([a-z& ]+?)\s*[:= ]\s*([a-e])$/i', trim($pair), $pm)) {
+                $grades[cnorm($pm[1])] = strtoupper($pm[2]);
+            }
+        }
+    }
+    return $grades;
+}
+
+function recommendReply(array $kb, array $grades, array $interests): string
+{
+    $code = $kb['code'];
+    $strong = [];
+    $weak = [];
+    foreach ($grades as $key => $level) {
+        if ($level === 'A' || $level === 'B') {
+            $strong[] = ucwords($key);
+        } elseif ($level === 'D' || $level === 'E') {
+            $weak[] = ucwords($key);
+        }
+    }
+    $strongLine = $strong ? implode(', ', $strong) : 'no subject rated as strong yet';
+    $weakLine = $weak ? implode(', ', $weak) : 'none';
+
+    $candidates = [];
+    foreach ($kb['careers'] as $name) {
+        $candidates[mb_strtolower(trim($name))] = true;
+    }
+    foreach ($kb['careerInfo'] as $key => $info) {
+        $candidates[$key] = true;
+    }
+
+    $ranked = [];
+    foreach ($candidates as $key => $_) {
+        $name = $key;
+        $info = $kb['careerInfo'][$key] ?? null;
+        $groups = $info && $info['required_subjects'] ? requiredGroups($info['required_subjects']) : [];
+        $raw = 0;
+        foreach ($groups as $options) {
+            $best = 0;
+            foreach ($options as $option) {
+                $level = $grades[$option] ?? '';
+                if ($level === 'A' || $level === 'B') {
+                    $best = max($best, 3);
+                } elseif ($level === 'C') {
+                    $best = max($best, 1);
+                } elseif ($level === 'D' || $level === 'E') {
+                    $best = max($best, -2);
+                }
+            }
+            $raw += $best;
+        }
+        $base = $groups ? $raw / count($groups) : 0;
+        $fit = (int)round(($base + 2) / 5 * 10);
+        if ($info && $info['pathway'] === $kb['pathway']) {
+            $fit += 1;
+        }
+        if (in_array(mb_strtolower($name), array_map('mb_strtolower', $kb['careers']), true)) {
+            $fit += 1;
+        }
+        $haystack = mb_strtolower($name . ' ' . ($info['description'] ?? '') . ' ' . implode(' ', $info['skills'] ?? []));
+        foreach ($interests as $interest) {
+            if (mb_strpos($haystack, mb_strtolower($interest)) !== false) {
+                $fit += 1;
+            }
+        }
+        $ranked[] = [
+            'name' => $info['name'] ?? ucwords($name),
+            'fit' => max(1, min(10, $fit)),
+            'info' => $info,
+            'groups' => $groups,
+        ];
+    }
+    usort($ranked, fn($a, $b) => $b['fit'] <=> $a['fit']);
+    $top = array_slice($ranked, 0, 4);
+
+    $out = "**Your best-fit careers**\n\nBased on what you told me — strong in **$strongLine**, needs work in **$weakLine** — these careers fit you best:\n\n";
+    $lines = [];
+    foreach ($top as $i => $row) {
+        $info = $row['info'];
+        $line = ($i + 1) . ". **{$row['name']}** — match {$row['fit']}/10";
+        if ($info && !empty($info['summary'])) {
+            $line .= " — {$info['summary']}";
+        }
+        if ($info && !empty($info['salary_range'])) {
+            $line .= " · {$info['salary_range']}";
+        }
+        $lines[] = $line;
+    }
+    $out .= implode("\n", $lines) . "\n\n";
+
+    $best = $top[0];
+    $gaps = [];
+    foreach ($best['groups'] as $options) {
+        $hasStrong = false;
+        $any = false;
+        foreach ($options as $option) {
+            if (isset($grades[$option])) {
+                $any = true;
+            }
+            if (in_array($grades[$option] ?? '', ['A', 'B'], true)) {
+                $hasStrong = true;
+            }
+        }
+        if (!$hasStrong && $any) {
+            $gaps[] = implode(' or ', array_map('ucwords', $options));
+        }
+    }
+    if ($gaps) {
+        $out .= "**To strengthen your path to {$best['name']}:** focus on " . implode(', ', $gaps) . ". A stronger grade there raises your fit.\n\n";
+    }
+    if ($weak) {
+        $out .= "Your weaker areas ($weakLine) do not close doors — many careers accept alternative subject routes. Use the guides above to check each entry requirement.\n\n";
+    }
+    $out .= "**My advice:** shortlist the top 2 careers, read their full guides, then check that **$code** is offered at your school. Your interests and consistency matter as much as grades. Ask me “Tell me about {$best['name']}” for the full profile.";
+    return $out;
+}
+
 function advisorReply(array $kb, string $question): string
 {
     $q = mb_strtolower($question);
@@ -80,6 +254,12 @@ function advisorReply(array $kb, string $question): string
     // Capabilities
     if (preg_match('/\b(what can you do|help|capabilities|how do you work|who are you)\b/', $q)) {
         return "I can advise you on:\n\n• Every career linked to **$code**, with what the job involves\n• Required school subjects, training and universities\n• Typical pay and job demand in Kenya\n• What each of your subjects involves\n• Your pathway, track and how to choose\n• Your next steps\n\nTry: “Tell me about Doctor”, “Which careers pay most?”, or “Where can I study?”";
+    }
+
+    // Performance given in free text: "I am good at maths, weak in English"
+    $textGrades = parsePerformance($question);
+    if (count($textGrades) >= 1 && preg_match('/\b(good|excellent|weak|poor|average|fair|grades?|strong)\b/', $q)) {
+        return recommendReply($kb, $textGrades, []);
     }
 
     // Specific career profile
@@ -341,4 +521,23 @@ function advisorReply(array $kb, string $question): string
     return "For **$code** ($subjectLine): it is a **{$kb['pathway']}** combination under **{$kb['track']}**, linked to **$count career paths** including **" . joinList($careers, 8) . "**.\n\nI have full guides with duties, subjects, training, pay and demand. Ask me:\n• “Tell me about [career]”\n• “What does each subject involve?”\n• “Which careers pay most?”\n• “Where can I study?”\n• “Is it right for me?”";
 }
 
-echo json_encode(['reply' => advisorReply($kb, $question)], JSON_UNESCAPED_UNICODE);
+$intent = strtolower(trim((string)($_POST['intent'] ?? $_GET['intent'] ?? '')));
+if ($intent === 'recommend') {
+    $gradesRaw = (string)($_POST['grades'] ?? $_GET['grades'] ?? '{}');
+    $grades = json_decode($gradesRaw, true);
+    if (!is_array($grades)) { $grades = []; }
+    $normalized = [];
+    foreach ($grades as $subject => $level) {
+        $key = cnorm((string)$subject);
+        if ($key !== '' && in_array($level, ['A', 'B', 'C', 'D', 'E'], true)) {
+            $normalized[$key] = $level;
+        }
+    }
+    $interestsRaw = (string)($_POST['interests'] ?? $_GET['interests'] ?? '');
+    $interests = array_values(array_filter(array_map('trim', explode(',', $interestsRaw))));
+    $reply = count($normalized) ? recommendReply($kb, $normalized, $interests)
+        : 'Please rate at least one subject first, then I can recommend the best careers for you.';
+} else {
+    $reply = advisorReply($kb, $question);
+}
+echo json_encode(['reply' => $reply], JSON_UNESCAPED_UNICODE);
