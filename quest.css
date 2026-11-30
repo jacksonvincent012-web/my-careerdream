@@ -1,0 +1,262 @@
+/* Career Quest — game styles (black / white / blue) */
+
+.quest-shell {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 22px 16px 60px;
+}
+
+.quest-head {
+    background: linear-gradient(135deg, #1E2E8A, #2a4ab0);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.25);
+}
+
+.quest-head h2 {
+    margin: 0 0 6px;
+    font-size: 1.7rem;
+}
+
+.quest-head p {
+    margin: 0;
+    opacity: 0.92;
+}
+
+.quest-hud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.quest-hud div {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+}
+
+.quest-hud b {
+    font-size: 1.1rem;
+}
+
+.quest-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.quest-tabs button {
+    flex: 1;
+    min-width: 150px;
+    padding: 11px 12px;
+    border: 1px solid #1E2E8A;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1E2E8A;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.quest-tabs button.is-active {
+    background: #1E2E8A;
+    color: #ffffff;
+}
+
+.quest-panel {
+    display: none;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 30px rgba(30, 46, 138, 0.10);
+}
+
+.quest-panel.is-active {
+    display: block;
+}
+
+.quest-panel h3 {
+    margin: 0 0 6px;
+    color: #1E2E8A;
+}
+
+.quest-panel > p {
+    margin: 0 0 16px;
+    color: #4b5563;
+    font-size: 0.92rem;
+}
+
+.quest-slots {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.quest-slot {
+    flex: 1;
+    min-height: 58px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 8px;
+    border: 2px dashed #93c5fd;
+    border-radius: 12px;
+    background: #EFF6FF;
+    color: #1E2E8A;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.quest-slot.filled {
+    border-style: solid;
+    background: #1E2E8A;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.quest-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.quest-pool button {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1c2430;
+    font-size: 0.82rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.quest-pool button:hover {
+    border-color: #1E2E8A;
+    color: #1E2E8A;
+}
+
+.quest-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.quest-actions button {
+    flex: 1;
+    min-width: 130px;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: #1E2E8A;
+    color: #ffffff;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.quest-actions button.ghost {
+    background: #ffffff;
+    color: #1E2E8A;
+    border: 1px solid #1E2E8A;
+}
+
+.quest-result {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #EFF6FF;
+    border: 1px solid #dbeafe;
+    color: #1c2430;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.quest-result a {
+    color: #1E2E8A;
+    font-weight: 700;
+}
+
+.quest-question {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1c2430;
+    margin-bottom: 12px;
+}
+
+.quest-options {
+    display: grid;
+    gap: 8px;
+}
+
+.quest-options button {
+    text-align: left;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1c2430;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.quest-options button:hover {
+    border-color: #1E2E8A;
+}
+
+.quest-options button.correct {
+    background: #EFF6FF;
+    border-color: #1E2E8A;
+    color: #1E2E8A;
+    font-weight: 700;
+}
+
+.quest-options button.wrong {
+    border-color: #94a3b8;
+    color: #64748b;
+}
+
+.quest-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.quest-badges span {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #EFF6FF;
+    border: 1px solid #dbeafe;
+    color: #1E2E8A;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.quest-profile {
+    margin-top: 18px;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.quest-profile h3 {
+    margin-top: 0;
+    color: #1E2E8A;
+}
+
+@media (max-width: 600px) {
+    .quest-head h2 { font-size: 1.4rem; }
+    .quest-slots { flex-direction: column; }
+}
