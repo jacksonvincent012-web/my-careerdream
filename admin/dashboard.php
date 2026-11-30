@@ -56,6 +56,19 @@ include '_header.php'; ?>
         <?php endforeach; if (!$enrolledSchools) echo '<p class="hint">No profiles yet.</p>'; ?>
     </section>
 </div>
+
+<div class="two">
+    <section class="card">
+        <h3>Teacher tools</h3>
+        <p class="hint">Quick links and a clean print view for classroom use.</p>
+        <p><button type="button" class="btn" onclick="window.print()">Print this report</button></p>
+        <p class="hint">
+            <a class="lnk" href="../career-toolkit.php">Career toolkit</a> &middot;
+            <a class="lnk" href="../subject-combinations.php">Subject combinations</a> &middot;
+            <a class="lnk" href="../careers.php">Career guides</a>
+        </p>
+    </section>
+</div>
 </main>
 </body>
 
