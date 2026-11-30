@@ -136,6 +136,7 @@ if ($combo) {
     <link rel="stylesheet" href="style.css?v=33">
     <link rel="stylesheet" href="toolkit.css?v=28">
     <link rel="stylesheet" href="combinations.css?v=28">
+    <link rel="stylesheet" href="chat.css?v=1">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 
@@ -200,6 +201,30 @@ if ($combo) {
             </section>
 
 
+        <section class="advisor" id="advisor">
+            <div class="advisor-head">
+                <span class="advisor-avatar" aria-hidden="true">&#10022;</span>
+                <div>
+                    <h2>Ask the career advisor</h2>
+                    <p>Advice about <?= e($combo['code']) ?> &mdash; <?= e($combo['subjects']) ?></p>
+                </div>
+            </div>
+            <div class="advisor-body" id="advisorLog" aria-live="polite">
+                <div class="advisor-msg bot">Hi! I know everything about <strong><?= e($combo['code']) ?></strong>. Ask me about the careers it opens, each subject, or your next steps.</div>
+            </div>
+            <div class="advisor-suggest" id="advisorSuggest">
+                <button type="button" data-q="What careers can I pursue?">What careers can I pursue?</button>
+                <button type="button" data-q="Tell me about each subject">Tell me about each subject</button>
+                <button type="button" data-q="Is this combination right for me?">Is it right for me?</button>
+                <button type="button" data-q="What should I do next?">What should I do next?</button>
+                <button type="button" data-q="What careers need further study?">Further study</button>
+            </div>
+            <form class="advisor-input" id="advisorForm">
+                <label class="sr-only" for="advisorText">Your question about this combination</label>
+                <input id="advisorText" type="text" placeholder="Ask about this combination..." autocomplete="off" required>
+                <button type="submit">Send</button>
+            </form>
+        </section>
         <?php endif; ?>
 
         <div class="guide-cta">
@@ -208,6 +233,74 @@ if ($combo) {
     </main>
 
     <footer class="guide-footer">My Future. My Choice. My Journey.</footer>
+    <script>
+    (function () {
+        var log = document.getElementById('advisorLog');
+        var form = document.getElementById('advisorForm');
+        var input = document.getElementById('advisorText');
+        var suggest = document.getElementById('advisorSuggest');
+        if (!log || !form || !input) { return; }
+        var code = <?= json_encode($combo['code']) ?>;
+
+        function render(text, el) {
+            var parts = String(text).split('**');
+            parts.forEach(function (part, i) {
+                if (i % 2 === 1) {
+                    var strong = document.createElement('strong');
+                    strong.textContent = part;
+                    el.appendChild(strong);
+                } else {
+                    el.appendChild(document.createTextNode(part));
+                }
+            });
+        }
+
+        function add(text, who) {
+            var box = document.createElement('div');
+            box.className = 'advisor-msg ' + who;
+            render(text, box);
+            log.appendChild(box);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function ask(question) {
+            question = String(question || '').trim();
+            if (!question) { return; }
+            add(question, 'user');
+            var typing = document.createElement('div');
+            typing.className = 'advisor-msg bot advisor-typing';
+            typing.textContent = 'Thinking...';
+            log.appendChild(typing);
+            log.scrollTop = log.scrollHeight;
+
+            var data = new FormData();
+            data.append('code', code);
+            data.append('message', question);
+
+            fetch('combo_advisor.php', { method: 'POST', body: data })
+                .then(function (response) { return response.json(); })
+                .then(function (result) {
+                    typing.remove();
+                    add(result.reply || 'Sorry, I could not answer that.', 'bot');
+                })
+                .catch(function () {
+                    typing.remove();
+                    add('Sorry, I could not reach the advisor. Please try again.', 'bot');
+                });
+        }
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            ask(input.value);
+            input.value = '';
+        });
+
+        suggest.addEventListener('click', function (event) {
+            var button = event.target.closest ? event.target.closest('button[data-q]') : null;
+            if (button) { ask(button.getAttribute('data-q')); }
+        });
+    })();
+    </script>
 </body>
 
 </html>

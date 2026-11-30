@@ -1,0 +1,167 @@
+/* Career advisor chat widget */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.advisor {
+    margin-top: 26px;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(30, 46, 138, 0.10);
+}
+
+.advisor-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #1E2E8A, #2a4ab0);
+    color: #ffffff;
+}
+
+.advisor-avatar {
+    flex: 0 0 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 1.2rem;
+}
+
+.advisor-head h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.advisor-head p {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    opacity: 0.9;
+}
+
+.advisor-body {
+    max-height: 330px;
+    min-height: 90px;
+    overflow-y: auto;
+    padding: 16px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.advisor-msg {
+    max-width: 88%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.advisor-msg.bot {
+    align-self: flex-start;
+    background: #EFF6FF;
+    color: #1c2430;
+    border: 1px solid #dbeafe;
+    border-bottom-left-radius: 4px;
+}
+
+.advisor-msg.user {
+    align-self: flex-end;
+    background: #1E2E8A;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.advisor-msg strong {
+    color: #1E2E8A;
+}
+
+.advisor-msg.user strong {
+    color: #ffffff;
+}
+
+.advisor-typing {
+    opacity: 0.75;
+    font-style: italic;
+}
+
+.advisor-suggest {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px 0;
+    background: #ffffff;
+}
+
+.advisor-suggest button {
+    border: 1px solid #1E2E8A;
+    background: #ffffff;
+    color: #1E2E8A;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.advisor-suggest button:hover {
+    background: #1E2E8A;
+    color: #ffffff;
+}
+
+.advisor-input {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px 16px;
+    background: #ffffff;
+}
+
+.advisor-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-family: inherit;
+}
+
+.advisor-input input:focus {
+    outline: none;
+    border-color: #1E2E8A;
+}
+
+.advisor-input button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: #1E2E8A;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+@media (max-width: 600px) {
+    .advisor-msg { max-width: 95%; }
+    .advisor-input { flex-direction: column; }
+    .advisor-input button { width: 100%; }
+}
