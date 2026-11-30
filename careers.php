@@ -6,7 +6,7 @@ require 'helper.php';
 $q = trim((string)($_GET['q'] ?? ''));
 $pathway = trim((string)($_GET['pathway'] ?? ''));
 
-/* Combine the site's full guides with every career named in the KEMI toolkit. */
+/* Combine the site's full guides with every career named in the guidance toolkit. */
 $combined = [];
 $seen = [];
 
@@ -59,7 +59,7 @@ foreach ($directory as $name => $sources) {
         'career_name' => $name,
         'slug' => null,
         'pathway' => $sources[0] ?? 'Toolkit',
-        'summary' => 'Career from the KEMI guidance toolkit. See related subjects and combinations.',
+        'summary' => 'Career from the career guidance toolkit. See related subjects and combinations.',
         'salary_range' => null,
         'demand' => null,
     ];

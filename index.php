@@ -84,7 +84,7 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
                 <div class="module-card">
                     <span class="module-icon">&#128214;</span>
                     <h3>Career Toolkit</h3>
-                    <p>Follow the 11 KEMI guidance steps from early learning to career assessment.</p>
+                    <p>Follow the 11 guidance steps from early learning to career assessment.</p>
                 </div>
                 <div class="module-card">
                     <span class="module-icon">&#127919;</span>

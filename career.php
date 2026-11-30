@@ -25,7 +25,7 @@ if (!$c && ($name !== '' || $slug !== '')) {
     $c = $stmt->fetch();
 }
 
-/* Fallback: build a lightweight guide from the KEMI toolkit for any toolkit career. */
+/* Fallback: build a lightweight guide from the guidance toolkit for any toolkit career. */
 if (!$c) {
     $lookupName = $name !== '' ? $name : $slug;
     if ($lookupName !== '') {
@@ -81,7 +81,7 @@ if (!$c) {
                 'career_name' => $lookupName,
                 'slug' => null,
                 'pathway' => implode(', ', array_filter(array_keys($pathways))),
-                'summary' => 'Career from the KEMI guidance toolkit.',
+                'summary' => 'Career from the career guidance toolkit.',
                 'description' => null,
                 'required_subjects' => implode(', ', array_keys($subjects)),
                 'duties' => '',
@@ -207,7 +207,7 @@ if ($relatedSlugs) {
                 </div>
                 <div>
                     <b>Guide updated</b>
-                    <span><?= empty($c['_toolkit']) ? 'November 2026' : 'KEMI toolkit' ?></span>
+                    <span><?= empty($c['_toolkit']) ? 'November 2026' : 'Guidance toolkit' ?></span>
                 </div>
             </div>
         </section>

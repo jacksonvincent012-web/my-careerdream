@@ -1,7 +1,7 @@
 <?php header('Content-Type: text/html; charset=utf-8'); require 'db.php'; require 'helper.php';
 $schools = $pdo->query('SELECT school_id, school_name FROM schools ORDER BY school_name')->fetchAll();
 
-/* Careers and subjects come from both the site guides and the KEMI toolkit. */
+/* Careers and subjects come from both the site guides and the guidance toolkit. */
 $toolkit = require __DIR__ . '/career_toolkit_data.php';
 $careers = $pdo->query('SELECT career_name FROM careers ORDER BY career_name')->fetchAll(PDO::FETCH_COLUMN);
 foreach (['stemLinkage', 'socialLinkage', 'artsLinkage', 'compulsory', 'stemTracks', 'socialTracks', 'artsTracks'] as $group) {

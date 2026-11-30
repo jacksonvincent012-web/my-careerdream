@@ -1,6 +1,6 @@
 <?php
 /**
- * Content transcribed from the KEMI / Ministry of Education (Kenya)
+ * Content transcribed from the Ministry of Education (Kenya)
  * "Career Guidance Toolkit for Learners" brochure.
  * Kept as data so the guidance tables can be reused by other pages.
  */
@@ -9,7 +9,7 @@ return [
         'title' => 'Career Guidance Toolkit for Learners',
         'author' => 'Ministry of Education, Republic of Kenya',
         'partner' => 'The World Bank',
-        'url' => 'https://guidance.kemi.ac.ke',
+        'url' => 'https://www.education.go.ke',
     ],
 
     'steps' => [

@@ -177,7 +177,7 @@ if ($combo) {
 
             <section id="by-subject" class="guide-section">
                 <h2>What each subject can lead to</h2>
-                <p>These links come from the KEMI career guidance toolkit. Careers with a full guide on this site are linked.</p>
+                <p>These links come from the career guidance toolkit. Careers with a full guide on this site are linked.</p>
                 <?php foreach ($perSubject as $item): ?>
                     <div class="combo-detail-subject">
                         <h3><?= e($item['name']) ?></h3>
