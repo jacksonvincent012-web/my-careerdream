@@ -568,7 +568,7 @@ ksort($directory, SORT_NATURAL | SORT_FLAG_CASE);
 
                         <?php endif; ?>
 
-                        <small><?= e(implode(' ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ', array_unique($sources))) ?></small>
+                        <small><?= e(implode(', ', array_unique($sources))) ?></small>
 
                     </div>
 

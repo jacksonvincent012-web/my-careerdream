@@ -290,7 +290,7 @@ $openedViaLocalhost = in_array(
                 <?php if (count($lanIps) > 1): ?>
                     <p class="mob-alt">Other addresses to try if the first one fails:
                         <?php foreach (array_slice($lanIps, 1) as $i => $ip): ?>
-                            <?= $i ? ' ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ' : '' ?><a href="http://<?= $h($ip) ?><?= $h($portPart . $path) ?>/"><?= $h($ip) ?></a>
+                            <?= $i ? ' | ' : '' ?><a href="http://<?= $h($ip) ?><?= $h($portPart . $path) ?>/"><?= $h($ip) ?></a>
                         <?php endforeach; ?>
                     </p>
                 <?php endif; ?>

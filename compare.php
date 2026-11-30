@@ -22,7 +22,7 @@ $careerB = fetchCareer($pdo, $slugB);
 function guideText($text): string
 {
     $lines = guideLines($text);
-    return $lines ? implode('; ', $lines) : 'ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â';
+    return $lines ? implode('; ', $lines) : '-';
 }
 ?>
 <!DOCTYPE html>
