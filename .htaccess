@@ -1,0 +1,2 @@
+# Prevent Apache directory listings anywhere in the app
+Options -Indexes

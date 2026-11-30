@@ -1,0 +1,5 @@
+# Prevent Apache from showing a directory listing
+Options -Indexes
+
+# Serve index.php when the folder is requested
+DirectoryIndex index.php
