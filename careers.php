@@ -169,7 +169,7 @@ $total = count($combined);
                 </a>
             </div>
         </div>
-                <p class="guide-note">Student photos: Wikimedia Commons (CC BY-SA) and Pexels.</p>
+                <p class="guide-note">Career and learner photos: Wikimedia Commons (CC BY-SA) and Pexels.</p>
 
     </section>
 
@@ -255,7 +255,7 @@ $total = count($combined);
                         <?php foreach (array_values($careers) as $i => $c): ?>
                             <?php $pathway = (string)($c['pathway'] ?? ''); ?>
                             <?php $href = $c['slug'] ? 'career.php?slug=' . urlencode($c['slug']) : 'career.php?name=' . urlencode($c['career_name']); ?>
-                            <?php $img = studentImage($c['career_name']); ?>
+                            <?php $img = careerCardImage($c['career_name'], $c['slug']); ?>
                             <a class="showcase-card" href="<?= e($href) ?>">
                                 <div class="showcase-card-img">
                                     <img src="<?= e($img) ?>" alt="Kenyan learners at school" loading="lazy" width="400" height="220">

@@ -32,6 +32,51 @@ function guideChips($text): array
     return array_values(array_filter(array_map('trim', $parts), fn($v) => $v !== ''));
 }
 
+/** Career-resembling picture for a career card. Falls back to a learner photo. */
+function careerCardImage(string $careerName, ?string $slug = null): string
+{
+    if ($slug && is_file(__DIR__ . '/images/careers/' . $slug . '.jpg')) {
+        return 'images/careers/' . $slug . '.jpg';
+    }
+    $name = mb_strtolower($careerName);
+    $scenes = [
+        'writer' => ['copywriter', 'writer', 'author', 'editor', 'journalist', 'reporter', 'blogger', 'poet', 'scriptwriter', 'playwright', 'content creator', 'publisher', 'librarian', 'translator', 'interpreter', 'teacher', 'lecturer', 'professor', 'trainer'],
+        'computer' => ['software', 'developer', 'programmer', 'data', 'ict', 'computer', 'web', 'systems', 'network', 'cyber', 'game designer', 'database', 'analyst', 'technician'],
+        'music' => ['music', 'musician', 'singer', 'composer', 'dancer', 'choreographer', 'artist', 'painter', 'designer', 'actor', 'film', 'theatre', 'creative', 'photographer', 'animator'],
+        'farmer' => ['farmer', 'agricultur', 'agronomist', 'veterinary', 'horticulture', 'forestry', 'wildlife', 'environment', 'conservation', 'surveyor'],
+        'pilot' => ['pilot', 'aviation', 'flight', 'aircrew', 'cabin'],
+        'police' => ['police', 'security', 'firefighter', 'defence', 'military', 'prison'],
+        'driver' => ['driver', 'transport', 'logistics', 'pilot', 'shipping', 'maritime'],
+        'beauty' => ['beauty', 'hair', 'fashion', 'tailor', 'stylist', 'cosmetic'],
+    ];
+    $careerPhotos = [
+        'doctor' => ['doctor', 'physician', 'surgeon', 'medical', 'clinical', 'nurse', 'pharmacist', 'dentist', 'therapist', 'nutritionist', 'dietitian'],
+        'engineer' => ['engineer', 'architect', 'construction', 'civil', 'mechanical', 'electrical', 'structural', 'quantity surveyor', 'urban planner', 'site manager'],
+        'teacher' => ['teacher', 'education', 'tutor', 'guidance', 'counselor', 'counsellor', 'trainer'],
+        'accountant' => ['accountant', 'audit', 'bank', 'finance', 'economist', 'bookkeeper', 'tax'],
+        'lawyer' => ['lawyer', 'legal', 'judge', 'advocate', 'attorney', 'paralegal'],
+        'scientist' => ['scientist', 'research', 'chemistry', 'biology', 'physics', 'laboratory', 'lab', 'biochemist', 'microbiologist', 'geologist', 'meteorologist'],
+        'chef' => ['chef', 'cook', 'baker', 'catering', 'hotel', 'restaurant', 'barista'],
+        'athlete' => ['athlete', 'sports', 'coach', 'fitness', 'trainer', 'player', 'referee'],
+        'entrepreneur' => ['entrepreneur', 'business', 'manager', 'marketing', 'sales', 'admin', 'secretary', 'office'],
+        'electrician' => ['electrician', 'electricity', 'solar', 'plumber', 'mechanic', 'metal work', 'wood work', 'welding', 'carpenter'],
+        'artist' => ['artist', 'painter', 'sculptor', 'illustrator', 'designer', 'graphic'],
+        'journalist' => ['journalist', 'reporter', 'media', 'news', 'broadcast', 'presenter'],
+        'architect' => ['architect', 'interior', 'urban', 'landscape'],
+        'agricultural-officer' => ['agricultural', 'agriculture', 'farm', 'agronomist', 'extension'],
+    ];
+    $all = [];
+    foreach ($scenes as $image => $keywords) { $all['images/career-scenes/' . $image . '.jpg'] = $keywords; }
+    foreach ($careerPhotos as $image => $keywords) { $all['images/careers/' . $image . '.jpg'] = $keywords; }
+    foreach ($all as $path => $keywords) {
+        foreach ($keywords as $keyword) {
+            if (mb_strpos($name, $keyword) !== false && is_file(__DIR__ . '/' . $path)) {
+                return $path;
+            }
+        }
+    }
+    return studentImage($careerName);
+}
 /** Deterministic student/learner photo for career cards. */
 function studentImage(string $seed): string
 {
