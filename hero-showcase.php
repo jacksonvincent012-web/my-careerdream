@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Start your career and pursue your passion.">
     <title>Hero Showcase | My Career Dream</title>
-    <link rel="stylesheet" href="hero.css?v=28">
+    <link rel="stylesheet" href="hero.css?v=29">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 

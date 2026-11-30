@@ -7,7 +7,7 @@
 return [
     'source' => [
         'title' => 'Career Guidance Toolkit for Learners',
-        'author' => 'Ministry of Education, Republic of Kenya & KEMI',
+        'author' => 'Ministry of Education, Republic of Kenya',
         'partner' => 'The World Bank',
         'url' => 'https://guidance.kemi.ac.ke',
     ],
