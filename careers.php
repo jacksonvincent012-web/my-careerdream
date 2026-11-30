@@ -253,10 +253,10 @@ $total = count($combined);
                         <?php foreach (array_values($careers) as $i => $c): ?>
                             <?php $pathway = (string)($c['pathway'] ?? ''); ?>
                             <?php $href = $c['slug'] ? 'career.php?slug=' . urlencode($c['slug']) : 'career.php?name=' . urlencode($c['career_name']); ?>
-                            <?php $img = $c['slug'] ? careerImage($c['slug']) : 'career-icon.php?slug=' . urlencode($c['career_name']); ?>
+                            <?php $img = studentImage($c['career_name']); ?>
                             <a class="showcase-card" href="<?= e($href) ?>">
                                 <div class="showcase-card-img">
-                                    <img src="<?= e($img) ?>" alt="<?= e($c['career_name']) ?> career photo" loading="lazy" width="400" height="220">
+                                    <img src="<?= e($img) ?>" alt="Kenyan learners at school" loading="lazy" width="400" height="220">
                                 </div>
                                 <div class="showcase-card-body">
                                     <h2><?= e($c['career_name']) ?></h2>

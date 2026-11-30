@@ -232,6 +232,21 @@ function recommendReply(array $kb, array $grades, array $interests): string
     return $out;
 }
 
+function careerUrl(array $kb, string $name): string
+{
+    $key = mb_strtolower(trim($name));
+    $slug = $kb['careerInfo'][$key]['slug'] ?? null;
+    return $slug ? 'career.php?slug=' . urlencode($slug) : 'career.php?name=' . rawurlencode($name);
+}
+
+function addLink(string $label, string $url): void
+{
+    if (!isset($GLOBALS['advisorLinks'])) {
+        $GLOBALS['advisorLinks'] = [];
+    }
+    $GLOBALS['advisorLinks'][$url] = ['label' => $label, 'url' => $url];
+}
+
 function advisorReply(array $kb, string $question): string
 {
     $q = mb_strtolower($question);
@@ -540,4 +555,22 @@ if ($intent === 'recommend') {
 } else {
     $reply = advisorReply($kb, $question);
 }
-echo json_encode(['reply' => $reply], JSON_UNESCAPED_UNICODE);
+$GLOBALS['advisorLinks'] = [];
+$mentioned = 0;
+foreach ($kb['careers'] as $name) {
+    if ($mentioned >= 8) { break; }
+    if (mb_stripos($reply, $name) !== false) {
+        addLink($name, careerUrl($kb, $name));
+        $mentioned++;
+    }
+}
+foreach ($kb['careerInfo'] as $info) {
+    if ($mentioned >= 8) { break; }
+    $name = $info['name'];
+    if (mb_stripos($reply, $name) !== false) {
+        addLink($name, careerUrl($kb, $name));
+        $mentioned++;
+    }
+}
+addLink('View all combinations', 'subject-combinations.php');
+echo json_encode(['reply' => $reply, 'links' => array_values($GLOBALS['advisorLinks'])], JSON_UNESCAPED_UNICODE);

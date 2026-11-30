@@ -237,3 +237,26 @@
 @media (max-width: 600px) {
     .advisor-grades { grid-template-columns: 1fr; }
 }
+.advisor-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.advisor-links a {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #1E2E8A;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1E2E8A;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.advisor-links a:hover {
+    background: #1E2E8A;
+    color: #ffffff;
+}

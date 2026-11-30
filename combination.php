@@ -136,7 +136,7 @@ if ($combo) {
     <link rel="stylesheet" href="style.css?v=33">
     <link rel="stylesheet" href="toolkit.css?v=28">
     <link rel="stylesheet" href="combinations.css?v=28">
-    <link rel="stylesheet" href="chat.css?v=2">
+    <link rel="stylesheet" href="chat.css?v=3">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 
@@ -308,6 +308,7 @@ if ($combo) {
             render(text, box);
             log.appendChild(box);
             log.scrollTop = log.scrollHeight;
+            return box;
         }
 
         function callAdvisor(fields, userText) {
@@ -322,7 +323,18 @@ if ($combo) {
                 .then(function (response) { return response.json(); })
                 .then(function (result) {
                     typing.remove();
-                    add(result.reply || 'Sorry, I could not answer that.', 'bot');
+                    var box = add(result.reply || 'Sorry, I could not answer that.', 'bot');
+                    if (result.links && result.links.length && box) {
+                        var row = document.createElement('div');
+                        row.className = 'advisor-links';
+                        result.links.forEach(function (link) {
+                            var anchor = document.createElement('a');
+                            anchor.href = link.url;
+                            anchor.textContent = link.label;
+                            row.appendChild(anchor);
+                        });
+                        box.appendChild(row);
+                    }
                 })
                 .catch(function () {
                     typing.remove();

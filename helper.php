@@ -32,6 +32,21 @@ function guideChips($text): array
     return array_values(array_filter(array_map('trim', $parts), fn($v) => $v !== ''));
 }
 
+/** Deterministic student/learner photo for career cards. */
+function studentImage(string $seed): string
+{
+    $photos = [
+        'images/pexels-nairobi-35839372.jpg',
+        'images/pexels-kisii-35994427.jpg',
+        'images/pexels-ladiwayne-18449719.jpg',
+        'images/pexels-kishumundu-9223236.jpg',
+        'images/pexels-kenya-scouts-18283970.jpg',
+        'images/pexels-amos-getanda-244415932-12497062.jpg',
+        'images/pexels-kakamega-soccer-12311770.jpg',
+        'images/pexels-nairobi-athletics-9142229.jpg',
+    ];
+    return $photos[abs(crc32($seed)) % count($photos)];
+}
 function careerImage($slug): string
 {
     $slug = (string)$slug;
