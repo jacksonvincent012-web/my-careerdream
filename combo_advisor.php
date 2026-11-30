@@ -283,7 +283,7 @@ function advisorReply(array $kb, string $question): string
             if ($kb['trackStudy']) {
                 $out .= "Track focus ({$kb['track']}): {$kb['trackStudy']}\n\n";
             }
-            $out .= "This career is named in the career guidance toolkit. A full guide with duties, training and pay is not on this site yet — open a linked guide above for a career that has one.";
+            $out .= "A general guide with duties, skills, training, institutions and pay is available for this career. Click the career link above or open it from the career directory to read the full overview.";
             return $out;
         }
         $linkedText = $isLinked($name)

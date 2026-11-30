@@ -536,9 +536,9 @@ ksort($directory, SORT_NATURAL | SORT_FLAG_CASE);
 
             <p>
 
-                Every career named in the toolkit, in one searchable list. Careers with a full guide on this site
+                Every career named in the toolkit, in one searchable list. Click any career for a guide with
 
-                are linked to their guide.
+                subjects, training and job outlook.
 
             </p>
 
@@ -564,7 +564,7 @@ ksort($directory, SORT_NATURAL | SORT_FLAG_CASE);
 
                         <?php else: ?>
 
-                            <span><?= e($name) ?></span>
+                            <a href="career.php?name=<?= e(rawurlencode($name)) ?>"><?= e($name) ?> <span aria-hidden="true">&rarr;</span></a>
 
                         <?php endif; ?>
 

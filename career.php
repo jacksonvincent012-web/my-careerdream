@@ -18,9 +18,10 @@ $stmt = $pdo->prepare('SELECT * FROM careers WHERE slug = ?');
 $stmt->execute([$slug]);
 $c = $stmt->fetch();
 
-if (!$c && $slug !== '' && $name === '') {
+if (!$c && ($name !== '' || $slug !== '')) {
+    $lookup = $name !== '' ? $name : $slug;
     $stmt = $pdo->prepare('SELECT * FROM careers WHERE career_name = ?');
-    $stmt->execute([$slug]);
+    $stmt->execute([$lookup]);
     $c = $stmt->fetch();
 }
 
@@ -94,6 +95,14 @@ if (!$c) {
                 '_tracks' => array_keys($tracks),
                 '_combos' => $relatedCombos,
             ];
+
+            require_once __DIR__ . '/toolkit_guide.php';
+            $generated = toolkitGuide($lookupName);
+            foreach ($generated as $field => $value) {
+                if (strpos($field, '_') === 0 || empty($c[$field])) {
+                    $c[$field] = $value;
+                }
+            }
         }
     }
 }
@@ -180,11 +189,13 @@ if ($relatedSlugs) {
             <p class="guide-summary"><?= e($c['summary']) ?></p>
 
             <div class="guide-meta">
-                <?php if (empty($c['_toolkit'])): ?>
+                <?php if (!empty($c['salary_range'])): ?>
                     <div>
                         <b>Salary range</b>
                         <span><?= e($c['salary_range']) ?></span>
                     </div>
+                <?php endif; ?>
+                <?php if (!empty($c['demand'])): ?>
                     <div>
                         <b>Demand in Kenya</b>
                         <span><?= e($c['demand']) ?></span>
@@ -334,7 +345,8 @@ if ($relatedSlugs) {
         <?php if (!empty($c['_toolkit'])): ?>
             <section class="guide-section">
                 <h2>Where this career appears</h2>
-                <p>This career is named in the KEMI career guidance toolkit. It is reached through the following subjects:</p>
+                <p>This career is named in the career guidance toolkit. It is reached through the following subjects:</p>
+                <p class="hint">This guide is generated from the career guidance toolkit to give a general overview. Confirm exact entry requirements with the college or university you choose.</p>
                 <div class="guide-chips">
                     <?php foreach ($c['_subjects'] as $subject): ?>
                         <span class="skill-chip"><?= e($subject) ?></span>

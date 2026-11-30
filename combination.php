@@ -100,7 +100,7 @@ function tkCareerLinks(array $careers, array $guideMap): string
         if (isset($guideMap[$key])) {
             $html .= '<a class="tk-chip tk-chip-link" href="career.php?slug=' . e($guideMap[$key]) . '">' . e($career) . ' <span aria-hidden="true">&rarr;</span></a>';
         } else {
-            $html .= '<span class="tk-chip">' . e($career) . '</span>';
+            $html .= '<a class="tk-chip tk-chip-link" href="career.php?name=' . e(rawurlencode($career)) . '">' . e($career) . ' <span aria-hidden="true">&rarr;</span></a>';
         }
     }
     return $html . '</div>';
