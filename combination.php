@@ -214,10 +214,11 @@ if ($combo) {
             </div>
             <div class="advisor-suggest" id="advisorSuggest">
                 <button type="button" data-q="What careers can I pursue?">What careers can I pursue?</button>
-                <button type="button" data-q="Tell me about each subject">Tell me about each subject</button>
+                <button type="button" data-q="Tell me about a career">Tell me about a career</button>
+                <button type="button" data-q="Which careers pay most?">Which pay most?</button>
+                <button type="button" data-q="Where can I study?">Where can I study?</button>
+                <button type="button" data-q="What does each subject involve?">Each subject</button>
                 <button type="button" data-q="Is this combination right for me?">Is it right for me?</button>
-                <button type="button" data-q="What should I do next?">What should I do next?</button>
-                <button type="button" data-q="What careers need further study?">Further study</button>
             </div>
             <form class="advisor-input" id="advisorForm">
                 <label class="sr-only" for="advisorText">Your question about this combination</label>
