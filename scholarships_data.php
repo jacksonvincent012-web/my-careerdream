@@ -1,0 +1,68 @@
+<?php
+// Sample scholarships and bursaries for Kenyan learners.
+return [
+    [
+        'name' => 'HELB Student Loan',
+        'provider' => 'Higher Education Loans Board',
+        'level' => 'University / College',
+        'eligibility' => 'Kenyan students admitted to accredited universities and colleges.',
+        'deadline' => 'Varies by intake',
+        'url' => 'https://www.helb.co.ke',
+    ],
+    [
+        'name' => 'Equity Wings to Fly',
+        'provider' => 'Equity Group Foundation',
+        'level' => 'Secondary school',
+        'eligibility' => 'Bright, needy students transitioning to secondary school.',
+        'deadline' => 'Annual (check website)',
+        'url' => 'https://equitygroupfoundation.com/wings-to-fly/',
+    ],
+    [
+        'name' => 'KCB Foundation Scholarship',
+        'provider' => 'KCB Bank Kenya',
+        'level' => 'Secondary school',
+        'eligibility' => 'Needy students with strong academic performance.',
+        'deadline' => 'Annual (check website)',
+        'url' => 'https://kcbgroup.com/kcb-foundation/',
+    ],
+    [
+        'name' => 'Jomo Kenyatta Foundation Bursary',
+        'provider' => 'Jomo Kenyatta Foundation',
+        'level' => 'Secondary school',
+        'eligibility' => 'Needy students in public secondary schools.',
+        'deadline' => 'Annual (check website)',
+        'url' => 'https://www.jkf.co.ke',
+    ],
+    [
+        'name' => 'County Bursary Fund',
+        'provider' => 'County Governments',
+        'level' => 'Secondary / University',
+        'eligibility' => 'Residents of the county with financial need.',
+        'deadline' => 'Varies by county',
+        'url' => 'https://www.kenya.go.ke',
+    ],
+    [
+        'name' => 'Mastercard Foundation Scholars Program',
+        'provider' => 'Mastercard Foundation',
+        'level' => 'University',
+        'eligibility' => 'High-achieving, economically disadvantaged students.',
+        'deadline' => 'Annual (check website)',
+        'url' => 'https://mastercardfdn.org',
+    ],
+    [
+        'name' => 'DAAD Scholarship',
+        'provider' => 'German Academic Exchange Service',
+        'level' => 'Postgraduate',
+        'eligibility' => 'Kenyan graduates pursuing masters or PhD in Germany.',
+        'deadline' => 'Annual (check website)',
+        'url' => 'https://www.daad-kenya.org',
+    ],
+    [
+        'name' => 'Commonwealth Scholarship',
+        'provider' => 'Commonwealth Scholarship Commission',
+        'level' => 'Postgraduate',
+        'eligibility' => 'Kenyan citizens for study in the UK.',
+        'deadline' => 'Annual (check website)',
+        'url' => 'https://cscuk.fcdo.gov.uk',
+    ],
+];

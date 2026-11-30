@@ -1,0 +1,183 @@
+<?php header('Content-Type: text/html; charset=utf-8'); require 'db.php'; require 'helper.php';
+$schools = $pdo->query('SELECT school_id, school_name FROM schools ORDER BY school_name')->fetchAll();
+
+/* Careers and subjects come from both the site guides and the KEMI toolkit. */
+$toolkit = require __DIR__ . '/career_toolkit_data.php';
+$careers = $pdo->query('SELECT career_name FROM careers ORDER BY career_name')->fetchAll(PDO::FETCH_COLUMN);
+foreach (['stemLinkage', 'socialLinkage', 'artsLinkage', 'compulsory', 'stemTracks', 'socialTracks', 'artsTracks'] as $group) {
+    foreach ($toolkit[$group] as $row) {
+        foreach ($row['careers'] as $career) {
+            $careers[] = $career;
+        }
+    }
+}
+$careers = array_values(array_unique(array_map('trim', $careers)));
+sort($careers, SORT_NATURAL | SORT_FLAG_CASE);
+
+$subjects = ['Mathematics','English','Kiswahili','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts','Sports','Religious Education'];
+foreach (['stemLinkage', 'socialLinkage', 'artsLinkage'] as $group) {
+    foreach ($toolkit[$group] as $row) {
+        $subjects[] = $row['subject'];
+    }
+}
+$subjects = array_values(array_unique(array_map('trim', $subjects)));
+sort($subjects, SORT_NATURAL | SORT_FLAG_CASE);
+
+$skills = ['Communication','Leadership','Drawing','Singing','Dancing','Sports','Mathematics','Technology','Writing','Problem solving','Creativity','Working with people','Making things','Entrepreneurship','Caring for others'];
+
+/* Combination codes for the optional chooser. */
+$comboSets = [
+    require __DIR__ . '/stem_combinations_data.php',
+    require __DIR__ . '/social_sciences_combinations_data.php',
+    require __DIR__ . '/subject_combinations_data.php',
+];
+$combos = [];
+foreach ($comboSets as $set) {
+    foreach ($set['combinations'] as $row) {
+        $combos[] = $row;
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Create My Career Profile</title>
+    <link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="mobile.css?v=2">
+</head>
+
+
+
+<body class="create-page">
+    <header class="top">
+        <h1> MY CAREER DREAM</h1>
+        <p>My Future My Choice My Journey</p>
+    </header>
+
+    <form class="wrap" action="submit.php" method="post" enctype="multipart/form-data" id="dreamForm">
+        <input type="hidden" name="csrf" value="<?= csrfToken() ?>">
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off"><!-- honeypot -->
+
+        <section class="card">
+            <h2>A. About me</h2>
+            <label>Full name<input name="full_name" required maxlength="120"></label>
+            <label>Preferred name<input name="preferred_name" maxlength="60"></label>
+            <div class="row">
+                <label>Gender<select name="gender">
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Prefer not to say</option>
+                    </select></label>
+                <label>Age<input type="number" name="age" min="5" max="25"></label>
+            </div>
+            <label>Grade<select
+                    name="grade"><?php foreach (['Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'] as $g) { echo "<option>$g</option>"; } ?></select></label>
+            <label>School<select name="school_id">
+                    <option value=""> Select </option>
+                    <?php foreach ($schools as $s) { echo '<option value="'.$s['school_id'].'">'.e($s['school_name']).'</option>'; } ?>
+                    <option value="other">My school is not listed</option>
+                </select></label>
+            <label id="otherSchool" hidden>School name<input name="school_other" maxlength="150"></label>
+            <div class="row"><label>County<input name="county" maxlength="60" required></label><label>Sub-county<input
+                        name="subcounty" maxlength="60"></label></div>
+        </section>
+
+        <section class="card">
+            <h2>B. My picture </h2>
+            <p class="hint">Clear passport-style or school photo. JPG/PNG, max 5 MB.</p>
+            <input type="file" name="photo" id="photo" accept="image/jpeg,image/png" required>
+            <img id="preview" class="preview" alt="" hidden>
+        </section>
+
+        <section class="card">
+            <h2>C. My dream career </h2>
+            <label>What career do you dream of?<select name="career" id="career" required>
+                    <option value=""> Choose </option>
+                    <?php foreach ($careers as $c) { echo '<option>'.e($c).'</option>'; } ?>
+                    <option value="__other"> Other career</option>
+                </select></label>
+            <p class="hint">Not sure yet? <a href="careers.php" target="_blank" rel="noopener">Explore the career guides</a> or <a href="schools.php" target="_blank" rel="noopener">browse schools and faculties</a>.</p>
+            <label id="otherCareer" hidden>Type your career<input name="career_other" maxlength="100"></label>
+            <label>Why did you choose this career?
+                <textarea name="reason" rows="5" required minlength="20" maxlength="800"
+                    placeholder="Tell us what inspires you about this career."></textarea></label>
+        </section>
+
+        <section class="card">
+            <h2>D. Pathway, subjects and skills</h2>
+            <label>Pathway<select name="pathway">
+                    <option value="STEM">STEM</option>
+                    <option value="SOCIAL SCIENCES">Social Sciences</option>
+                    <option value="ARTS & SPORTS">Arts &amp; Sports</option>
+                    <option value="UNDECIDED">I'm not sure yet</option>
+                </select></label>
+            <p class="lbl">Subjects I enjoy</p>
+            <div class="chips">
+                <?php foreach ($subjects as $s) { echo '<label class="chip"><input type="checkbox" name="subjects[]" value="'.e($s).'"><span>'.e($s).'</span></label>'; } ?>
+            </div>
+            <p class="lbl">What I'm good at</p>
+            <div class="chips">
+                <?php foreach ($skills as $s) { echo '<label class="chip"><input type="checkbox" name="skills[]" value="'.e($s).'"><span>'.e($s).'</span></label>'; } ?>
+            </div>
+            <label>Who inspires me (optional)<input name="inspiration" maxlength="100"></label>
+            <label>Where do I see myself in 10 years?<textarea name="future" rows="3"
+                    maxlength="500"></textarea></label>
+            <label class="check"><input type="checkbox" name="wants_guidance" value="1"> I would like career
+                guidance</label>
+        </section>
+
+        <section class="card">
+            <h2>E. My subject combination</h2>
+            <p class="hint">Optional. If you already know the combination you want, enter its code below, or
+                <a href="subject-combinations.php" target="_blank" rel="noopener">browse all combinations</a>.
+                You can also <a href="career-toolkit.php" target="_blank" rel="noopener">read the guidance toolkit</a>.</p>
+            <label>Combination code<input list="comboCodes" name="combination_code" maxlength="10" placeholder="e.g. ST2007"></label>
+            <datalist id="comboCodes">
+                <?php foreach ($combos as $combo): ?>
+                    <option value="<?= e($combo['code']) ?>"><?= e($combo['subjects']) ?></option>
+                <?php endforeach; ?>
+            </datalist>
+        </section>
+
+        <section class="card consent">
+            <h2>F. Consent </h2>
+            <label class="check"><input type="checkbox" name="guardian_consent" value="1" required>
+                I am the parent/guardian or authorised school representative and give permission for this career profile
+                to be used for educational career guidance.</label>
+            <label class="check"><input type="checkbox" name="public_consent" value="1">
+                I give permission for this learner's career card (including photo) to be shared publicly.</label>
+        </section>
+
+        <button class="btn" type="submit"> CREATE MY CAREER PROFILE</button>
+    </form>
+    <script src="form.js"></script>
+    <script>
+    const backgrounds = [
+        "images/pexels-kisii-35994427.jpg",
+        "images/pexels-nairobi-athletics-9142229.jpg",
+        "images/pexels-nairobi-35839372.jpg",
+        "images/pexels-kishumundu-9223236.jpg",
+        "images/pexels-kenya-scouts-18283970.jpg"
+    ];
+
+    backgrounds.forEach(src => {
+        const img = new Image();
+        img.src = src;
+    });
+
+    let index = 0;
+
+    function rotateBackground() {
+        document.documentElement.style.setProperty('--bg-url', `url("${backgrounds[index]}")`);
+        index = (index + 1) % backgrounds.length;
+    }
+
+    rotateBackground();
+    setInterval(rotateBackground, 10000);
+    </script>
+</body>
+
+</html>

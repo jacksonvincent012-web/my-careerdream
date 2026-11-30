@@ -1,0 +1,21 @@
+# Local environment & secrets
+.env
+.env.*
+
+# Local database dumps
+*.sql
+
+# Personal learner uploads / generated photos
+uploads/
+
+# Local scratch / audit / probe pages
+_audit.php
+_probe.php
+*.log
+
+# Local generated screenshots / card renders
+*.jpeg
+*.png
+
+# XAMPP / local machine files
+xampp/

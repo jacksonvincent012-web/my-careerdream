@@ -1,0 +1,28 @@
+<?php
+// Pexels photo IDs for each career (free to use, attribution appreciated).
+return [
+    'accountant' => 5668877,
+    'nurse' => 31842730,
+    'teacher' => 8617971,
+    'engineer' => 37198880,
+    'doctor' => 38618414,
+    'lawyer' => 32892538,
+    'pilot' => 7375957,
+    'architect' => 9618110,
+    'ict-specialist' => 19805877,
+    'scientist' => 37407207,
+    'journalist' => 17942869,
+    'entrepreneur' => 34928339,
+    'artist' => 40253111,
+    'athlete' => 9142229,
+    'musician' => 9980257,
+    'chef' => 32224390,
+    'software-engineer' => 36898131,
+    'data-analyst' => 37828832,
+    'pharmacist' => 15114245,
+    'clinical-officer' => 32115962,
+    'agricultural-officer' => 37875706,
+    'electrician' => 17842832,
+    'quantity-surveyor' => 37148284,
+    'solar-technician' => 8853522,
+];

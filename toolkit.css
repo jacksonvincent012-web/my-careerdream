@@ -1,0 +1,345 @@
+/* Career Guidance Toolkit page styles */
+
+.tk-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 4px;
+}
+
+.tk-jump a {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.tk-jump a:hover {
+    background: #1E2E8A;
+    border-color: #1E2E8A;
+    color: #0f172a;
+}
+
+.tk-sub {
+    margin: 26px 0 10px !important;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e5e7eb;
+    color: var(--primary) !important;
+    font-size: 1.02rem !important;
+}
+
+.tk-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.tk-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: #fff;
+}
+
+.tk-table thead th {
+    padding: 11px 13px;
+    background: linear-gradient(135deg, #1E2E8A, #2a4ab0);
+    color: #fff;
+    text-align: left;
+    font-size: 0.76rem;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tk-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.tk-table tbody tr:hover {
+    background: #eff6ff;
+}
+
+.tk-table td,
+.tk-table tbody th {
+    padding: 11px 13px;
+    border-top: 1px solid #e5e7eb;
+    vertical-align: top;
+    line-height: 1.55;
+    color: #33443a;
+}
+
+.tk-table tbody th {
+    min-width: 140px;
+    color: #1a2f5a;
+    font-weight: 700;
+}
+
+.tk-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.tk-chip {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1a2f5a;
+    font-size: 0.77rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tk-pathways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+}
+
+.tk-pathway {
+    padding: 18px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #eff6ff, #fff);
+    border: 1px solid #bfdbfe;
+    border-top: 4px solid var(--primary);
+}
+
+.tk-pathway h3 {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.tk-pathway p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.tk-pathway-careers {
+    color: #1a2f5a;
+    font-weight: 600;
+}
+
+.tk-callout {
+    margin: 18px 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    font-size: 0.9rem;
+}
+
+.tk-callout strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #1e3a8a;
+}
+
+.tk-callout ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.tk-callout li {
+    margin: 4px 0;
+}
+
+.tk-callout-note p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.tk-filters {
+    margin: 16px 0 20px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+}
+
+.tk-filters input {
+    max-width: 480px;
+    margin: 0;
+}
+
+.tk-filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 6px;
+}
+
+.tk-filter-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid #b9d3c3;
+    background: #fff;
+    color: #1a2f5a;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tk-filter-btn:hover {
+    border-color: var(--primary);
+}
+
+.tk-filter-btn.is-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.tk-count {
+    display: inline-block;
+    margin-top: 4px;
+    color: #4c6255;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.tk-hidden {
+    display: none !important;
+}
+
+.tk-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.tk-directory-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    font-size: 0.88rem;
+}
+
+.tk-directory-item a {
+    color: #1a2f5a;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.tk-directory-item a:hover {
+    text-decoration: underline;
+}
+
+.tk-directory-item small {
+    display: block;
+    margin-top: 3px;
+    color: #6b7280;
+    font-size: 0.7rem;
+}
+
+.tk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tk-source-note {
+    margin-top: 8px !important;
+    color: #4b5563 !important;
+    font-size: 0.78rem !important;
+}
+
+@media (max-width: 800px) {
+    .tk-pathways {
+        grid-template-columns: 1fr;
+    }
+
+    .tk-directory {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.tk-image-banner {
+    margin: 0 0 24px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
+}
+
+.tk-image-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: cover;
+}
+
+.tk-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "copy image";
+    gap: 30px;
+    align-items: stretch;
+}
+
+.tk-hero-copy {
+    grid-area: copy;
+    position: relative;
+    z-index: 2;
+}
+
+.tk-hero .tk-image-banner {
+    grid-area: image;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
+}
+
+.tk-hero .tk-image-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .tk-hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "image";
+    }
+}
+
+@media (max-width: 600px) {
+    .guide-wrap {
+        padding: 14px 14px 40px;
+    }
+
+    .guide-hero,
+    .guide-section {
+        padding: 18px;
+    }
+
+    .tk-directory {
+        grid-template-columns: 1fr;
+    }
+
+    .tk-actions {
+        flex-direction: column;
+    }
+}

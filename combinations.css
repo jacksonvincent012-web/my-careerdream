@@ -1,0 +1,191 @@
+/* Subject combinations page styles */
+
+.combo-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 10px;
+}
+
+.combo-chip {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #b9d3c3;
+    background: #fff;
+    color: #1a2f5a;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.combo-chip:hover {
+    border-color: var(--primary);
+}
+
+.combo-chip.is-active {
+    background: #2a4ab0;
+    border-color: #2a4ab0;
+    color: #fff;
+}
+
+.combo-table {
+    min-width: 560px;
+}
+
+.combo-code {
+    white-space: nowrap;
+    color: #1a2f5a !important;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.combo-link {
+    color: #1a2f5a;
+    text-decoration: none;
+    border-bottom: 1px dashed #93c5fd;
+}
+
+.combo-link:hover {
+    color: #2a4ab0;
+    border-bottom-color: #2a4ab0;
+}
+
+.combo-view {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1a2f5a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.combo-view:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.combo-track {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.combo-track-arts {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+}
+
+.combo-track-sports {
+    background: #e4f0ff;
+    border: 1px solid #b9d6f5;
+    color: #174f87;
+}
+
+.combo-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 14px 0 20px;
+}
+
+.combo-step {
+    padding: 14px;
+    border-radius: 12px;
+    background: #123a63;
+    color: #fff;
+}
+
+.combo-step:nth-child(even) {
+    background: #1e73ad;
+}
+
+.combo-step b {
+    display: block;
+    margin-bottom: 6px;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+.combo-step strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+}
+
+.combo-step span {
+    display: block;
+    font-size: 0.78rem;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.combo-anatomy {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.combo-anatomy > div {
+    padding: 14px;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+.combo-anatomy b {
+    color: var(--primary);
+    font-size: 0.92rem;
+}
+
+.combo-anatomy p {
+    margin: 6px 0 0 !important;
+    font-size: 0.85rem;
+}
+
+.combo-detail-subject {
+    margin: 14px 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+}
+
+.combo-detail-subject h3 {
+    margin: 0 0 10px;
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.combo-detail-empty {
+    margin: 0;
+    color: #5c6f63;
+    font-size: 0.86rem;
+    font-style: italic;
+}
+
+.tk-chip-link {
+    color: #1a2f5a;
+    text-decoration: none;
+}
+
+.tk-chip-link:hover {
+    background: #dbeafe;
+    border-color: #9cc7ae;
+}
+
+@media (max-width: 600px) {
+    .combo-steps,
+    .combo-anatomy {
+        grid-template-columns: 1fr;
+    }
+}

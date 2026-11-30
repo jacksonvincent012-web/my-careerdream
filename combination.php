@@ -1,0 +1,213 @@
+<?php
+header('Content-Type: text/html; charset=utf-8');
+require 'db.php';
+require 'helper.php';
+
+$code = strtoupper(trim((string)($_GET['code'] ?? '')));
+
+$sets = [
+    'STEM' => require __DIR__ . '/stem_combinations_data.php',
+    'Social Sciences' => require __DIR__ . '/social_sciences_combinations_data.php',
+    'Arts & Sports Science' => require __DIR__ . '/subject_combinations_data.php',
+];
+
+$combo = null;
+foreach ($sets as $pathway => $set) {
+    foreach ($set['combinations'] as $row) {
+        if ($row['code'] === $code) {
+            $combo = $row + ['pathway' => $pathway];
+            break 2;
+        }
+    }
+}
+
+if (!$combo) {
+    http_response_code(404);
+}
+
+function tkNorm(string $value): string
+{
+    $value = mb_strtolower($value);
+    $value = str_replace(['&', 'ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“', 'ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â'], ' and ', $value);
+    $value = preg_replace('/[^a-z0-9]+/', ' ', $value);
+    return trim((string)$value);
+}
+
+$aliases = [
+    'wood work' => 'woodwork',
+    'metal work' => 'metalwork',
+    'marine and fisheries' => 'marine and fisheries technology',
+    'building and construction' => 'building construction',
+    'mandarine chinese' => 'mandarin chinese',
+    'sign language skills' => 'sign language sl',
+    'indigenous language' => 'indigenous languages',
+    'sports' => 'sports science',
+    'languages and literature' => 'language and literature',
+];
+
+function tkLookupKey(string $value, array $aliases): string
+{
+    $key = tkNorm($value);
+    return $aliases[$key] ?? $key;
+}
+
+/* Build subject -> careers map from the toolkit tables. */
+$toolkit = require __DIR__ . '/career_toolkit_data.php';
+$subjectCareers = [];
+$trackCareers = [];
+
+function tkAddCareers(array &$map, string $subjects, array $careers, array $aliases): void
+{
+    foreach (preg_split('/,|;/', $subjects) as $subject) {
+        $key = tkLookupKey(trim($subject), $aliases);
+        if ($key === '') {
+            continue;
+        }
+        foreach ($careers as $career) {
+            $map[$key][$career] = true;
+        }
+    }
+}
+
+foreach (['stemLinkage', 'socialLinkage', 'artsLinkage'] as $group) {
+    foreach ($toolkit[$group] as $row) {
+        tkAddCareers($subjectCareers, $row['subject'], $row['careers'], $aliases);
+    }
+}
+foreach ($toolkit['compulsory'] as $row) {
+    tkAddCareers($subjectCareers, $row['subject'], $row['careers'], $aliases);
+}
+foreach (['stemTracks', 'socialTracks', 'artsTracks'] as $group) {
+    foreach ($toolkit[$group] as $row) {
+        tkAddCareers($subjectCareers, $row['subjects'], $row['careers'], $aliases);
+        $trackCareers[tkLookupKey($row['track'], $aliases)] = $row['careers'];
+    }
+}
+
+/* Map live career guides so career names can link to their full guide. */
+$guideMap = [];
+foreach ($pdo->query('SELECT slug, career_name FROM careers') as $guide) {
+    $guideMap[mb_strtolower(trim($guide['career_name']))] = $guide['slug'];
+}
+
+function tkCareerLinks(array $careers, array $guideMap): string
+{
+    $careers = array_keys($careers);
+    sort($careers, SORT_NATURAL | SORT_FLAG_CASE);
+    $html = '<div class="tk-chips">';
+    foreach ($careers as $career) {
+        $key = mb_strtolower(trim($career));
+        if (isset($guideMap[$key])) {
+            $html .= '<a class="tk-chip tk-chip-link" href="career.php?slug=' . e($guideMap[$key]) . '">' . e($career) . ' <span aria-hidden="true">&rarr;</span></a>';
+        } else {
+            $html .= '<span class="tk-chip">' . e($career) . '</span>';
+        }
+    }
+    return $html . '</div>';
+}
+
+if ($combo) {
+    $subjects = array_values(array_filter(array_map('trim', explode(',', $combo['subjects']))));
+    $perSubject = [];
+    $allCareers = [];
+    foreach ($subjects as $subject) {
+        $careers = $subjectCareers[tkLookupKey($subject, $aliases)] ?? [];
+        $perSubject[] = ['name' => $subject, 'careers' => $careers];
+        foreach ($careers as $career => $_) {
+            $allCareers[$career] = true;
+        }
+    }
+    if (!$allCareers) {
+        $fallback = $trackCareers[tkLookupKey($combo['track'], $aliases)] ?? [];
+        foreach ($fallback as $career) {
+            $allCareers[$career] = true;
+        }
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Careers linked to a senior school subject combination.">
+    <title><?= $combo ? e($combo['code']) . ' Career Paths' : 'Combination not found' ?> | My Career Dream</title>
+    <link rel="stylesheet" href="style.css?v=31">
+    <link rel="stylesheet" href="toolkit.css?v=28">
+    <link rel="stylesheet" href="combinations.css?v=28">
+<link rel="stylesheet" href="mobile.css?v=2">
+</head>
+
+<body class="create-page guide-page">
+    <header class="top">
+        <h1>MY CAREER DREAM</h1>
+        <p>Combination career paths</p>
+    </header>
+
+    <main class="guide-wrap">
+        <?php if (!$combo): ?>
+            <section class="guide-hero guide-hero--bold">
+                <p class="guide-eyebrow">Not found</p>
+                <h2>That combination was not found.</h2>
+                <p class="guide-summary">Check the code and try again, or browse all available combinations.</p>
+                <div class="tk-actions" style="margin-top: 18px;">
+                    <a class="guide-btn guide-btn-primary" href="subject-combinations.php">BROWSE COMBINATIONS</a>
+                </div>
+            </section>
+        <?php else: ?>
+            <section class="guide-hero guide-hero--bold">
+                <p class="guide-eyebrow"><?= e($combo['pathway']) ?> &middot; <?= e($combo['track']) ?></p>
+                <h2><?= e($combo['code']) ?> career paths</h2>
+                <p class="guide-summary">Your combination: <strong><?= e($combo['subjects']) ?></strong></p>
+
+                <div class="guide-stats">
+                    <div><b><?= count($subjects) ?></b><span>Subjects</span></div>
+                    <div><b><?= count($allCareers) ?></b><span>Careers linked</span></div>
+                    <div><b><?= e($combo['code']) ?></b><span>Combination code</span></div>
+                </div>
+
+                <div class="tk-jump">
+                    <a href="#by-subject">Careers by subject</a>
+                    <a href="#all-careers">All career paths</a>
+                    <a href="subject-combinations.php">All combinations</a>
+                </div>
+            </section>
+
+            <section id="by-subject" class="guide-section">
+                <h2>What each subject can lead to</h2>
+                <p>These links come from the KEMI career guidance toolkit. Careers with a full guide on this site are linked.</p>
+                <?php foreach ($perSubject as $item): ?>
+                    <div class="combo-detail-subject">
+                        <h3><?= e($item['name']) ?></h3>
+                        <?php if ($item['careers']): ?>
+                            <?= tkCareerLinks($item['careers'], $guideMap) ?>
+                        <?php else: ?>
+                            <p class="combo-detail-empty">No direct career links listed for this subject in the toolkit. It still supports further study in related fields.</p>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+            </section>
+
+            <section id="all-careers" class="guide-section">
+                <h2>All career paths from this combination</h2>
+                <p>The careers below bring together every subject in <strong><?= e($combo['code']) ?></strong>.</p>
+                <?php if ($allCareers): ?>
+                    <?= tkCareerLinks($allCareers, $guideMap) ?>
+                <?php else: ?>
+                    <p class="combo-detail-empty">No career links were found for this combination. Explore the full career guides instead.</p>
+                <?php endif; ?>
+            </section>
+
+
+        <?php endif; ?>
+
+        <div class="guide-cta">
+            <a class="guide-btn guide-btn-primary" href="index.php">BACK TO HOME</a>
+        </div>
+    </main>
+
+    <footer class="guide-footer">My Future. My Choice. My Journey.</footer>
+</body>
+
+</html>

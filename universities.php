@@ -1,0 +1,68 @@
+<?php
+// Selected Kenyan universities and colleges for the public schools directory.
+return [
+    [
+        'name' => 'University of Nairobi',
+        'location' => 'Nairobi County',
+        'photo' => 'images/pexels-nairobi-35839372.jpg',
+        'photo_alt' => 'Kenyan learners working together at a table',
+        'description' => 'Kenya\'s oldest university, offering a wide range of programmes in sciences, arts, law, and medicine.',
+        'url' => 'https://www.uonbi.ac.ke',
+    ],
+    [
+        'name' => 'Kenyatta University',
+        'location' => 'Nairobi County',
+        'photo' => 'images/pexels-amos-getanda-244415932-12497062.jpg',
+        'photo_alt' => 'Kenyan graduate wearing a cap and gown',
+        'description' => 'A public university with strong programmes in education, health sciences, and technology.',
+        'url' => 'https://www.ku.ac.ke',
+    ],
+    [
+        'name' => 'Strathmore University',
+        'location' => 'Nairobi County',
+        'photo' => 'images/pexels-ladiwayne-18449719.jpg',
+        'photo_alt' => 'Kenyan learner smiling outside a school',
+        'description' => 'A private university known for business, IT, and law programmes with industry links.',
+        'url' => 'https://www.strathmore.edu',
+    ],
+    [
+        'name' => 'USIU-Africa',
+        'location' => 'Nairobi County',
+        'photo' => 'images/pexels-kenya-scouts-18283970.jpg',
+        'photo_alt' => 'Kenya Scouts standing in formation',
+        'description' => 'An international university offering programmes in business, science, technology, and the arts.',
+        'url' => 'https://www.usiu.ac.ke',
+    ],
+    [
+        'name' => 'JKUAT',
+        'location' => 'Juja, Kiambu County',
+        'photo' => 'images/pexels-kisii-35994427.jpg',
+        'photo_alt' => 'Kenyan learners walking to school',
+        'description' => 'A public university strong in engineering, agriculture, and applied sciences.',
+        'url' => 'https://www.jkuat.ac.ke',
+    ],
+    [
+        'name' => 'Moi University',
+        'location' => 'Eldoret, Uasin Gishu County',
+        'photo' => 'images/pexels-kishumundu-9223236.jpg',
+        'photo_alt' => 'Kenyan learners outside a school',
+        'description' => 'A public university with programmes in medicine, engineering, education, and the arts.',
+        'url' => 'https://www.mu.ac.ke',
+    ],
+    [
+        'name' => 'Technical University of Kenya',
+        'location' => 'Nairobi County',
+        'photo' => 'images/pexels-nairobi-athletics-9142229.jpg',
+        'photo_alt' => 'Athletes running on a track in Nairobi, Kenya',
+        'description' => 'A technical university focused on engineering, technology, and applied sciences.',
+        'url' => 'https://www.tuk.ac.ke',
+    ],
+    [
+        'name' => 'Kenya Medical Training College',
+        'location' => 'Nairobi County (campuses nationwide)',
+        'photo' => 'images/pexels-nairobi-35839372.jpg',
+        'photo_alt' => 'Kenyan learners working together at a table',
+        'description' => 'A college training health professionals in nursing, pharmacy, and clinical medicine.',
+        'url' => 'https://www.kmtc.ac.ke',
+    ],
+];

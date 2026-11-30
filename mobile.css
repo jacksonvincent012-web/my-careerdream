@@ -1,0 +1,486 @@
+/* ==========================================================================
+   mobile.css — final responsive polish layer
+   Loaded last on every page. Designed to fit 320px phones through tablets.
+   Palette is unchanged: black / white / blue only.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Baseline safety
+   -------------------------------------------------------------------------- */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* keep anchor targets clear of the sticky header */
+    scroll-padding-top: 96px;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+/* Long words, e-mails and URLs must never widen the layout. */
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+li,
+td,
+th,
+a,
+span,
+strong,
+em,
+small,
+b,
+code,
+figcaption {
+    overflow-wrap: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header + navigation
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+    .site-header-inner {
+        padding: 10px 14px;
+        gap: 10px;
+        row-gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    /* One swipeable row instead of three wrapped lines. */
+    .site-nav {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0 -14px;
+        padding: 2px 14px 4px;
+    }
+
+    .site-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .site-nav a {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.82rem;
+        white-space: nowrap;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+        background: rgba(147, 197, 253, 0.18);
+        color: #ffffff;
+    }
+}
+
+@media (max-width: 560px) {
+    .site-header-inner {
+        padding: 6px 12px;
+        gap: 8px;
+        row-gap: 6px;
+    }
+
+    .brand {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .brand-mark {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        font-size: 0.78rem;
+    }
+
+    .brand-name {
+        max-width: 80px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.72rem;
+        letter-spacing: 0.3px;
+    }
+
+    .site-header-actions {
+        margin-left: auto;
+        flex: 0 0 auto;
+        gap: 5px;
+    }
+
+    .site-header-actions .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 7px 9px;
+        font-size: 0.72rem;
+    }
+
+    .site-nav {
+        gap: 5px;
+        margin: 0 -12px;
+        padding: 0 12px 2px;
+    }
+
+    .site-nav a {
+        min-height: 34px;
+        padding: 0 10px;
+        font-size: 0.78rem;
+    }
+}
+
+/* Very narrow phones: keep only the MCD mark so nothing wraps. */
+@media (max-width: 400px) {
+    .brand-name {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3. Homepage hero
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .hero {
+        min-height: 0;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        padding: 84px 20px 72px;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 1.4px;
+        margin-bottom: 12px;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.85rem, 8.4vw, 2.7rem);
+        line-height: 1.1;
+        margin-bottom: 14px;
+    }
+
+    .hero-lead {
+        font-size: 1rem;
+        line-height: 1.55;
+        margin-bottom: 22px;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 100%;
+    }
+
+    .hero-stats div {
+        padding: 12px 13px;
+    }
+
+    .hero-stats b {
+        font-size: 1.4rem;
+    }
+
+    .hero-stats span {
+        font-size: 0.7rem;
+        letter-spacing: 0.3px;
+    }
+}
+
+@media (max-width: 360px) {
+    .hero-content {
+        padding: 68px 16px 60px;
+    }
+
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .hero-stats b {
+        font-size: 1.25rem;
+    }
+
+    .hero-stats span {
+        font-size: 0.64rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Page shells, sections and spacing
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .landing-main {
+        padding: 16px 16px 48px;
+    }
+
+    .module-section,
+    .impact-section,
+    .support-section {
+        padding: 22px 18px;
+    }
+
+    .guide-wrap {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .guide-hero {
+        padding: 24px 18px;
+    }
+
+    .guide-section {
+        padding: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.4rem;
+        line-height: 1.25;
+    }
+}
+
+@media (max-width: 600px) {
+    .landing-main {
+        padding: 12px 12px 40px;
+    }
+
+    .guide-wrap {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .guide-hero,
+    .guide-section {
+        padding: 16px 14px;
+        border-radius: 14px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero stat pills used on guide / toolkit pages
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    .guide-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        max-width: 100%;
+        margin: 16px 0 18px;
+    }
+
+    .guide-stats div {
+        padding: 10px 12px;
+    }
+
+    .guide-stats b {
+        font-size: 1.15rem;
+    }
+
+    .guide-stats span {
+        font-size: 0.66rem;
+        letter-spacing: 0.3px;
+    }
+}
+
+@media (max-width: 380px) {
+    .guide-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   6. Forms
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    /* 16px stops iOS from zooming when a field is focused. */
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    textarea {
+        min-height: 110px;
+    }
+
+    .wrap {
+        margin: 16px 10px 32px;
+        padding: 0 4px;
+    }
+
+    .wrap .card {
+        padding: 16px 14px;
+        border-radius: 14px;
+    }
+
+    .row {
+        gap: 10px;
+    }
+
+    .hero-actions,
+    .tk-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn,
+    .wrap .btn,
+    form .btn,
+    .tk-actions .guide-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7. Cards, grids and data bars
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+
+    .two,
+    .footer-grid,
+    .support-grid,
+    .impact-grid,
+    .tk-pathways,
+    .tk-directory,
+    .combo-anatomy,
+    .combo-steps,
+    .student-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stats > div {
+        padding: 12px 13px;
+    }
+
+    .stats b {
+        font-size: 1.45rem;
+    }
+
+    .stats span {
+        font-size: 0.74rem;
+    }
+
+    .bar {
+        grid-template-columns: minmax(62px, 1fr) 1.4fr auto;
+        gap: 6px;
+        font-size: 0.78rem;
+    }
+
+    .bar i {
+        height: 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   8. Tables (horizontal scroll, comfortable touch scrolling)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .tk-scroll {
+        -webkit-overflow-scrolling: touch;
+        border-radius: 10px;
+    }
+
+    .tk-table th,
+    .tk-table td {
+        padding: 9px 10px;
+        font-size: 0.82rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 26px 16px calc(26px + env(safe-area-inset-bottom));
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   10. Touch devices: comfortable tap targets
+   -------------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+
+    .btn,
+    .guide-btn,
+    .tk-filter-btn,
+    .combo-chip,
+    .combo-view {
+        min-height: 40px;
+    }
+
+    .btn,
+    .guide-btn,
+    .tk-filter-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   11. Short landscape phones
+   -------------------------------------------------------------------------- */
+@media (max-height: 460px) and (orientation: landscape) {
+    .hero {
+        min-height: 0;
+    }
+
+    .hero-content {
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    html {
+        scroll-padding-top: 72px;
+    }
+}

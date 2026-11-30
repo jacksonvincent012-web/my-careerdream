@@ -1,0 +1,88 @@
+<?php
+// Schools and faculties shown on the public schools directory.
+return [
+    'communication-creative-arts' => [
+        'name' => 'School of Communication, Cinematic & Creative Arts',
+        'tag' => 'Communication & Creative Arts',
+        'photo' => 'images/pexels-ladiwayne-18449719.jpg',
+        'photo_alt' => 'Kenyan learner smiling outside a school',
+        'description' => "Where stories come alive. Whether you’re behind the camera, in the editing suite, or shaping public narratives, we equip you with the creative and technical skills to thrive in media, film, and digital arts.",
+        'study_areas' => [
+            'Journalism and media studies',
+            'Film and television production',
+            'Animation and digital design',
+            'Public relations and advertising',
+        ],
+        'related' => ['journalist', 'artist', 'musician', 'software-engineer'],
+    ],
+    'graduate-studies' => [
+        'name' => 'School of Graduate Studies',
+        'tag' => 'Masters & PhD',
+        'photo' => 'images/pexels-amos-getanda-244415932-12497062.jpg',
+        'photo_alt' => 'Kenyan graduate wearing a cap and gown',
+        'description' => "Explore advanced learning that shapes leaders, innovators, and researchers. Our graduate programs provide rigorous academic training, personalized mentorship, and global perspectives to equip you with the skills to drive impact across industries and communities.",
+        'study_areas' => [
+            'Masters programmes',
+            'Doctoral research',
+            'Academic and industry research',
+            'Leadership and policy',
+        ],
+        'related' => ['scientist', 'teacher', 'lawyer', 'data-analyst'],
+    ],
+    'business' => [
+        'name' => 'Chandaria School of Business',
+        'tag' => 'Business & Administration',
+        'photo' => 'images/pexels-nairobi-35839372.jpg',
+        'photo_alt' => 'Kenyan learners working together at a table',
+        'description' => "Turn ambition into impact. Our programs blend global business insights with African context, preparing future-ready leaders in finance, management, international business, and more.",
+        'study_areas' => [
+            'Accounting and finance',
+            'Management and entrepreneurship',
+            'International business',
+            'Marketing and analytics',
+        ],
+        'related' => ['accountant', 'entrepreneur', 'data-analyst', 'lawyer'],
+    ],
+    'humanities-social-sciences' => [
+        'name' => 'School of Humanities & Social Sciences',
+        'tag' => 'Sciences',
+        'photo' => 'images/pexels-kenya-scouts-18283970.jpg',
+        'photo_alt' => 'Kenya Scouts standing in formation',
+        'description' => "Explore the forces shaping societies and human behavior. Our programs equip you with analytical, ethical, and global perspectives to drive change in fields like international relations, psychology, criminal justice, and sociology.",
+        'study_areas' => [
+            'International relations',
+            'Psychology and counselling',
+            'Criminal justice',
+            'Sociology and community development',
+        ],
+        'related' => ['lawyer', 'teacher', 'journalist', 'nurse'],
+    ],
+    'science-technology' => [
+        'name' => 'School of Science & Technology',
+        'tag' => 'Computing & Data Science',
+        'photo' => 'images/pexels-kisii-35994427.jpg',
+        'photo_alt' => 'Kenyan learners walking to school',
+        'description' => "Build the future with code, data, and tech innovation. From software engineering to data science, our programs train tomorrow’s digital architects with hands-on skills and cutting-edge tools.",
+        'study_areas' => [
+            'Software engineering',
+            'Data science and analytics',
+            'Information technology',
+            'Engineering and applied sciences',
+        ],
+        'related' => ['software-engineer', 'data-analyst', 'ict-specialist', 'engineer', 'scientist'],
+    ],
+    'pharmacy-health-sciences' => [
+        'name' => 'School of Pharmacy & Health Sciences',
+        'tag' => 'Health & Medical Sciences',
+        'photo' => 'images/pexels-kishumundu-9223236.jpg',
+        'photo_alt' => 'Kenyan learners outside a school',
+        'description' => "Prepare for a career that transforms lives. Our health sciences programs combine clinical training, research, and real-world experience to equip you for roles in pharmacy, nursing, biochemistry, public health, and beyond.",
+        'study_areas' => [
+            'Pharmacy',
+            'Nursing',
+            'Biochemistry',
+            'Public health',
+        ],
+        'related' => ['pharmacist', 'nurse', 'doctor', 'clinical-officer', 'scientist'],
+    ],
+];

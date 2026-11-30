@@ -1,0 +1,39 @@
+databases:
+  - name: mycareerdream-db
+    databaseName: mycareerdream
+    user: mycareerdream
+    plan: free
+    engine: mysql
+    region: oregon
+
+services:
+  - type: web
+    name: mycareerdream
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DB_HOST
+        fromDatabase:
+          name: mycareerdream-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: mycareerdream-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: mycareerdream-db
+          property: user
+      - key: DB_PASS
+        fromDatabase:
+          name: mycareerdream-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: mycareerdream-db
+          property: database
