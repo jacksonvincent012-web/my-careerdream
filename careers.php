@@ -169,6 +169,8 @@ $total = count($combined);
                 </a>
             </div>
         </div>
+                <p class="guide-note">Student photos: Wikimedia Commons (CC BY-SA) and Pexels.</p>
+
     </section>
 
     <header class="top">
