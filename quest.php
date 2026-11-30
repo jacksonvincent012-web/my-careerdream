@@ -3,7 +3,6 @@ header('Content-Type: text/html; charset=utf-8');
 require 'db.php';
 require 'helper.php';
 
-/* Build a lookup of every real combination from the three data files. */
 $sets = [
     'STEM' => require __DIR__ . '/stem_combinations_data.php',
     'Social Sciences' => require __DIR__ . '/social_sciences_combinations_data.php',
@@ -14,19 +13,12 @@ $pool = [];
 foreach ($sets as $pathway => $set) {
     foreach ($set['combinations'] as $row) {
         $subjects = array_map('trim', explode(',', $row['subjects']));
-        foreach ($subjects as $subject) {
-            $pool[mb_strtolower($subject)] = $subject;
-        }
+        foreach ($subjects as $subject) { $pool[mb_strtolower($subject)] = $subject; }
         $keySubjects = $subjects;
         sort($keySubjects);
         $key = implode('|', array_map('mb_strtolower', $keySubjects));
         if (!isset($map[$key])) {
-            $map[$key] = [
-                'code' => $row['code'],
-                'pathway' => $pathway,
-                'track' => $row['track'],
-                'subjects' => $row['subjects'],
-            ];
+            $map[$key] = ['code' => $row['code'], 'pathway' => $pathway, 'track' => $row['track'], 'subjects' => $row['subjects']];
         }
     }
 }
@@ -38,320 +30,361 @@ $subjects = array_values($pool);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Play Career Quest and discover which school subjects unlock your dream career.">
+    <meta name="description" content="Play Career Quest — a timed career challenge game for Kenyan learners.">
     <title>Career Quest | My Career Dream</title>
     <link rel="stylesheet" href="style.css?v=33">
-    <link rel="stylesheet" href="quest.css?v=1">
+    <link rel="stylesheet" href="quest.css?v=3">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 <body class="create-page guide-page">
     <header class="top">
         <h1>MY CAREER DREAM</h1>
-        <p>Career Quest</p>
+        <p>Career Quest: Pathway Challenge</p>
     </header>
 
     <main class="quest-shell">
         <section class="quest-head">
-            <h2>🎮 Career Quest</h2>
-            <p>Play, unlock combinations and discover the career that fits you. Every choice quietly builds your career profile.</p>
+            <h2>🎮 Career Quest: Pathway Challenge</h2>
+            <p>3 worlds. 3 stages each. Timed questions, three lives, streak bonuses and a boss round. Play smart — your choices quietly build your career profile.</p>
+        </section>
+
+        <!-- START SCREEN -->
+        <section class="quest-card" id="screenStart">
+            <h3>Choose your world</h3>
+            <p>Each world has a Combo Round, a Detective Round and a Boss Round. A wrong answer or a expired timer costs one life.</p>
+            <div class="world-grid" id="worldGrid"></div>
+            <div class="quest-card" style="box-shadow:none;margin-top:16px">
+                <h3>🏆 Hall of Fame</h3>
+                <table class="quest-board"><thead><tr><th>#</th><th>Score</th><th>World</th><th>Date</th></tr></thead><tbody id="boardBody"></tbody></table>
+            </div>
+        </section>
+
+        <!-- PLAY SCREEN -->
+        <section class="quest-card hidden" id="screenPlay">
             <div class="quest-hud">
-                <div>⭐ XP <b id="qXp">0</b></div>
-                <div>🏅 Badges <b id="qBadges">0</b></div>
-                <div>🔓 Combos found <b id="qCombos">0</b></div>
+                <div class="grow"><b id="hudWorld">World</b> · <span id="hudStage">Stage</span></div>
+                <div>⭐ <b id="hudScore">0</b></div>
+                <div>🔥 x<b id="hudStreak">1</b></div>
+                <div class="quest-hearts" id="hudHearts">♥♥♥</div>
+            </div>
+            <div class="quest-timebar"><i id="timeFill"></i></div>
+            <div class="quest-stage" id="qStageLabel"></div>
+            <div class="quest-question" id="qQuestion"></div>
+            <div class="quest-options" id="qOptions"></div>
+            <div class="quest-feedback hidden" id="qFeedback"></div>
+            <div class="quest-actions hidden" id="qNextWrap">
+                <button type="button" id="qNext">Next challenge →</button>
             </div>
         </section>
 
-        <div class="quest-tabs" role="group" aria-label="Games">
-            <button type="button" class="is-active" data-game="builder">🧩 Combo Builder</button>
-            <button type="button" data-game="detective">🕵️ Career Detective</button>
-            <button type="button" data-game="interview">🎤 Interview Sprint</button>
-        </div>
-
-        <!-- GAME 1: COMBO BUILDER -->
-        <section class="quest-panel is-active" id="game-builder">
-            <h3>Combo Builder</h3>
-            <p>Pick 3 subjects. If they form a real senior school combination, you unlock its career paths.</p>
-            <div class="quest-slots" id="qSlots">
-                <div class="quest-slot" data-slot="0">Subject 1</div>
-                <div class="quest-slot" data-slot="1">Subject 2</div>
-                <div class="quest-slot" data-slot="2">Subject 3</div>
+        <!-- END SCREEN -->
+        <section class="quest-card hidden" id="screenEnd">
+            <div class="quest-score">
+                <div class="big" id="endScore">0</div>
+                <p id="endMessage"></p>
+                <div class="quest-badges" id="endBadges"></div>
             </div>
-            <div class="quest-pool" id="qPool"></div>
+            <div class="quest-profile" id="endProfile"></div>
             <div class="quest-actions">
-                <button type="button" id="qCheck">Check my combination</button>
-                <button type="button" class="ghost" id="qClear">Clear</button>
-            </div>
-            <div class="quest-result" id="qBuilderResult" hidden></div>
-        </section>
-
-        <!-- GAME 2: CAREER DETECTIVE -->
-        <section class="quest-panel" id="game-detective">
-            <h3>Career Detective</h3>
-            <p>Read the clue and choose the career. Five quick cases.</p>
-            <div class="quest-question" id="qClue"></div>
-            <div class="quest-options" id="qClueOptions"></div>
-            <div class="quest-result" id="qDetectiveResult" hidden></div>
-        </section>
-
-        <!-- GAME 3: INTERVIEW SPRINT -->
-        <section class="quest-panel" id="game-interview">
-            <h3>Interview Sprint</h3>
-            <p>Answer like you mean it. Your answers reveal your strongest direction.</p>
-            <div class="quest-question" id="qInterviewQ"></div>
-            <div class="quest-options" id="qInterviewOptions"></div>
-            <div class="quest-result" id="qInterviewResult" hidden></div>
-        </section>
-
-        <section class="quest-profile">
-            <h3>🎯 Your quest profile</h3>
-            <div id="qProfileText">Play a game to reveal your strongest subjects and career direction.</div>
-            <div class="quest-badges" id="qBadgeList"></div>
-            <div class="quest-actions" style="margin-top:14px">
-                <button type="button" id="qUseResults">Use my quest results</button>
-                <a class="guide-btn guide-btn-outline" href="quiz.php" style="text-align:center">TAKE THE QUIZ TOO</a>
+                <button type="button" id="playAgain">Play again</button>
+                <button type="button" class="ghost" id="backWorlds">Choose another world</button>
+                <a href="quiz.php">TAKE THE QUIZ TOO</a>
             </div>
         </section>
     </main>
 
     <script>
     (function () {
+        'use strict';
         var comboMap = <?= json_encode($map, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
         var subjectPool = <?= json_encode($subjects, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
 
-        var state = { xp: 0, badges: [], combos: [], picks: {}, directions: { STEM: 0, 'Social Sciences': 0, 'Arts & Sports Science': 0 } };
+        var worlds = [
+            { key: 'STEM', name: 'STEM Island', desc: 'Science, technology, engineering, agriculture and technical careers.' },
+            { key: 'Social Sciences', name: 'Social Sciences City', desc: 'Languages, business, law, teaching and community careers.' },
+            { key: 'Arts & Sports Science', name: 'Arts & Sports Arena', desc: 'Music, art, film, design, sports and hospitality careers.' }
+        ];
+
+        var clues = [
+            { p:'STEM', q:'I calculate loads and materials so a bridge will not collapse. Who am I?', o:['Civil Engineer','Accountant','Journalist','Chef'], a:'Civil Engineer' },
+            { p:'STEM', q:'I write code, test systems and fix security weaknesses. Who am I?', o:['Software Engineer','Teacher','Musician','Farmer'], a:'Software Engineer' },
+            { p:'STEM', q:'I study soil, weather and crop yield to advise farmers. Who am I?', o:['Agronomist','Lawyer','Nurse','Artist'], a:'Agronomist' },
+            { p:'STEM', q:'I examine samples under a microscope and report findings. Who am I?', o:['Lab Technician','Pilot','Accountant','Actor'], a:'Lab Technician' },
+            { p:'STEM', q:'I install wiring and check that buildings meet electrical safety rules. Who am I?', o:['Electrician','Copywriter','Teacher','Chef'], a:'Electrician' },
+            { p:'STEM', q:'I diagnose illness, order tests and prescribe treatment. Who am I?', o:['Doctor','Engineer','Lawyer','Designer'], a:'Doctor' },
+            { p:'Social Sciences', q:'I turn a client brief into words that sell a product or brand. Who am I?', o:['Copywriter','Doctor','Farmer','Electrician'], a:'Copywriter' },
+            { p:'Social Sciences', q:'I keep records, check compliance and prepare financial reports. Who am I?', o:['Accountant','Artist','Nurse','Musician'], a:'Accountant' },
+            { p:'Social Sciences', q:'I argue cases in court and advise people on the law. Who am I?', o:['Lawyer','Teacher','Engineer','Chef'], a:'Lawyer' },
+            { p:'Social Sciences', q:'I help a community resolve conflict and access services. Who am I?', o:['Community Development Officer','Pilot','Scientist','Designer'], a:'Community Development Officer' },
+            { p:'Social Sciences', q:'I plan lessons, assess learners and guide a class through a syllabus. Who am I?', o:['Teacher','Accountant','Doctor','Architect'], a:'Teacher' },
+            { p:'Social Sciences', q:'I report the news and verify facts before publishing. Who am I?', o:['Journalist','Musician','Farmer','Electrician'], a:'Journalist' },
+            { p:'Arts & Sports Science', q:'I compose and record music for films and live performances. Who am I?', o:['Music Producer','Accountant','Nurse','Lawyer'], a:'Music Producer' },
+            { p:'Arts & Sports Science', q:'I design sets and lighting for a stage production. Who am I?', o:['Theatre Designer','Doctor','Farmer','Engineer'], a:'Theatre Designer' },
+            { p:'Arts & Sports Science', q:'I train athletes and plan their fitness programmes. Who am I?', o:['Sports Coach','Chef','Accountant','Journalist'], a:'Sports Coach' },
+            { p:'Arts & Sports Science', q:'I sketch, paint and exhibit original artwork. Who am I?', o:['Artist','Lawyer','Pilot','Teacher'], a:'Artist' },
+            { p:'Arts & Sports Science', q:'I plan meals, manage a kitchen and lead a restaurant team. Who am I?', o:['Chef','Musician','Farmer','Designer'], a:'Chef' },
+            { p:'Arts & Sports Science', q:'I choreograph dance and rehearse performers for a show. Who am I?', o:['Choreographer','Accountant','Doctor','Engineer'], a:'Choreographer' }
+        ];
+
+        var pathwayQuestions = [
+            { q:'Which pathway includes Technical Studies as a track?', o:['STEM','Social Sciences','Arts & Sports Science'], a:'STEM' },
+            { q:'Which pathway focuses on languages, commerce and human institutions?', o:['Social Sciences','STEM','Arts & Sports Science'], a:'Social Sciences' },
+            { q:'Which pathway includes Music and Dance and Fine Arts?', o:['Arts & Sports Science','STEM','Social Sciences'], a:'Arts & Sports Science' },
+            { q:'How many elective subjects does a learner usually choose in senior school?', o:['3','1','5'], a:'3' }
+        ];
+
+        var session = null;
+        var save = { badges: [], board: [], picks: {}, careers: {} };
         try {
-            var saved = JSON.parse(localStorage.getItem('mcdQuest') || 'null');
-            if (saved && typeof saved === 'object') {
-                state.xp = saved.xp || 0;
-                state.badges = saved.badges || [];
-                state.combos = saved.combos || [];
-                state.picks = saved.picks || {};
-                state.directions = saved.directions || state.directions;
+            var old = JSON.parse(localStorage.getItem('mcdQuest2') || 'null');
+            if (old && typeof old === 'object') {
+                save.badges = old.badges || [];
+                save.board = old.board || [];
+                save.picks = old.picks || {};
+                save.careers = old.careers || {};
             }
         } catch (e) {}
 
-        function save() {
-            try { localStorage.setItem('mcdQuest', JSON.stringify(state)); } catch (e) {}
-        }
+        function persist() { try { localStorage.setItem('mcdQuest2', JSON.stringify(save)); } catch (e) {} }
+        function $(id) { return document.getElementById(id); }
+        function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
-        function addXp(n) { state.xp += n; save(); renderHud(); }
-
-        function badge(name) {
-            if (state.badges.indexOf(name) === -1) { state.badges.push(name); save(); renderHud(); }
-        }
-
-        function renderHud() {
-            document.getElementById('qXp').textContent = state.xp;
-            document.getElementById('qBadges').textContent = state.badges.length;
-            document.getElementById('qCombos').textContent = state.combos.length;
-            var list = document.getElementById('qBadgeList');
-            list.innerHTML = '';
-            state.badges.forEach(function (b) {
-                var s = document.createElement('span'); s.textContent = '🏅 ' + b; list.appendChild(s);
+        function badge(name) { if (save.badges.indexOf(name) === -1) { save.badges.push(name); persist(); } }
+        function renderBoard() {
+            var body = $('boardBody'); body.innerHTML = '';
+            if (!save.board.length) { body.innerHTML = '<tr><td colspan="4">No scores yet — be the first!</td></tr>'; return; }
+            save.board.slice(0, 5).forEach(function (row, i) {
+                var tr = document.createElement('tr');
+                tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + row.score + '</td><td>' + esc(row.world) + '</td><td>' + esc(row.date) + '</td>';
+                body.appendChild(tr);
             });
         }
 
-        function escapeHtml(text) {
-            var d = document.createElement('div'); d.textContent = text; return d.innerHTML;
-        }
-
-        /* ---------- Combo Builder ---------- */
-        var chosen = [];
-        var pool = document.getElementById('qPool');
-        subjectPool.forEach(function (name) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.textContent = name;
-            b.addEventListener('click', function () {
-                if (chosen.length >= 3) { return; }
-                chosen.push(name);
-                state.picks[name] = (state.picks[name] || 0) + 1;
-                save();
-                renderSlots();
-                renderProfile();
-            });
-            pool.appendChild(b);
-        });
-
-        function renderSlots() {
-            var slots = document.querySelectorAll('#qSlots .quest-slot');
-            slots.forEach(function (slot, i) {
-                slot.textContent = chosen[i] || ('Subject ' + (i + 1));
-                slot.classList.toggle('filled', !!chosen[i]);
+        function buildWorldCards() {
+            var grid = $('worldGrid'); grid.innerHTML = '';
+            worlds.forEach(function (w) {
+                var b = document.createElement('button');
+                b.type = 'button'; b.className = 'world-card';
+                b.innerHTML = '<b>' + esc(w.name) + '</b><span>' + esc(w.desc) + '</span>';
+                b.addEventListener('click', function () { startGame(w); });
+                grid.appendChild(b);
             });
         }
-        document.querySelectorAll('#qSlots .quest-slot').forEach(function (slot) {
-            slot.addEventListener('click', function () {
-                var i = parseInt(slot.getAttribute('data-slot'), 10);
-                if (chosen[i]) { chosen.splice(i, 1); renderSlots(); }
-            });
-        });
-        document.getElementById('qClear').addEventListener('click', function () {
-            chosen = []; renderSlots();
-            document.getElementById('qBuilderResult').hidden = true;
-        });
-        document.getElementById('qCheck').addEventListener('click', function () {
-            var result = document.getElementById('qBuilderResult');
-            result.hidden = false;
-            if (chosen.length !== 3) {
-                result.textContent = 'Pick exactly 3 subjects first.';
-                return;
+
+        function comboChallenge(world) {
+            var keys = Object.keys(comboMap).filter(function (k) { return comboMap[k].pathway === world.key; });
+            var key = keys[Math.floor(Math.random() * keys.length)];
+            var combo = comboMap[key];
+            var correct = combo.subjects.split(',').map(function (s) { return s.trim(); });
+            var answer = correct.join(' | ');
+            var options = [answer];
+            var guard = 0;
+            while (options.length < 4 && guard < 200) {
+                guard++;
+                var fake = correct.slice();
+                var idx = Math.floor(Math.random() * 3);
+                var replacement = subjectPool[Math.floor(Math.random() * subjectPool.length)];
+                if (replacement === fake[idx]) { continue; }
+                fake[idx] = replacement;
+                var fkey = fake.map(function (s) { return s.toLowerCase(); }).sort().join('|');
+                if (comboMap[fkey]) { continue; }
+                var text = fake.join(' | ');
+                if (options.indexOf(text) !== -1) { continue; }
+                options.push(text);
             }
-            var key = chosen.map(function (s) { return s.toLowerCase(); }).sort().join('|');
-            var found = comboMap[key];
-            if (!found) {
-                result.textContent = 'Those 3 subjects are not listed together as a combination. Try another mix — or check the full combinations list.';
-                addXp(5);
-                return;
-            }
-            if (state.combos.indexOf(found.code) === -1) { state.combos.push(found.code); save(); }
-            addXp(25);
-            badge('Combo Finder');
-            result.innerHTML = '<strong>Unlocked ' + escapeHtml(found.code) + '!</strong><br>' +
-                'Pathway: ' + escapeHtml(found.pathway) + ' · Track: ' + escapeHtml(found.track) + '<br>' +
-                'Subjects: ' + escapeHtml(found.subjects) + '<br>' +
-                '<a href="combination.php?code=' + encodeURIComponent(found.code) + '">See the careers this unlocks →</a>';
-            renderProfile();
-        });
+            return {
+                q: 'Which set of 3 subjects is a real ' + world.name + ' combination?',
+                options: shuffle(options), answer: answer, combo: combo, seconds: 25
+            };
+        }
 
-        /* ---------- Career Detective ---------- */
-        var clues = [
-            { clue: 'I examine patients, order tests and prescribe treatment. Who am I?', options: ['Doctor', 'Engineer', 'Teacher', 'Artist'], answer: 'Doctor' },
-            { clue: 'I design bridges, roads and safe buildings. Who am I?', options: ['Accountant', 'Engineer', 'Nurse', 'Journalist'], answer: 'Engineer' },
-            { clue: 'I help learners understand difficult ideas every day. Who am I?', options: ['Pilot', 'Chef', 'Teacher', 'Electrician'], answer: 'Teacher' },
-            { clue: 'I turn ideas into stories, articles and scripts. Who am I?', options: ['Farmer', 'Copywriter', 'Doctor', 'Surveyor'], answer: 'Copywriter' },
-            { clue: 'I keep records, check numbers and balance accounts. Who am I?', options: ['Musician', 'Architect', 'Accountant', 'Athlete'], answer: 'Accountant' }
-        ];
-        var clueIndex = 0, clueScore = 0, clueAnswered = false;
-        function renderClue() {
-            var item = clues[clueIndex];
-            if (!item) { return; }
-            document.getElementById('qClue').textContent = 'Case ' + (clueIndex + 1) + ' of ' + clues.length + ': ' + item.clue;
-            var box = document.getElementById('qClueOptions');
-            box.innerHTML = '';
-            clueAnswered = false;
-            item.options.forEach(function (opt) {
+        function clueChallenge(world) {
+            var pool = clues.filter(function (c) { return c.p === world.key; });
+            var c = pool[Math.floor(Math.random() * pool.length)];
+            return { q: c.q, options: shuffle(c.o.slice()), answer: c.a, career: c.a, seconds: 20 };
+        }
+
+        function bossChallenge(world) {
+            var roll = Math.random();
+            if (roll < 0.4) { return comboChallenge(world); }
+            if (roll < 0.8) { return clueChallenge(world); }
+            var p = pathwayQuestions[Math.floor(Math.random() * pathwayQuestions.length)];
+            return { q: p.q, options: shuffle(p.o.slice()), answer: p.a, seconds: 12 };
+        }
+
+        function startGame(world) {
+            session = {
+                world: world, stage: 0, round: 0, lives: 3, score: 0, streak: 0,
+                challenge: null, answered: false, timer: null, timeLeft: 0, bossRound: 0
+            };
+            $('screenStart').classList.add('hidden');
+            $('screenEnd').classList.add('hidden');
+            $('screenPlay').classList.remove('hidden');
+            nextChallenge();
+        }
+
+        function nextChallenge() {
+            if (!session) { return; }
+            clearInterval(session.timer);
+            $('qFeedback').classList.add('hidden');
+            $('qNextWrap').classList.add('hidden');
+
+            if (session.stage === 0 && session.round >= 2) { session.stage = 1; session.round = 0; }
+            if (session.stage === 1 && session.round >= 2) { session.stage = 2; session.round = 0; session.bossRound = 0; }
+            if (session.stage === 2 && session.bossRound >= 8) { finish(true); return; }
+
+            var ch;
+            if (session.stage === 0) { ch = comboChallenge(session.world); }
+            else if (session.stage === 1) { ch = clueChallenge(session.world); }
+            else { ch = bossChallenge(session.world); session.bossRound++; }
+
+            session.challenge = ch;
+            session.answered = false;
+            session.round++;
+
+            $('hudWorld').textContent = session.world.name;
+            $('hudStage').textContent = session.stage === 0 ? 'COMBO ROUND ' + session.round + '/2'
+                : session.stage === 1 ? 'DETECTIVE ROUND ' + session.round + '/2'
+                : 'BOSS ROUND ' + session.bossRound + '/8';
+            $('qStageLabel').textContent = session.stage === 0 ? 'Round 1 of 3 · Combo Builder'
+                : session.stage === 1 ? 'Round 2 of 3 · Career Detective' : 'Final round · Boss';
+            $('qQuestion').textContent = ch.q;
+            var box = $('qOptions'); box.innerHTML = '';
+            ch.options.forEach(function (opt) {
                 var b = document.createElement('button');
                 b.type = 'button'; b.textContent = opt;
-                b.addEventListener('click', function () {
-                    if (clueAnswered) { return; }
-                    clueAnswered = true;
-                    if (opt === item.answer) { clueScore++; b.className = 'correct'; addXp(20); }
-                    else { b.className = 'wrong'; addXp(5); }
-                    var next = document.createElement('button');
-                    next.type = 'button';
-                    next.textContent = 'Next case →';
-                    next.addEventListener('click', function () {
-                        clueIndex++;
-                        if (clueIndex >= clues.length) {
-                            var res = document.getElementById('qDetectiveResult');
-                            res.hidden = false;
-                            res.innerHTML = '<strong>Case closed!</strong> You solved ' + clueScore + ' of ' + clues.length + ' cases and earned ' + (clueScore * 20) + ' XP.';
-                            if (clueScore >= 4) { badge('Sharp Detective'); }
-                            clueIndex = 0; clueScore = 0; renderClue();
-                        } else { renderClue(); }
+                b.addEventListener('click', function () { answer(opt, b); });
+                box.appendChild(b);
+            });
+            updateHud();
+            startTimer(ch.seconds);
+        }
+
+        function updateHud() {
+            $('hudScore').textContent = session.score;
+            $('hudStreak').textContent = Math.max(1, session.streak);
+            $('hudHearts').textContent = new Array(session.lives + 1).join('♥') + new Array(4 - session.lives).join('·');
+        }
+
+        function startTimer(seconds) {
+            clearInterval(session.timer);
+            session.timeLeft = seconds;
+            $('timeFill').style.width = '100%';
+            session.timer = setInterval(function () {
+                session.timeLeft--;
+                $('timeFill').style.width = Math.max(0, session.timeLeft / seconds * 100) + '%';
+                if (session.timeLeft <= 0) {
+                    clearInterval(session.timer);
+                    if (!session.answered) { answer(null, null, true); }
+                }
+            }, 1000);
+        }
+
+        function answer(choice, button, timedOut) {
+            if (session.answered) { return; }
+            session.answered = true;
+            clearInterval(session.timer);
+            var ch = session.challenge;
+            var correct = !timedOut && choice === ch.answer;
+            var buttons = $('qOptions').querySelectorAll('button');
+            buttons.forEach(function (b) {
+                b.disabled = true;
+                if (b.textContent === ch.answer) { b.classList.add('correct'); }
+                else if (b === button) { b.classList.add('wrong'); }
+            });
+
+            var feedback = $('qFeedback');
+            feedback.classList.remove('hidden');
+            if (correct) {
+                var multiplier = Math.min(3, Math.max(1, session.streak));
+                var gain = 100 + session.timeLeft * 5 + (multiplier - 1) * 25;
+                session.score += gain;
+                session.streak++;
+                if (ch.combo) {
+                    ch.combo.subjects.split(',').map(function (s) { return s.trim(); }).forEach(function (s) {
+                        save.picks[s] = (save.picks[s] || 0) + 1;
                     });
-                    box.appendChild(next);
-                });
-                box.appendChild(b);
-            });
+                }
+                if (ch.career) { save.careers[ch.career] = (save.careers[ch.career] || 0) + 1; }
+                persist();
+                feedback.textContent = 'Correct! +' + gain + ' points' + (multiplier > 1 ? ' (x' + multiplier + ' streak)' : '') + '. ' + ch.answer + '.';
+                badge('First Strike');
+            } else {
+                session.lives--;
+                session.streak = 0;
+                feedback.textContent = timedOut ? 'Time up! The answer was: ' + ch.answer : 'Wrong answer. The answer was: ' + ch.answer;
+            }
+            updateHud();
+            if (session.lives <= 0) { setTimeout(function () { finish(false); }, 900); return; }
+            $('qNextWrap').classList.remove('hidden');
         }
-        renderClue();
 
-        /* ---------- Interview Sprint ---------- */
-        var interviews = [
-            { q: 'A school project needs someone to build a working model. You…', options: [['Take the tools and build it', 'STEM'], ['Ask the group to share ideas', 'Social Sciences'], ['Design how it looks', 'Arts & Sports Science']] },
-            { q: 'A community member needs advice. You…', options: [['Listen and guide them', 'Social Sciences'], ['Research the facts first', 'STEM'], ['Write a short message that helps', 'Arts & Sports Science']] },
-            { q: 'Free period! You choose to…', options: [['Solve a puzzle or code something', 'STEM'], ['Talk with friends and plan an event', 'Social Sciences'], ['Draw, sing or write', 'Arts & Sports Science']] },
-            { q: 'You get a chance to explain your career dream. You…', options: [['Prepare clear facts and figures', 'STEM'], ['Explain how it helps people', 'Social Sciences'], ['Tell it as a story', 'Arts & Sports Science']] },
-            { q: 'Which subject would you happily study for another hour?', options: [['Physics or Mathematics', 'STEM'], ['History or Geography', 'Social Sciences'], ['Music or Fine Arts', 'Arts & Sports Science']] }
-        ];
-        var interviewIndex = 0;
-        function renderInterview() {
-            var item = interviews[interviewIndex];
-            if (!item) { return; }
-            document.getElementById('qInterviewQ').textContent = 'Question ' + (interviewIndex + 1) + ' of ' + interviews.length + ': ' + item.q;
-            var box = document.getElementById('qInterviewOptions');
-            box.innerHTML = '';
-            item.options.forEach(function (pair) {
-                var b = document.createElement('button');
-                b.type = 'button'; b.textContent = pair[0];
-                b.addEventListener('click', function () {
-                    state.directions[pair[1]] = (state.directions[pair[1]] || 0) + 1;
-                    save(); addXp(6);
-                    interviewIndex++;
-                    if (interviewIndex >= interviews.length) {
-                        var best = 'STEM', bestVal = -1;
-                        Object.keys(state.directions).forEach(function (k) {
-                            if (state.directions[k] > bestVal) { bestVal = state.directions[k]; best = k; }
-                        });
-                        var res = document.getElementById('qInterviewResult');
-                        res.hidden = false;
-                        res.innerHTML = '<strong>Your strongest direction: ' + escapeHtml(best) + '.</strong><br>' +
-                            'This is based on your answers — not a limit. Explore it and see where it leads.<br>' +
-                            '<a href="subject-combinations.php">Explore combinations →</a>';
-                        badge('Interview Ace');
-                        interviewIndex = 0;
-                        renderProfile();
-                    } else { renderInterview(); }
-                });
-                box.appendChild(b);
-            });
-        }
-        renderInterview();
-
-        /* ---------- Hidden assessment: turn picks into a real combination ---------- */
-        function bestComboFromPicks() {
-            var ranked = Object.keys(state.picks).sort(function (a, b) { return state.picks[b] - state.picks[a]; });
+        function bestCombo() {
+            var ranked = Object.keys(save.picks).sort(function (a, b) { return save.picks[b] - save.picks[a]; });
             if (!ranked.length) { return null; }
             var top = ranked.slice(0, 3).map(function (s) { return s.toLowerCase(); });
             var best = null, bestScore = 0;
             Object.keys(comboMap).forEach(function (key) {
-                var parts = key.split('|');
-                var score = 0;
+                var parts = key.split('|'); var score = 0;
                 top.forEach(function (t) { if (parts.indexOf(t) !== -1) { score++; } });
                 if (score > bestScore) { bestScore = score; best = comboMap[key]; }
             });
-            return bestScore > 0 ? best : null;
+            return best;
         }
 
-        function renderProfile() {
-            var ranked = Object.keys(state.picks).sort(function (a, b) { return state.picks[b] - state.picks[a]; });
-            var text = document.getElementById('qProfileText');
-            if (!ranked.length) {
-                text.textContent = 'Play a game to reveal your strongest subjects and career direction.';
-                return;
+        function finish(completed) {
+            clearInterval(session.timer);
+            var board = save.board.slice();
+            board.push({ score: session.score, world: session.world.name, date: new Date().toLocaleDateString() });
+            board.sort(function (a, b) { return b.score - a.score; });
+            save.board = board.slice(0, 5);
+            if (completed) {
+                badge('World Cleared');
+                if (session.lives === 3) { badge('Flawless Victory'); }
+                if (session.stage === 2 && session.bossRound >= 8) { badge('Boss Slayer'); }
             }
-            var combo = bestComboFromPicks();
-            var dirs = Object.keys(state.directions).filter(function (k) { return state.directions[k] > 0; });
-            var bestDir = dirs.sort(function (a, b) { return state.directions[b] - state.directions[a]; })[0];
-            var html = 'Your strongest subjects so far: <strong>' + escapeHtml(ranked.slice(0, 5).join(', ')) + '</strong>.';
-            if (bestDir) { html += '<br>Your direction: <strong>' + escapeHtml(bestDir) + '</strong>.'; }
+            persist();
+
+            $('screenPlay').classList.add('hidden');
+            $('screenEnd').classList.remove('hidden');
+            $('endScore').textContent = session.score;
+            $('endMessage').textContent = completed
+                ? 'You cleared ' + session.world.name + ' with ' + session.lives + ' health left.'
+                : 'Game over in ' + session.world.name + '. Try again — the best learners retry.';
+            var badges = $('endBadges'); badges.innerHTML = '';
+            save.badges.forEach(function (b) { var s = document.createElement('span'); s.textContent = '🏅 ' + b; badges.appendChild(s); });
+
+            var combo = bestCombo();
+            var careers = Object.keys(save.careers).sort(function (a, b) { return save.careers[b] - save.careers[a]; });
+            var html = '<h3>Your hidden career profile</h3>';
+            if (careers.length) { html += '<p>Careers you identified: <strong>' + esc(careers.slice(0, 5).join(', ')) + '</strong>.</p>'; }
             if (combo) {
-                html += '<br>Best matching combination: <strong>' + escapeHtml(combo.code) + '</strong> — ' + escapeHtml(combo.subjects) + '.';
+                html += '<p>Best matching combination: <strong>' + esc(combo.code) + '</strong> — ' + esc(combo.subjects) + '.</p>';
+                html += '<div class="quest-actions"><button type="button" id="useResults">Use my quest results →</button></div>';
+            } else {
+                html += '<p>Play more combo rounds to reveal your best combination.</p>';
             }
-            text.innerHTML = html;
+            $('endProfile').innerHTML = html;
+            var useBtn = $('useResults');
+            if (useBtn && combo) {
+                useBtn.addEventListener('click', function () { window.location.href = 'combination.php?code=' + encodeURIComponent(combo.code); });
+            }
+            renderBoard();
         }
-        renderProfile();
-        renderHud();
 
-        document.getElementById('qUseResults').addEventListener('click', function () {
-            var combo = bestComboFromPicks();
-            if (combo) { window.location.href = 'combination.php?code=' + encodeURIComponent(combo.code); }
-            else { window.location.href = 'subject-combinations.php'; }
+        $('qNext').addEventListener('click', function () { nextChallenge(); });
+        $('playAgain').addEventListener('click', function () { startGame(session.world); });
+        $('backWorlds').addEventListener('click', function () {
+            $('screenEnd').classList.add('hidden');
+            $('screenStart').classList.remove('hidden');
+            buildWorldCards(); renderBoard();
         });
 
-        /* Tabs */
-        var tabButtons = document.querySelectorAll('.quest-tabs button');
-        tabButtons.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                tabButtons.forEach(function (b) { b.classList.remove('is-active'); });
-                btn.classList.add('is-active');
-                document.querySelectorAll('.quest-panel').forEach(function (p) { p.classList.remove('is-active'); });
-                document.getElementById('game-' + btn.getAttribute('data-game')).classList.add('is-active');
-            });
-        });
+        buildWorldCards();
+        renderBoard();
     })();
     </script>
 </body>
 </html>
+
