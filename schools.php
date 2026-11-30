@@ -13,7 +13,7 @@ $schools = require __DIR__ . '/school_details.php';
     <meta name="description" content="Explore schools and faculties for communication, business, humanities, science, health, and graduate study in Kenya.">
     <title>Schools & Faculties | My Career Dream</title>
     <link rel="stylesheet" href="style.css?v=32">
-    <link rel="stylesheet" href="showcase.css?v=5">
+    <link rel="stylesheet" href="showcase.css?v=6">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 

@@ -104,7 +104,7 @@ if ($submitted) {
     <meta name="description" content="Take a short career quiz to discover careers that fit you.">
     <title>Career Quiz | My Career Dream</title>
     <link rel="stylesheet" href="style.css?v=32">
-    <link rel="stylesheet" href="showcase.css?v=5">
+    <link rel="stylesheet" href="showcase.css?v=6">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 
