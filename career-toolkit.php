@@ -129,6 +129,7 @@ ksort($directory, SORT_NATURAL | SORT_FLAG_CASE);
     <meta name="description" content="Career guidance toolkit for Kenyan learners: education pathways, subject combinations, subject-to-career links, and career assessment.">
 
     <title>Career Guidance Toolkit | My Career Dream</title>
+    <?php include __DIR__ . '/_meta.php'; ?>
 
     <link rel="stylesheet" href="style.css?v=35">
 

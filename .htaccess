@@ -1,2 +1,23 @@
 # Prevent Apache directory listings anywhere in the app
 Options -Indexes
+
+# Branded 404 page.
+# NOTE: this path assumes the app is served from /mycareerdream/.
+# If you deploy at a domain root, change it to /404.php
+ErrorDocument 404 /mycareerdream/404.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Dynamic robots.txt and sitemap.xml (they need the real domain name)
+    RewriteRule ^robots\.txt$ robots.php [L]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+# Basic security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
