@@ -6,6 +6,7 @@ $comboSets = [
 ];
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrfCheck($_POST['csrf'] ?? '')) die('Invalid request.');
 if (!empty($_POST['website'])) die('OK'); // bot caught
+if (!throttle('profile_submit', 5, 900)) die('Too many submissions from this session. Please wait a few minutes and try again. <a href="create.php">Go back</a>');
 if (trim($_POST['county'] ?? '') === '') die('County is required. <a href="create.php">Go back</a>');
 if (empty($_POST['guardian_consent'])) die('Guardian or school consent is required. <a href="create.php">Go back</a>');
 if (empty($_POST['privacy_accept'])) die('Please accept the Privacy Policy and Terms of Use. <a href="create.php">Go back</a>');

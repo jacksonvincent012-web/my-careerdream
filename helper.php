@@ -10,6 +10,23 @@ function csrfToken(){
 }
 function csrfCheck($t){ return isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], (string)$t); }
 
+/**
+ * Simple session-based rate limit. Returns false when the bucket is full.
+ * Good enough to stop casual form spam without blocking real users.
+ */
+function throttle(string $bucket, int $max = 5, int $window = 600): bool {
+    $now = time();
+    $hits = $_SESSION['_throttle'][$bucket] ?? [];
+    $hits = array_values(array_filter($hits, fn($t) => is_int($t) && $t > $now - $window));
+    if (count($hits) >= $max) {
+        $_SESSION['_throttle'][$bucket] = $hits;
+        return false;
+    }
+    $hits[] = $now;
+    $_SESSION['_throttle'][$bucket] = $hits;
+    return true;
+}
+
 function makeSlug($name, $pdo){
   $base = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $name), '-'));
   do {
@@ -112,11 +129,20 @@ function careerImage($slug): string
 }
 
 function savePhoto($file){
-  if ($file['error'] !== UPLOAD_ERR_OK) {
+  if (!is_array($file) || !isset($file['error']) || $file['error'] === UPLOAD_ERR_NO_FILE) {
     throw new PhotoUploadException('Please upload a photo.');
+  }
+  if ($file['error'] !== UPLOAD_ERR_OK) {
+    throw new PhotoUploadException('The photo could not be uploaded. Please try again.');
+  }
+  if (!is_uploaded_file($file['tmp_name'])) {
+    throw new PhotoUploadException('Invalid upload.');
   }
   if ($file['size'] > MAX_PHOTO) {
     throw new PhotoUploadException('Photo must be under 5 MB.');
+  }
+  if ($file['size'] === 0) {
+    throw new PhotoUploadException('The photo is empty. Please choose another file.');
   }
 
   $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
@@ -136,6 +162,10 @@ function savePhoto($file){
   $img = ($mime === 'image/jpeg')
     ? imagecreatefromjpeg($file['tmp_name'])
     : imagecreatefrompng($file['tmp_name']);
+
+  if (!$img) {
+    throw new PhotoUploadException('That image could not be read. Please upload a normal JPG or PNG photo.');
+  }
 
   $w = imagesx($img); $h = imagesy($img); $side = min($w, $h);
   $out = imagecreatetruecolor(600, 600);

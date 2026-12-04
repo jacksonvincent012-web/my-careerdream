@@ -5,6 +5,13 @@
  */
 header('Content-Type: application/json; charset=utf-8');
 require __DIR__ . '/combo_knowledge.php';
+require_once __DIR__ . '/helper.php';
+
+if (!throttle('advisor', 60, 60)) {
+    http_response_code(429);
+    echo json_encode(['reply' => 'You are asking very quickly. Please wait a minute and try again.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 $code = strtoupper(trim((string)($_POST['code'] ?? $_GET['code'] ?? '')));
 $question = trim((string)($_POST['message'] ?? $_GET['message'] ?? ''));

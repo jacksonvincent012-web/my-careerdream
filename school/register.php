@@ -1,7 +1,9 @@
 <?php header('Content-Type: text/html; charset=utf-8'); require '../db.php'; require '../helper.php';
 $msg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
-    if (trim($_POST['school_name'] ?? '') !== '' && trim($_POST['contact_name'] ?? '') !== '') {
+    if (!throttle('school_request', 3, 3600)) {
+        $msg = 'Too many requests from this session. Please wait an hour and try again.';
+    } elseif (trim($_POST['school_name'] ?? '') !== '' && trim($_POST['contact_name'] ?? '') !== '') {
         $pdo->prepare('INSERT INTO school_requests (school_name,county,subcounty,school_type,contact_name,contact_email,contact_phone) VALUES (?,?,?,?,?,?,?)')
             ->execute([trim($_POST['school_name']), trim($_POST['county']), trim($_POST['subcounty']), trim($_POST['school_type']), trim($_POST['contact_name']), trim($_POST['contact_email']), trim($_POST['contact_phone'])]);
         auditLog($pdo, 'submit_school_request', 'school_request', (int)$pdo->lastInsertId(), trim($_POST['school_name']));
