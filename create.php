@@ -45,7 +45,7 @@ foreach ($comboSets as $set) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Create My Career Profile</title>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=35">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 
@@ -149,6 +149,14 @@ foreach ($comboSets as $set) {
                 to be used for educational career guidance.</label>
             <label class="check"><input type="checkbox" name="public_consent" value="1">
                 I give permission for this learner's career card (including photo) to be shared publicly.</label>
+            <label class="check"><input type="checkbox" name="privacy_accept" value="1" required>
+                I have read and accept the <a href="privacy.php" target="_blank" rel="noopener">Privacy Policy</a>
+                and <a href="terms.php" target="_blank" rel="noopener">Terms of Use</a>, and I understand that
+                this data can be corrected or deleted at any time.</label>
+            <p class="hint">We collect the minimum needed for career guidance. Career cards are private unless you
+                give public-sharing consent above. Questions? Email
+                <a href="mailto:support@mycareerdream.co.ke">support@mycareerdream.co.ke</a> or call
+                <a href="tel:+254726542434">0726542434</a>.</p>
         </section>
 
         <button class="btn" type="submit"> CREATE MY CAREER PROFILE</button>

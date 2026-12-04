@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>School Login | My Career Dream</title>
-    <link rel="stylesheet" href="../style.css?v=34">
+    <link rel="stylesheet" href="../style.css?v=35">
     <style>
         .login-wrap {
             max-width: 430px;

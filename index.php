@@ -17,7 +17,7 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="My Career Dream helps Kenyan learners discover careers, choose subject combinations and build a shareable career profile.">
     <title>My Career Dream | My Future, My Choice, My Journey</title>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=35">
     <link rel="stylesheet" href="home.css?v=31">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
@@ -171,7 +171,10 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
                 <p><a href="mailto:support@mycareerdream.co.ke">support@mycareerdream.co.ke</a></p>
             </div>
         </div>
-        <p class="footer-copy">&copy; Copyright 2026 - All rights reserved - My Career Dream</p>
+        <p class="footer-copy">&copy; Copyright 2026 - All rights reserved - My Career Dream &middot;
+            <a href="privacy.php">Privacy Policy</a> &middot;
+            <a href="terms.php">Terms of Use</a> &middot;
+            <a href="help.php">How to use</a></p>
     </footer>
 
     <script>

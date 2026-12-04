@@ -7,7 +7,8 @@ $comboSets = [
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrfCheck($_POST['csrf'] ?? '')) die('Invalid request.');
 if (!empty($_POST['website'])) die('OK'); // bot caught
 if (trim($_POST['county'] ?? '') === '') die('County is required. <a href="create.php">Go back</a>');
-if (empty($_POST['guardian_consent'])) die('Consent is required.');
+if (empty($_POST['guardian_consent'])) die('Guardian or school consent is required. <a href="create.php">Go back</a>');
+if (empty($_POST['privacy_accept'])) die('Please accept the Privacy Policy and Terms of Use. <a href="create.php">Go back</a>');
 
 try {
   $photo = savePhoto($_FILES['photo']);
@@ -23,6 +24,7 @@ try {
       ->execute([trim($_POST['full_name']), trim($_POST['preferred_name']), $_POST['gender'], (int)$_POST['age'],
                  $_POST['grade'], $school_id, trim($_POST['school_other'] ?? ''), trim($_POST['county']), trim($_POST['subcounty']), $photo]);
   $lid = $pdo->lastInsertId();
+  $comboCode = strtoupper(trim((string)($_POST['combination_code'] ?? '')));
   auditLog($pdo, 'create_profile', 'learner', $lid, $career . ' | ' . $comboCode);
   $pdo->prepare('UPDATE learners SET learner_code=? WHERE learner_id=?')->execute([sprintf('MCD26-%05d', $lid), $lid]);
 
@@ -32,7 +34,6 @@ try {
       ->execute([$lid, $career, trim($_POST['reason']), $pathway, trim($_POST['future']), trim($_POST['inspiration']), $slug,
                  !empty($_POST['public_consent'])?1:0, 1, !empty($_POST['wants_guidance'])?1:0]);
 
-  $comboCode = strtoupper(trim((string)($_POST['combination_code'] ?? '')));
   if (preg_match('/^(ST|SS|AS)\d{4}$/', $comboCode)) {
     foreach ($comboSets as $set) {
       foreach ($set['combinations'] as $row) {

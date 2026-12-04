@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Support &amp; Resources | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=35">
     <link rel="stylesheet" href="home.css?v=30">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
@@ -137,7 +137,10 @@
                 <p><a href="mailto:support@mycareerdream.co.ke">support@mycareerdream.co.ke</a></p>
             </div>
         </div>
-        <p class="footer-copy">&copy; Copyright 2026 - All rights reserved - My Career Dream</p>
+        <p class="footer-copy">&copy; Copyright 2026 - All rights reserved - My Career Dream &middot;
+            <a href="privacy.php">Privacy Policy</a> &middot;
+            <a href="terms.php">Terms of Use</a> &middot;
+            <a href="help.php">How to use</a></p>
     </footer>
 </body>
 

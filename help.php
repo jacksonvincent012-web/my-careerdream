@@ -9,7 +9,7 @@ require 'helper.php';
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Simple step-by-step guide on how to use the My Career Dream website.">
     <title>How to Use | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=35">
     <link rel="stylesheet" href="home.css?v=31">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>
@@ -102,7 +102,13 @@ require 'helper.php';
                 <h4>How do I print a page?</h4>
                 <p>Press Ctrl+P (or Cmd+P). The print version removes menus and buttons automatically.</p>
                 <h4>Where is my data stored?</h4>
-                <p>In a secure database on the school/admin server. Admins can export it.</p>
+                <p>In a secure database on the school/admin server. Admins can export it. Read the
+                    <a href="privacy.php">Privacy Policy</a> for the full detail, including how to access, correct
+                    or delete your data.</p>
+                <h4>Can I delete my data?</h4>
+                <p>Yes. A parent, guardian or school can ask us to correct or delete a learner's data at any time.
+                    Email <a href="mailto:support@mycareerdream.co.ke">support@mycareerdream.co.ke</a> or call
+                    <a href="tel:+254726542434">0726542434</a>.</p>
                 <h4>Who do I contact for help?</h4>
                 <p>Call <a href="tel:+254726542434">0726542434</a> or email <a href="mailto:support@mycareerdream.co.ke">support@mycareerdream.co.ke</a>.</p>
             </div>
@@ -114,6 +120,9 @@ require 'helper.php';
         </div>
     </main>
 
-    <footer class="guide-footer">My Future. My Choice. My Journey.</footer>
+    <footer class="guide-footer">My Future. My Choice. My Journey. &middot;
+        <a href="privacy.php">Privacy Policy</a> &middot;
+        <a href="terms.php">Terms of Use</a> &middot;
+        <a href="support.php">Support</a></footer>
 </body>
 </html>

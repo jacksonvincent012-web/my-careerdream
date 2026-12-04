@@ -133,7 +133,7 @@ if ($combo) {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Careers linked to a senior school subject combination.">
     <title><?= $combo ? e($combo['code']) . ' Career Paths' : 'Combination not found' ?> | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=35">
     <link rel="stylesheet" href="toolkit.css?v=28">
     <link rel="stylesheet" href="combinations.css?v=28">
     <link rel="stylesheet" href="chat.css?v=3">

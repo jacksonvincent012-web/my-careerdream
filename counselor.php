@@ -143,7 +143,7 @@ if (isset($_GET['clear'])) {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="AI career counselor for Kenyan learners.">
     <title>Career Counselor | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=35">
     <link rel="stylesheet" href="showcase.css?v=8">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>

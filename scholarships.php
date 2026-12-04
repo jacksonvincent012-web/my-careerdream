@@ -14,7 +14,7 @@ $levels = array_values(array_unique(array_column($scholarships, 'level')));
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Scholarships and bursaries for Kenyan learners.">
     <title>Scholarships | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=35">
     <link rel="stylesheet" href="showcase.css?v=8">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
