@@ -18,7 +18,7 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
     <meta name="description" content="My Career Dream helps Kenyan learners discover careers, choose subject combinations and build a shareable career profile.">
     <title>My Career Dream | My Future, My Choice, My Journey</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=35">
+    <link rel="stylesheet" href="style.css?v=36">
     <link rel="stylesheet" href="home.css?v=31">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
@@ -159,7 +159,14 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
             </div>
             <div>
                 <h3>Quick links</h3>
-                <p>Use the navigation bar above to explore all sections.</p>
+                <ul>
+                    <li><a href="careers.php">Career guides</a></li>
+                    <li><a href="subject-combinations.php">Subject combinations</a></li>
+                    <li><a href="career-toolkit.php">Career toolkit</a></li>
+                    <li><a href="scholarships.php">Scholarships</a></li>
+                    <li><a href="testimonials.php">Testimonials</a></li>
+                    <li><a href="compare.php">Compare careers</a></li>
+                </ul>
             </div>
             <div>
                 <h3>Help</h3>

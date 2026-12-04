@@ -2,8 +2,10 @@
 .env
 .env.*
 
-# Local database dumps
+# Local database dumps (keep the schema, ignore one-off dumps)
 *.sql
+!schema.sql
+!career_guide.sql
 
 # Personal learner uploads / generated photos
 uploads/
@@ -16,6 +18,10 @@ _probe.php
 # Local generated screenshots / card renders
 *.jpeg
 *.png
+!favicon.png
+
+# Backups
+backups/
 
 # XAMPP / local machine files
 xampp/

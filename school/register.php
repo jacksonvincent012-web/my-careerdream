@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Onboard Your Institution | My Career Dream</title>
-    <link rel="stylesheet" href="../style.css?v=35">
+    <link rel="stylesheet" href="../style.css?v=36">
 <link rel="stylesheet" href="../mobile.css?v=2">
 </head>
 

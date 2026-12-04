@@ -1508,3 +1508,15 @@ a[href^="tel:"]:hover {
     color: #374151;
     font-size: 0.9rem;
 }
+/* Career list pagination */
+.guide-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 16px;
+    margin: 22px 0 6px;
+}
+.guide-pagination .guide-count {
+    margin: 0;
+}

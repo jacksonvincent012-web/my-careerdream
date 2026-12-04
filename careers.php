@@ -85,6 +85,20 @@ foreach ($combined as $career) {
 }
 $careers = $filtered;
 
+// Paginate the grid so 199 cards do not load at once.
+$perPage = 24;
+$filteredTotal = count($careers);
+$pages = max(1, (int)ceil($filteredTotal / $perPage));
+$page = min(max(1, (int)($_GET['page'] ?? 1)), $pages);
+$pageStart = ($page - 1) * $perPage;
+$pageCareers = array_slice($careers, $pageStart, $perPage);
+$pageQuery = ['q' => $q, 'pathway' => $pathway];
+$pageUrl = function (int $n) use ($pageQuery) {
+    $qs = array_filter($pageQuery, fn($v) => $v !== '');
+    $qs['page'] = $n;
+    return 'careers.php?' . http_build_query($qs);
+};
+
 $pathways = array_values(array_unique(array_map(fn($c) => $c['pathway'], $combined)));
 sort($pathways, SORT_NATURAL | SORT_FLAG_CASE);
 $total = count($combined);
@@ -98,7 +112,7 @@ $total = count($combined);
     <meta name="description" content="Explore career guides for Kenyan learners: duties, required subjects, skills, training, institutions, salary ranges, and demand.">
     <title>Career Guides | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=35">
+    <link rel="stylesheet" href="style.css?v=36">
     <link rel="stylesheet" href="hero.css?v=29">
     <link rel="stylesheet" href="showcase.css?v=8">
 <link rel="stylesheet" href="mobile.css?v=2">
@@ -229,7 +243,12 @@ $total = count($combined);
             </div>
 
             <p class="guide-count">
-                Showing <?= count($careers) ?> of <?= $total ?> careers
+                <?php if ($filteredTotal): ?>
+                    Showing <?= $pageStart + 1 ?>&ndash;<?= min($pageStart + $perPage, $filteredTotal) ?>
+                    of <?= $filteredTotal ?> careers
+                <?php else: ?>
+                    No careers found
+                <?php endif; ?>
                 <?php if ($q !== ''): ?>
                     for &ldquo;<?= e($q) ?>&rdquo;
                 <?php endif; ?>
@@ -255,7 +274,7 @@ $total = count($combined);
                             'ARTS & SPORTS' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
                         ];
                         ?>
-                        <?php foreach (array_values($careers) as $i => $c): ?>
+                        <?php foreach (array_values($pageCareers) as $i => $c): ?>
                             <?php $pathway = (string)($c['pathway'] ?? ''); ?>
                             <?php $href = $c['slug'] ? 'career.php?slug=' . urlencode($c['slug']) : 'career.php?name=' . urlencode($c['career_name']); ?>
                             <?php $img = careerCardImage($c['career_name'], $c['slug']); ?>
@@ -278,6 +297,18 @@ $total = count($combined);
                     </div>
                 </div>
             </section>
+
+            <?php if ($pages > 1): ?>
+            <nav class="guide-pagination" aria-label="Career pages">
+                <?php if ($page > 1): ?>
+                    <a class="guide-quick-pill" href="<?= e($pageUrl($page - 1)) ?>">&larr; Previous</a>
+                <?php endif; ?>
+                <span class="guide-count">Page <?= $page ?> of <?= $pages ?></span>
+                <?php if ($page < $pages): ?>
+                    <a class="guide-quick-pill" href="<?= e($pageUrl($page + 1)) ?>">Next &rarr;</a>
+                <?php endif; ?>
+            </nav>
+            <?php endif; ?>
         <?php endif; ?>
 
         <section class="guide-section">

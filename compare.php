@@ -34,7 +34,7 @@ function guideText($text): string
     <meta name="description" content="Compare two careers side by side.">
     <title>Career Comparison | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=35">
+    <link rel="stylesheet" href="style.css?v=36">
     <link rel="stylesheet" href="showcase.css?v=8">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
