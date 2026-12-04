@@ -21,7 +21,7 @@ $wa   = 'https://wa.me/?text=' . rawurlencode($msg);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Your Career Dream is Ready! | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="style.css?v=37">
     <link rel="stylesheet" href="profile.css?v=28">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>

@@ -43,7 +43,7 @@ $wa = 'https://wa.me/?text=' . rawurlencode($msg);
         <meta property="og:image" content="<?= UPLOAD_URL . e($d['photo_file']) ?>">
     <?php endif; ?>
     <meta property="og:url" content="<?= e($url) ?>">
-    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="style.css?v=37">
     <link rel="stylesheet" href="profile.css?v=28">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>

@@ -44,7 +44,7 @@ $quickSubjects = [
     <meta name="description" content="Explore subject combinations for the STEM, Social Sciences, and Arts & Sports Science pathways.">
     <title>Subject Combinations | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="style.css?v=37">
     <link rel="stylesheet" href="toolkit.css?v=28">
     <link rel="stylesheet" href="combinations.css?v=28">
 <link rel="stylesheet" href="mobile.css?v=2">

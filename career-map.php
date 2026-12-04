@@ -24,7 +24,7 @@ foreach ($careers as $c) {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Explore how careers connect across pathways.">
     <title>Career Pathway Map | My Career Dream</title>
-    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="style.css?v=37">
     <link rel="stylesheet" href="showcase.css?v=8">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>

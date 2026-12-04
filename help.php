@@ -10,17 +10,18 @@ require 'helper.php';
     <meta name="description" content="Simple step-by-step guide on how to use the My Career Dream website.">
     <title>How to Use | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="style.css?v=37">
     <link rel="stylesheet" href="home.css?v=31">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 <body class="create-page guide-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="top">
         <h1>MY CAREER DREAM</h1>
         <p>How to use this website</p>
     </header>
 
-    <main class="guide-wrap">
+    <main id="main" class="guide-wrap">
         <section class="guide-hero guide-hero--bold">
             <p class="guide-eyebrow">Help &amp; guidelines</p>
             <h2>How to use My Career Dream</h2>

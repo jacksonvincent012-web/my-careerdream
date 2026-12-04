@@ -1520,3 +1520,28 @@ a[href^="tel:"]:hover {
 .guide-pagination .guide-count {
     margin: 0;
 }
+
+/* Accessibility: visible keyboard focus and a skip link */
+:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 9999;
+    padding: 10px 16px;
+    border-radius: 0 0 10px 0;
+    background: #ffffff;
+    color: var(--primary, #1E2E8A);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.skip-link:focus {
+    left: 0;
+}
+@media print {
+    .skip-link { display: none; }
+}

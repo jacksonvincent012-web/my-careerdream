@@ -112,13 +112,14 @@ $total = count($combined);
     <meta name="description" content="Explore career guides for Kenyan learners: duties, required subjects, skills, training, institutions, salary ranges, and demand.">
     <title>Career Guides | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="style.css?v=37">
     <link rel="stylesheet" href="hero.css?v=29">
     <link rel="stylesheet" href="showcase.css?v=8">
 <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 
 <body class="create-page guide-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <section class="hero-page">
         <div class="hero-overlay"></div>
 
@@ -195,7 +196,7 @@ $total = count($combined);
         <p>Career guides for Kenyan learners</p>
     </header>
 
-    <main class="guide-wrap">
+    <main id="main" class="guide-wrap">
         <section class="guide-hero guide-hero--bold">
             <p class="guide-eyebrow">Career guide</p>
             <h2>Explore careers that fit your future.</h2>

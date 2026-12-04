@@ -58,6 +58,7 @@ include '_header.php'; ?>
             <td><?= e($r['status']) ?></td>
             <td>
                 <a href="../profile.php?s=<?= urlencode($r['profile_slug']) ?>" target="_blank">View</a>
+                <a href="learner_edit.php?id=<?= (int)$r['learner_id'] ?>">Edit</a>
                 <form method="post" style="display:inline">
                     <input type="hidden" name="csrf" value="<?= csrfToken() ?>">
                     <input type="hidden" name="id" value="<?= $r['learner_id'] ?>">

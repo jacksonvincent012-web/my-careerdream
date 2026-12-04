@@ -15,8 +15,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
       $msg = 'School login created.';
     } catch (PDOException $e) { $msg = 'That email already exists.'; }
   } elseif (($_POST['do'] ?? '') === 'user') $msg = 'Password must be at least 8 characters.';
+
+  if (($_POST['do'] ?? '') === 'reset_password') {
+    $adminId = (int)($_POST['admin_id'] ?? 0);
+    $newPass = (string)($_POST['new_password'] ?? '');
+    if (strlen($newPass) < 8) {
+      $msg = 'The new password must be at least 8 characters.';
+    } else {
+      $pdo->prepare("UPDATE admin_users SET password_hash = ? WHERE admin_id = ? AND role = 'school'")
+          ->execute([password_hash($newPass, PASSWORD_DEFAULT), $adminId]);
+      auditLog($pdo, 'reset_school_password', 'admin_user', $adminId, null);
+      $msg = 'Password reset. Share the new password with the school.';
+    }
+  }
 }
 $schools = $pdo->query('SELECT s.*, (SELECT COUNT(*) FROM learners l WHERE l.school_id=s.school_id) n FROM schools s ORDER BY school_name')->fetchAll();
+$accounts = $pdo->query("SELECT a.admin_id, a.name, a.email, s.school_name
+                         FROM admin_users a LEFT JOIN schools s ON s.school_id = a.school_id
+                         WHERE a.role = 'school' ORDER BY a.name")->fetchAll();
 include '_header.php'; ?>
 
 <h2>Schools</h2>
@@ -60,6 +76,33 @@ include '_header.php'; ?>
         <?php foreach ($schools as $s) echo '<tr><td>' . e($s['school_name']) . '</td><td>' . e($s['county']) . '</td><td>' . e($s['school_type']) . '</td><td>' . $s['n'] . '</td></tr>'; ?>
     </table>
 </div>
+
+<section class="card">
+    <h3>School logins</h3>
+    <p class="hint">If a school loses its password, set a new one here and share it with them.</p>
+    <div class="tablewrap">
+        <table>
+            <tr><th>Name</th><th>Email</th><th>School</th><th>Reset password</th></tr>
+            <?php foreach ($accounts as $a): ?>
+            <tr>
+                <td><?= e($a['name']) ?></td>
+                <td><?= e($a['email']) ?></td>
+                <td><?= e($a['school_name'] ?: '—') ?></td>
+                <td>
+                    <form method="post" style="display:flex;gap:8px;align-items:center">
+                        <input type="hidden" name="csrf" value="<?= csrfToken() ?>">
+                        <input type="hidden" name="do" value="reset_password">
+                        <input type="hidden" name="admin_id" value="<?= (int)$a['admin_id'] ?>">
+                        <input type="password" name="new_password" minlength="8" placeholder="New password" required
+                               style="max-width:180px">
+                        <button class="lnk" type="submit">Reset</button>
+                    </form>
+                </td>
+            </tr>
+            <?php endforeach; if (!$accounts) echo '<tr><td colspan="4">No school logins yet.</td></tr>'; ?>
+        </table>
+    </div>
+</section>
 </main>
 </body>
 
