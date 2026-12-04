@@ -12,7 +12,7 @@ services:
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
-    healthCheckPath: /
+    healthCheckPath: /index.php
     autoDeploy: true
     envVars:
       - key: APP_ENV

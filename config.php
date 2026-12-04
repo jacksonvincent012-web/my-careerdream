@@ -46,3 +46,11 @@ define('MAX_PHOTO', 5 * 1024 * 1024);
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+/* Security headers for hosts that do not read .htaccess (e.g. the Docker image). */
+if (PHP_SAPI !== 'cli' && !headers_sent()) {
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
+}

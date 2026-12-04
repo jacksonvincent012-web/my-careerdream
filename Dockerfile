@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.2-cli
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libpng-dev libjpeg-dev libfreetype6-dev \
@@ -8,11 +8,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /var/www/html
 
-COPY . /var/www/html/mycareerdream
+# Served at the domain root, so BASE_URL resolves to "" and links stay clean.
+COPY . /var/www/html
 
-RUN chown -R www-data:www-data /var/www/html/mycareerdream
+RUN chown -R www-data:www-data /var/www/html
 
 ENV PORT=8080
 EXPOSE 8080
 
-CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-8080} -t /var/www/html/mycareerdream"]
+CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-8080} router.php"]
