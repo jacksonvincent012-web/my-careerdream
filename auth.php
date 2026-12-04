@@ -38,9 +38,7 @@ function requireLogin(array $roles = ['admin', 'school']) {
   }
 
   if (!$user || !in_array($user['role'] ?? '', $roles, true)) {
-    $login = (($user['role'] ?? '') === 'school')
-      ? '/school/login.php'
-      : '/admin/login.php';
+    $login = in_array('admin', $roles, true) ? '/admin/login.php' : '/school/login.php';
     header('Location: ' . BASE_URL . $login);
     exit;
   }
@@ -51,4 +49,15 @@ function scopeSql() {
   return (($_SESSION['user']['role'] ?? '') === 'school')
     ? ' AND l.school_id = ' . (int)($_SESSION['user']['school_id'] ?? 0)
     : '';
+}
+
+/**
+ * Admin pages: allow admins, but send school accounts to their own portal.
+ */
+function requireAdminArea() {
+  requireLogin(['admin', 'school']);
+  if (($_SESSION['user']['role'] ?? '') === 'school') {
+    header('Location: ' . BASE_URL . '/school/dashboard.php');
+    exit;
+  }
 }

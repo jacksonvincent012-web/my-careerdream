@@ -1,4 +1,4 @@
-<?php require '../auth.php'; requireLogin();
+<?php require '../auth.php'; requireAdminArea();
 $sc = scopeSql();
 $pathway = trim((string)($_GET['pathway'] ?? ''));
 $county = trim((string)($_GET['county'] ?? ''));

@@ -1,5 +1,5 @@
 <?php
 require '../auth.php';
-requireLogin();
+requireAdminArea();
 header('Location: dashboard.php');
 exit;

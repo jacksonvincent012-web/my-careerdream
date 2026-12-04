@@ -467,6 +467,18 @@ body.landing-page {
 	color: rgba(255, 255, 255, 0.8);
 	font-size: 0.78rem;
 }
+.adm-school {
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+	font-size: 0.76rem;
+	font-weight: 600;
+	max-width: 240px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
 .adm-nav .grow {
 	flex: 1;
 }

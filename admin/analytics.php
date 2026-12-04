@@ -1,4 +1,4 @@
-<?php require '../auth.php'; requireLogin();
+<?php require '../auth.php'; requireAdminArea();
 $sc = scopeSql();
 $from = " FROM career_profiles p JOIN learners l ON l.learner_id=p.learner_id WHERE 1=1 $sc";
 

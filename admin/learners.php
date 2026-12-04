@@ -1,4 +1,4 @@
-<?php require '../auth.php'; requireLogin();
+<?php require '../auth.php'; requireAdminArea();
 $u = $_SESSION['user']; $sc = scopeSql();
 
 // Approve / hide a profile

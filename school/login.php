@@ -2,7 +2,8 @@
 require_once __DIR__ . '/../auth.php';
 
 if (!empty($_SESSION['user'])) {
-    header('Location: ' . BASE_URL . '/admin/dashboard.php');
+    $target = (($_SESSION['user']['role'] ?? '') === 'school') ? '/school/dashboard.php' : '/admin/dashboard.php';
+    header('Location: ' . BASE_URL . $target);
     exit;
 }
 
@@ -39,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['school_tries'] = 0;
             unset($_SESSION['school_last_try']);
 
-            header('Location: ' . BASE_URL . '/admin/dashboard.php');
+            header('Location: ' . BASE_URL . '/school/dashboard.php');
             exit;
         }
 

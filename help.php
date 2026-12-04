@@ -66,15 +66,22 @@ require 'helper.php';
         <section id="teacher" class="guide-section">
             <h2>For teachers &amp; schools</h2>
             <h3 class="tk-sub">1. Log in</h3>
-            <p>Open <a href="school/login.php">School login</a> (or <a href="admin/login.php">Admin login</a>) and sign in.</p>
-            <h3 class="tk-sub">2. View learners</h3>
-            <p>In the admin dashboard, open <strong>Learners</strong> to see profiles and combinations chosen.</p>
-            <h3 class="tk-sub">3. Print a report</h3>
-            <p>Click <strong>Print this report</strong> on the dashboard — it prints a clean paper copy (no menus).</p>
-            <h3 class="tk-sub">4. Support learners</h3>
-            <p>Use <a href="career-toolkit.php">Career Toolkit</a> and <a href="subject-combinations.php">Subject Combinations</a> to guide learners. The <a href="careers.php">career guides</a> give full details.</p>
-            <h3 class="tk-sub">5. Onboard your school</h3>
-            <p>Go to <a href="schools.php">Schools</a> and submit a request, or register at <a href="school/register.php">School register</a>.</p>
+            <p>Open <a href="school/login.php">School login</a> and sign in with the account your administrator created.
+                School accounts only ever see their own learners.</p>
+            <h3 class="tk-sub">2. Your school dashboard</h3>
+            <p>The dashboard shows your learners, the careers and pathways they chose, learners by grade, and who has
+                asked for guidance. Use <strong>Print this report</strong> for a clean paper copy.</p>
+            <h3 class="tk-sub">3. Manage learners</h3>
+            <p>Open <strong>Learners</strong> to search by name, code or career, filter by pathway or guidance request,
+                view a learner's profile, or hide a profile from public view.</p>
+            <h3 class="tk-sub">4. Add a learner</h3>
+            <p>Open the <a href="create.php">profile form</a> and select your school. The learner then appears in your
+                dashboard automatically.</p>
+            <h3 class="tk-sub">5. Account settings</h3>
+            <p>Use <strong>Settings</strong> to see your school details and change your password.</p>
+            <h3 class="tk-sub">6. Onboard a new school</h3>
+            <p>Go to <a href="schools.php">Schools</a> and submit a request, or register at
+                <a href="school/register.php">School register</a>. An administrator will review it.</p>
         </section>
 
         <section id="admin" class="guide-section">
