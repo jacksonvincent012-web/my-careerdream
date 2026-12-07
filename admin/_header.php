@@ -40,7 +40,7 @@
         <a href="dashboard.php">Dashboard</a>
         <a href="analytics.php">Analytics</a>
         <a href="learners.php">Learners</a>
-        <?php if ($u['role'] === 'admin'): ?><a href="traffic.php">Traffic</a><a href="testimonials.php">Testimonials</a><a href="scholarships.php">Scholarships</a><a href="schools.php">Schools</a><a href="school_requests.php">Onboarding</a><a href="audit_logs.php">Audit log</a><?php endif; ?>
+        <?php if ($u['role'] === 'admin'): ?><a href="traffic.php">Traffic</a><a href="careers.php">Career editor</a><a href="testimonials.php">Testimonials</a><a href="scholarships.php">Scholarships</a><a href="schools.php">Schools</a><a href="school_requests.php">Onboarding</a><a href="audit_logs.php">Audit log</a><?php endif; ?>
         <a href="../careers.php">Career Guides</a>
         <span class="grow"></span>
         <small><?= e($u['name']) ?> (<?= e($u['role']) ?>)</small>

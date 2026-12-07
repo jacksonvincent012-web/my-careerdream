@@ -16,6 +16,14 @@ if ($uri === '/sitemap.xml') {
     return true;
 }
 
+// Never serve generated cache, backups, tests, tools or dot-files.
+if (preg_match('#(^|/)(cache|backups|tools|tests|\.git)/#i', $uri)
+    || preg_match('#\.(sql|log|env)$#i', $uri)) {
+    http_response_code(404);
+    require __DIR__ . '/404.php';
+    return true;
+}
+
 // Real files (CSS, images, favicon, PHP pages) are served directly.
 $target = __DIR__ . $uri;
 if ($uri !== '/' && is_file($target)) {

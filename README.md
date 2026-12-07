@@ -15,10 +15,11 @@ Built with PHP 8.2 + MySQL/MariaDB. Runs on XAMPP, shared hosting, or Docker.
    C:\xampp\mysql\bin\mysql.exe -u root mycareerdream < career_guide.sql
    ```
 
-4. Load the sample testimonials and scholarships:
+4. Load the sample content and warm the career cache:
 
    ```bash
    php tools\seed_content.php
+   php tools\refresh_cache.php
    ```
 
 5. Open `http://localhost/mycareerdream/`
@@ -36,12 +37,15 @@ Full instructions for Hostinger, Render and a permanent public link are in
 - **School portal** — school-scoped dashboard, learner list, search, print and password settings.
 - **Admin dashboard** - stats, traffic, charts, learner editing, school management, password resets,
   audit logs and CSV export.
-- **Editable content** - add, edit, hide or delete testimonials and scholarships without touching code.
+- **Editable content** - add, edit, hide or delete testimonials and scholarships, and override the text
+  or photo of any career guide, without touching code.
 - **Privacy & consent** — a full privacy policy, terms of use and an enforceable consent step.
 - **Mobile friendly** — works on phones via QR code.
 - **Help page** — step-by-step guides for learners, teachers and admins.
 - **SEO basics** — branded 404, `robots.txt`, dynamic `sitemap.xml`, favicon and social preview tags.
-- **Safety** — CSRF protection, rate limiting, hardened uploads, scoped school access and security headers.
+- **Safety** - CSRF protection, rate limiting, hardened uploads, scoped school access and security headers.
+- **Performance** - cached career directory, query indexes, gzip compression and 30-day caching for
+  CSS, fonts and photos.
 - **Backups & tests** — a daily backup script and lint/smoke tests.
 
 ## Admin access (local only)
@@ -57,11 +61,22 @@ login above is always required.
 An administrator creates school logins in **Admin → Schools → Create school / teacher login**.
 School users sign in at `/school/login.php` and only ever see their own learners.
 
+## Performance
+
+- The career list is cached in `cache/career-directory.json`. Rebuild it after changing the toolkit
+  data or the `careers` table with `php tools/refresh_cache.php`, or from
+  **Admin > Career editor > Rebuild the public career list cache**.
+- The `cache/` folder must be writable by PHP. If it is not, the app falls back to the system temp folder.
+- Existing databases should run `php tools/migrate_indexes.php` once to add the query indexes.
+- Keep OPcache, `mod_deflate` and `mod_expires` enabled on the host. The `.htaccess` compresses text
+  and tells browsers to cache CSS, JavaScript, fonts and photos for 30 days.
+
 ## Tests
 
 ```bash
 php tests/lint.php
 php tests/smoke.php
+php tests/load.php http://localhost/mycareerdream/ 100 10
 ```
 
 ## Backups

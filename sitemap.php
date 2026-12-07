@@ -2,7 +2,6 @@
 header('Content-Type: application/xml; charset=utf-8');
 require 'db.php';
 require 'helper.php';
-require_once 'toolkit_guide.php';
 
 $base = rtrim(BASE_URL, '/');
 $today = date('Y-m-d');
@@ -28,38 +27,13 @@ foreach ($static as $path => $priority) {
     $urls[] = ['loc' => $base . '/' . $path, 'priority' => $priority];
 }
 
-// Careers stored in the database
-$rows = $pdo->query('SELECT slug, career_name FROM careers ORDER BY career_name')->fetchAll();
-foreach ($rows as $r) {
-    if (!empty($r['slug'])) {
-        $urls[] = ['loc' => $base . '/career.php?slug=' . urlencode($r['slug']), 'priority' => '0.7'];
-    }
-}
-
-// Careers that only exist in the guidance toolkit
-$toolkit = require __DIR__ . '/career_toolkit_data.php';
-$sources = ['stemLinkage', 'socialLinkage', 'artsLinkage', 'compulsory', 'stemTracks', 'socialTracks', 'artsTracks'];
-$seen = [];
-foreach ($rows as $r) {
-    $seen[mb_strtolower(trim($r['career_name']))] = true;
-}
-$names = [];
-foreach ($sources as $key) {
-    foreach (($toolkit[$key] ?? []) as $row) {
-        foreach (($row['careers'] ?? []) as $careerName) {
-            $name = trim($careerName);
-            $k = mb_strtolower($name);
-            if ($name === '' || isset($seen[$k])) {
-                continue;
-            }
-            $seen[$k] = true;
-            $names[] = $name;
-        }
-    }
-}
-sort($names, SORT_NATURAL | SORT_FLAG_CASE);
-foreach ($names as $name) {
-    $urls[] = ['loc' => $base . '/career.php?name=' . urlencode($name), 'priority' => '0.6'];
+// Every career in the site directory (database guides + guidance toolkit).
+require_once __DIR__ . '/career_directory.php';
+foreach (careerDirectory($pdo) as $career) {
+    $loc = !empty($career['slug'])
+        ? $base . '/career.php?slug=' . urlencode($career['slug'])
+        : $base . '/career.php?name=' . urlencode($career['career_name']);
+    $urls[] = ['loc' => $loc, 'priority' => !empty($career['slug']) ? '0.7' : '0.6'];
 }
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";

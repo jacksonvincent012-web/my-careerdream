@@ -2,73 +2,34 @@
 header('Content-Type: text/html; charset=utf-8');
 require 'db.php';
 require 'helper.php';
+require_once __DIR__ . '/career_catalog.php';
+require_once __DIR__ . '/career_directory.php';
 
 $q = trim((string)($_GET['q'] ?? ''));
 $pathway = trim((string)($_GET['pathway'] ?? ''));
 
-/* Combine the site's full guides with every career named in the guidance toolkit. */
-$combined = [];
-$seen = [];
+/* The career list is cached in cache/career-directory.json (see career_directory.php). */
+$combined = careerDirectory($pdo);
 
-foreach ($pdo->query('SELECT career_id, career_name, slug, pathway, summary, salary_range, demand FROM careers') as $career) {
-    $combined[] = [
-        'type' => 'guide',
-        'career_id' => $career['career_id'],
-        'career_name' => $career['career_name'],
-        'slug' => $career['slug'],
-        'pathway' => $career['pathway'] ?: 'General',
-        'summary' => $career['summary'],
-        'salary_range' => $career['salary_range'],
-        'demand' => $career['demand'],
-    ];
-    $seen[mb_strtolower(trim($career['career_name']))] = true;
+/* Apply admin edits so the list shows the same text as the guide page. */
+$overrides = [];
+foreach ($pdo->query('SELECT career_name, pathway, summary, salary_range, demand, image FROM career_overrides') as $row) {
+    $overrides[careerKey((string)$row['career_name'])] = $row;
 }
-
-$toolkit = require __DIR__ . '/career_toolkit_data.php';
-require_once __DIR__ . '/toolkit_guide.php';
-$directorySources = [
-    'stemLinkage' => 'STEM',
-    'socialLinkage' => 'Social Sciences',
-    'artsLinkage' => 'Arts & Sports Science',
-    'compulsory' => 'Compulsory subjects',
-    'stemTracks' => 'STEM',
-    'socialTracks' => 'Social Sciences',
-    'artsTracks' => 'Arts & Sports Science',
-];
-$directory = [];
-foreach ($directorySources as $key => $source) {
-    foreach ($toolkit[$key] as $row) {
-        foreach ($row['careers'] as $careerName) {
-            $name = trim($careerName);
-            if ($name === '') {
-                continue;
+if ($overrides) {
+    foreach ($combined as &$career) {
+        $override = $overrides[careerKey($career['career_name'])] ?? null;
+        if (!$override) {
+            continue;
+        }
+        foreach (['pathway', 'summary', 'salary_range', 'demand', 'image'] as $field) {
+            if (array_key_exists($field, $override) && $override[$field] !== null && $override[$field] !== '') {
+                $career[$field] = $override[$field];
             }
-            $directory[$name][] = $source;
         }
     }
+    unset($career);
 }
-ksort($directory, SORT_NATURAL | SORT_FLAG_CASE);
-
-foreach ($directory as $name => $sources) {
-    $key = mb_strtolower(trim($name));
-    if (isset($seen[$key])) {
-        continue;
-    }
-    $generated = toolkitGuide($name);
-    $combined[] = [
-        'type' => 'guide',
-        'career_id' => null,
-        'career_name' => $name,
-        'slug' => null,
-        'pathway' => $sources[0] ?? 'Toolkit',
-        'summary' => mb_substr($generated['description'] ?? ($generated['summary'] ?? 'Explore the ' . $name . ' career: subjects, training and job outlook in Kenya.'), 0, 150) . (mb_strlen($generated['description'] ?? '') > 150 ? '...' : ''),
-        'salary_range' => $generated['salary_range'] ?? null,
-        'demand' => $generated['demand'] ?? null,
-    ];
-    $seen[$key] = true;
-}
-
-usort($combined, fn($a, $b) => strcasecmp($a['career_name'], $b['career_name']));
 
 $filtered = [];
 foreach ($combined as $career) {
@@ -278,7 +239,7 @@ $total = count($combined);
                         <?php foreach (array_values($pageCareers) as $i => $c): ?>
                             <?php $pathway = (string)($c['pathway'] ?? ''); ?>
                             <?php $href = $c['slug'] ? 'career.php?slug=' . urlencode($c['slug']) : 'career.php?name=' . urlencode($c['career_name']); ?>
-                            <?php $img = careerCardImage($c['career_name'], $c['slug']); ?>
+                            <?php $img = !empty($c['image']) ? $c['image'] : careerCardImage($c['career_name'], $c['slug']); ?>
                             <a class="showcase-card" href="<?= e($href) ?>">
                                 <div class="showcase-card-img">
                                     <img src="<?= e($img) ?>" alt="Kenyan learners at school" loading="lazy" width="400" height="220">

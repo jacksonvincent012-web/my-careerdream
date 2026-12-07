@@ -23,5 +23,8 @@ _probe.php
 # Backups
 backups/
 
+# Generated page cache
+cache/
+
 # XAMPP / local machine files
 xampp/

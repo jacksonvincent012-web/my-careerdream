@@ -2,6 +2,7 @@
 header('Content-Type: text/html; charset=utf-8');
 require 'db.php';
 require 'helper.php';
+require_once __DIR__ . '/career_catalog.php';
 
 function tkNorm(string $value): string
 {
@@ -107,6 +108,12 @@ if (!$c) {
     }
 }
 
+if ($c) {
+    if ($override = careerOverride($pdo, (string)$c['career_name'])) {
+        $c = applyCareerOverride($c, $override);
+    }
+}
+
 if (!$c) {
     http_response_code(404);
     ?>
@@ -146,9 +153,10 @@ $skills = guideLines($c['skills'] ?? '');
 $training = guideLines($c['training'] ?? '');
 $institutions = guideLines($c['institutions'] ?? '');
 $subjects = guideChips($c['required_subjects'] ?? '');
+$heroImage = !empty($c['image']) ? (string)$c['image'] : careerImage($c['slug'] ?: $c['career_name']);
 
 $details = require __DIR__ . '/career_details.php';
-$extra = $details[$c['slug']] ?? [];
+$extra = !empty($c['slug']) ? ($details[$c['slug']] ?? []) : [];
 $bodyLinks = require __DIR__ . '/body_links.php';
 $progression = $extra['progression'] ?? [];
 $updates = $extra['updates'] ?? [];
@@ -185,7 +193,7 @@ if ($relatedSlugs) {
     <main class="guide-wrap">
         <section class="guide-hero">
             <a class="guide-back" href="careers.php">&larr; All careers</a>
-            <img class="guide-hero-img" src="<?= e(careerImage($c['slug'] ?: $c['career_name'])) ?>" alt="<?= e($c['career_name']) ?> career photo" width="400" height="240">
+            <img class="guide-hero-img" src="<?= e($heroImage) ?>" alt="<?= e($c['career_name']) ?> career photo" width="400" height="240">
             <span class="guide-badge"><?= e($c['pathway']) ?></span>
             <h2><?= e($c['career_name']) ?></h2>
             <p class="guide-summary"><?= e($c['summary']) ?></p>
@@ -209,7 +217,7 @@ if ($relatedSlugs) {
                 </div>
                 <div>
                     <b>Guide updated</b>
-                    <span><?= empty($c['_toolkit']) ? 'November 2026' : 'Guidance toolkit' ?></span>
+                    <span><?php if (!empty($c['_edited'])): ?><?= !empty($c['_updated_at']) ? 'Edited ' . e(date('M Y', strtotime($c['_updated_at']))) : 'Edited by admin' ?><?php else: ?><?= empty($c['_toolkit']) ? 'November 2026' : 'Guidance toolkit' ?><?php endif; ?></span>
                 </div>
             </div>
         </section>

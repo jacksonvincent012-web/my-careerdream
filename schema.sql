@@ -165,3 +165,37 @@ CREATE TABLE scholarships (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_scholarships_order (status, sort_order)
 );
+
+CREATE TABLE career_overrides (
+  override_id INT AUTO_INCREMENT PRIMARY KEY,
+  career_name VARCHAR(120) NOT NULL,
+  pathway VARCHAR(60) NULL,
+  summary VARCHAR(255) NULL,
+  description TEXT NULL,
+  required_subjects VARCHAR(255) NULL,
+  duties TEXT NULL,
+  skills TEXT NULL,
+  training TEXT NULL,
+  institutions TEXT NULL,
+  salary_range VARCHAR(120) NULL,
+  demand VARCHAR(120) NULL,
+  image VARCHAR(255) NULL,
+  updated_by VARCHAR(100) NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_career_override (career_name)
+);
+
+-- Query indexes for larger school datasets. Existing installs can run
+-- php tools/migrate_indexes.php instead of re-importing the schema.
+CREATE INDEX idx_learners_status_created ON learners (status, created_at);
+CREATE INDEX idx_learners_county ON learners (county);
+CREATE INDEX idx_learners_grade ON learners (grade);
+CREATE INDEX idx_profiles_pathway ON career_profiles (pathway);
+CREATE INDEX idx_profiles_created ON career_profiles (created_at);
+CREATE INDEX idx_profiles_career ON career_profiles (career_name);
+CREATE INDEX idx_profiles_guidance ON career_profiles (wants_guidance);
+CREATE INDEX idx_combos_learner_id ON learner_combinations (learner_id, id);
+CREATE INDEX idx_audit_created ON audit_logs (created_at);
+CREATE INDEX idx_audit_action ON audit_logs (action);
+CREATE INDEX idx_requests_status_created ON school_requests (status, created_at);
+CREATE INDEX idx_schools_name ON schools (school_name);

@@ -16,10 +16,11 @@ This project runs on any PHP 8.2+ host with MySQL/MariaDB. Pick one option below
    C:\xampp\mysql\bin\mysql.exe -u root mycareerdream < career_guide.sql
    ```
 
-4. Load the sample testimonials and scholarships:
+4. Load the sample testimonials and scholarships, and warm the career cache:
 
    ```bash
    php tools\seed_content.php
+   php tools\refresh_cache.php
    ```
 
 5. Open `http://localhost/mycareerdream/`
@@ -155,11 +156,29 @@ mysql -u root mycareerdream < backups/mycareerdream-2026-12-04-033206.sql
 
 ---
 
+## Performance and scale
+
+- Run `php tools/migrate_indexes.php` once on an existing database. Fresh imports get the same
+  indexes from `schema.sql`.
+- Make `cache/` writable by PHP (`chmod 775 cache`) and pre-build the career list with
+  `php tools/refresh_cache.php`.
+- Enable **OPcache** in PHP (Hostinger enables it by default). Suggested settings:
+  `opcache.enable=1`, `opcache.memory_consumption=128`, `opcache.max_accelerated_files=10000`,
+  `opcache.validate_timestamps=1`, `opcache.revalidate_freq=2`.
+- Keep `mod_deflate` and `mod_expires` enabled. The `.htaccess` compresses text responses and
+  caches CSS, JavaScript, fonts and photos for 30 days.
+- Measure before and after changes with `php tests/load.php <base-url> 100 10`.
+- For a much larger rollout, move sessions and cache to Redis/APCu, serve images through a CDN
+  and add a read replica for MySQL.
+
+---
+
 ## Tests
 
 ```bash
 php tests/lint.php     # syntax-check every PHP file
 php tests/smoke.php    # load the main pages and check for errors
+php tests/load.php http://localhost/mycareerdream/ 100 10   # simple load probe
 ```
 
 `tests/smoke.php` accepts a base URL:
@@ -178,6 +197,8 @@ GitHub Actions runs the lint test on every push (`.github/workflows/php-lint.yml
 - [ ] Set `DB_*` values for the real database
 - [ ] Import `schema.sql` and `career_guide.sql`
 - [ ] Run `php tools/seed_content.php` (or add content in the admin area)
+- [ ] Make `cache/` writable and run `php tools/refresh_cache.php`
+- [ ] Run `php tools/migrate_indexes.php` if the database already existed
 - [ ] Confirm `https://` works and redirects from `http://`
 - [ ] Open `privacy.php` and update the contact details if they differ
 - [ ] Test: create a profile, open the career card, log in as a school
