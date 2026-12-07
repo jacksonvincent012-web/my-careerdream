@@ -15,6 +15,7 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require __DIR__ . '/../config.php';
+require_once __DIR__ . '/../crypto.php';
 
 // Analytics retention (see the privacy policy: page-view counts are kept 12 months).
 try {
@@ -25,6 +26,11 @@ try {
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
     $conn->exec('DELETE FROM page_views WHERE created_at < DATE_SUB(NOW(), INTERVAL 12 MONTH)');
+    try {
+        $conn->exec('DELETE FROM login_attempts WHERE created_at < DATE_SUB(NOW(), INTERVAL 30 DAY)');
+    } catch (Throwable $ignored) {
+        // Older installations may not have the table yet.
+    }
 } catch (Throwable $e) {
     fwrite(STDERR, "Page-view cleanup skipped: " . $e->getMessage() . "\n");
 }
@@ -77,11 +83,28 @@ if ($code !== 0 || !is_file($file) || filesize($file) < 1024) {
     exit(1);
 }
 
+// Encrypt the dump before it is stored so learner data is not readable in clear text.
+$key = cryptoBackupKey();
+if ($key) {
+    $plain = (string) @file_get_contents($file);
+    $enc = $plain !== false ? cryptoEncrypt($plain, $key) : null;
+    if ($enc !== null) {
+        $encFile = $file . '.enc';
+        if (@file_put_contents($encFile, 'MCDB1' . $enc) !== false) {
+            @chmod($encFile, 0600);
+            @unlink($file);
+            $file = $encFile;
+            fwrite(STDOUT, "Backup encrypted (AES-256-GCM).\n");
+        }
+    }
+}
+
 // Keep the newest 14 backups.
-$files = glob($backupDir . '/mycareerdream-*.sql') ?: [];
+$files = glob($backupDir . '/mycareerdream-*.sql*') ?: [];
 usort($files, fn($a, $b) => filemtime($b) <=> filemtime($a));
 foreach (array_slice($files, 14) as $old) {
     @unlink($old);
 }
 
 echo 'Backup written: ' . basename($file) . ' (' . round(filesize($file) / 1024) . " KB)\n";
+

@@ -4,7 +4,7 @@ $comboSets = [
     require __DIR__ . '/social_sciences_combinations_data.php',
     require __DIR__ . '/subject_combinations_data.php',
 ];
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrfCheck($_POST['csrf'] ?? '')) die('Invalid request.');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrfCheck($_POST['csrf'] ?? '')) die('Invalid request. <a href="create.php">Go back</a>');
 if (!empty($_POST['website'])) die('OK'); // bot caught
 if (!throttle('profile_submit', 5, 900)) die('Too many submissions from this session. Please wait a few minutes and try again. <a href="create.php">Go back</a>');
 if (trim($_POST['county'] ?? '') === '') die('County is required. <a href="create.php">Go back</a>');
@@ -15,15 +15,19 @@ try {
   $photo = savePhoto($_FILES['photo']);
   $career = ($_POST['career'] === '__other') ? trim($_POST['career_other']) : $_POST['career'];
   if ($career === '') throw new Exception('Please enter a career.');
+  if (mb_strlen($career) > 100) throw new Exception('Career name is too long.');
+  if (mb_strlen((string) ($_POST['reason'] ?? '')) > 2000) throw new Exception('The reason is too long.');
+  if (mb_strlen((string) ($_POST['future'] ?? '')) > 2000) throw new Exception('The future plan is too long.');
+  if (mb_strlen((string) ($_POST['inspiration'] ?? '')) > 100) throw new Exception('The inspiration is too long.');
   $pathways = ['STEM','SOCIAL SCIENCES','ARTS & SPORTS','UNDECIDED'];
   $pathway = in_array($_POST['pathway'], $pathways) ? $_POST['pathway'] : 'UNDECIDED';
-  $school_id = ctype_digit($_POST['school_id'] ?? '') ? (int)$_POST['school_id'] : null;
+  $school_id = ctype_digit($_POST['school_id'] ?? '') ? (int) $_POST['school_id'] : null;
 
   $pdo->beginTransaction();
   $pdo->prepare('INSERT INTO learners (full_name,preferred_name,gender,age,grade,school_id,school_other,county,subcounty,photo_file)
                  VALUES (?,?,?,?,?,?,?,?,?,?)')
       ->execute([trim($_POST['full_name']), trim($_POST['preferred_name']), $_POST['gender'], (int)$_POST['age'],
-                 $_POST['grade'], $school_id, trim($_POST['school_other'] ?? ''), trim($_POST['county']), trim($_POST['subcounty']), $photo]);
+                 trim($_POST['grade']), $school_id, trim($_POST['school_other'] ?? ''), trim($_POST['county']), trim($_POST['subcounty']), $photo]);
   $lid = $pdo->lastInsertId();
   $comboCode = strtoupper(trim((string)($_POST['combination_code'] ?? '')));
   auditLog($pdo, 'create_profile', 'learner', $lid, $career . ' | ' . $comboCode);
@@ -32,7 +36,7 @@ try {
   $slug = makeSlug($_POST['full_name'], $pdo);
   $pdo->prepare('INSERT INTO career_profiles (learner_id,career_name,career_reason,pathway,future_vision,inspiration,profile_slug,public_consent,guardian_consent,wants_guidance)
                  VALUES (?,?,?,?,?,?,?,?,?,?)')
-      ->execute([$lid, $career, trim($_POST['reason']), $pathway, trim($_POST['future']), trim($_POST['inspiration']), $slug,
+      ->execute([$lid, $career, piiEncrypt(trim($_POST['reason'] ?? '')), $pathway, piiEncrypt(trim($_POST['future'] ?? '')), piiEncrypt(trim($_POST['inspiration'] ?? '')), $slug,
                  !empty($_POST['public_consent'])?1:0, 1, !empty($_POST['wants_guidance'])?1:0]);
 
   if (preg_match('/^(ST|SS|AS)\d{4}$/', $comboCode)) {
@@ -53,5 +57,6 @@ try {
   header('Location: share.php?s=' . urlencode($slug)); exit;
 } catch (Throwable $ex) {
   if ($pdo->inTransaction()) $pdo->rollBack();
-  die('Error: ' . e($ex->getMessage()) . ' <a href="create.php">Go back</a>');
+  error_log('My Career Dream: profile submit failed - ' . $ex->getMessage());
+  die('Your profile could not be saved right now. Please try again in a moment. <a href="create.php">Go back</a>');
 }

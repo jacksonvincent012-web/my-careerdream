@@ -7,23 +7,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
     auditLog($pdo, 'add_school', 'school', (int)$pdo->lastInsertId(), trim($_POST['school_name']));
     $msg = 'School added.';
   }
-  if (($_POST['do'] ?? '') === 'user' && strlen($_POST['password']) >= 8) {
-    try {
-      $pdo->prepare("INSERT INTO admin_users (name,email,password_hash,role,school_id) VALUES (?,?,?, 'school', ?)")
-          ->execute([trim($_POST['name']), trim($_POST['email']), password_hash($_POST['password'], PASSWORD_DEFAULT), (int)$_POST['school_id']]);
-      auditLog($pdo, 'create_school_login', 'admin_user', (int)$pdo->lastInsertId(), trim($_POST['email']));
-      $msg = 'School login created.';
-    } catch (PDOException $e) { $msg = 'That email already exists.'; }
-  } elseif (($_POST['do'] ?? '') === 'user') $msg = 'Password must be at least 8 characters.';
+  if (($_POST['do'] ?? '') === 'user' && mb_strlen((string)($_POST['password'] ?? '')) >= 10) {
+    $pwProblem = passwordProblem((string)($_POST['password'] ?? ''));
+    if ($pwProblem !== null) {
+      $msg = 'Password must be at least 10 characters with a letter and a number.';
+    } else {
+      try {
+        $pdo->prepare("INSERT INTO admin_users (name,email,password_hash,role,school_id) VALUES (?,?,?, 'school', ?)")
+            ->execute([trim($_POST['name']), trim($_POST['email']), hashPassword((string)($_POST['password'] ?? '')), (int)($_POST['school_id'] ?? 0)]);
+        auditLog($pdo, 'create_school_login', 'admin_user', (int)$pdo->lastInsertId(), trim($_POST['email']));
+        $msg = 'School login created.';
+      } catch (PDOException $e) { $msg = 'That email already exists.'; }
+    }
+  } elseif (($_POST['do'] ?? '') === 'user') $msg = 'Password must be at least 10 characters with a letter and a number.';
 
   if (($_POST['do'] ?? '') === 'reset_password') {
     $adminId = (int)($_POST['admin_id'] ?? 0);
     $newPass = (string)($_POST['new_password'] ?? '');
-    if (strlen($newPass) < 8) {
-      $msg = 'The new password must be at least 8 characters.';
+    if (passwordProblem($newPass) !== null) {
+      $msg = 'The new password must be at least 10 characters with a letter and a number.';
     } else {
       $pdo->prepare("UPDATE admin_users SET password_hash = ? WHERE admin_id = ? AND role = 'school'")
-          ->execute([password_hash($newPass, PASSWORD_DEFAULT), $adminId]);
+          ->execute([hashPassword($newPass), $adminId]);
       auditLog($pdo, 'reset_school_password', 'admin_user', $adminId, null);
       $msg = 'Password reset. Share the new password with the school.';
     }

@@ -13,12 +13,17 @@ ErrorDocument 404 /mycareerdream/404.php
     RewriteRule ^robots\.txt$ robots.php [L]
     RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
-    # Never expose generated cache, backups, tests, tools or dot-files.
-    RewriteRule ^(cache|backups|tools|tests|\.git)(/|$) - [F,L]
-    RewriteRule \.(sql|log|env)$ - [F,L]
+    # Never expose generated cache, backups, tools, tests, storage, docs or dot-files.
+    RewriteRule ^(cache|backups|tools|tests|storage|\.git)(/|$) - [F,L]
+    RewriteRule \.(sql|log|env|key|md)$ - [F,L]
+    RewriteRule ^config\.local\.php$ - [F,L]
 </IfModule>
 
-<FilesMatch "^\.(env|git|gitignore|htaccess|htpasswd)">
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(storage|cache|backups|tools|tests|\.git|config\.local\.php|\.env|.*\.key|.*\.log|.*\.md|.*\.sql)$">
     Require all denied
 </FilesMatch>
 

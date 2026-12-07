@@ -22,6 +22,11 @@ if (!$row) {
     die('Learner not found. <a href="learners.php">Back to learners</a>');
 }
 
+// Sensitive learner answers are stored encrypted; read them back through the decryptor.
+$row['career_reason'] = piiDecrypt((string) ($row['career_reason'] ?? ''));
+$row['future_vision'] = piiDecrypt((string) ($row['future_vision'] ?? ''));
+$row['inspiration'] = piiDecrypt((string) ($row['inspiration'] ?? ''));
+
 $msg = '';
 $err = '';
 
@@ -54,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
         $pdo->prepare(
             'UPDATE career_profiles SET career_name = ?, pathway = ?, career_reason = ?, wants_guidance = ?
              WHERE learner_id = ?'
-        )->execute([$career, $pathway, $reason, $guidance, $id]);
+        )->execute([$career, $pathway, piiEncrypt($reason), $guidance, $id]);
 
         $pdo->commit();
         auditLog($pdo, 'edit_learner', 'learner', $id, $career);

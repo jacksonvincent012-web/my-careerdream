@@ -16,9 +16,10 @@ if ($uri === '/sitemap.xml') {
     return true;
 }
 
-// Never serve generated cache, backups, tests, tools or dot-files.
-if (preg_match('#(^|/)(cache|backups|tools|tests|\.git)/#i', $uri)
-    || preg_match('#\.(sql|log|env)$#i', $uri)) {
+// Never serve generated cache, backups, tools, tests, storage, docs or dot-files.
+if (preg_match('#(^|/)(cache|backups|tools|tests|storage|\.git)(/|$)#i', $uri)
+    || preg_match('#\.(sql|log|env|key|md)$#i', $uri)
+    || $uri === '/config.local.php') {
     http_response_code(404);
     require __DIR__ . '/404.php';
     return true;

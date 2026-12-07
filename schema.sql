@@ -185,6 +185,16 @@ CREATE TABLE career_overrides (
   UNIQUE KEY uq_career_override (career_name)
 );
 
+CREATE TABLE login_attempts (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  bucket VARCHAR(32) NOT NULL,
+  identifier CHAR(64) NOT NULL,
+  ip_hash CHAR(64) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_login_identifier (bucket, identifier, created_at),
+  INDEX idx_login_ip (bucket, ip_hash, created_at)
+);
+
 -- Query indexes for larger school datasets. Existing installs can run
 -- php tools/migrate_indexes.php instead of re-importing the schema.
 CREATE INDEX idx_learners_status_created ON learners (status, created_at);

@@ -89,7 +89,7 @@ center_text($im, 52, 850, $primary, $bold, strtoupper($d['career_name']), $W);
 
 // Reason - shrinks to fit so the whole sentence is shown, never cut mid-word
 imagettftext($im, 22, 0, 90, 968, $primary, $bold, 'Why I chose this career');
-$reason = '"' . $d['career_reason'] . '"';
+$reason = '"' . piiDecrypt((string) ($d['career_reason'] ?? '')) . '"';
 $budget = 126; // vertical space before the SUBJECTS line
 $rSize  = 22;
 $rLh    = 34;

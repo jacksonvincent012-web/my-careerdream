@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/crypto.php';
+
 class PhotoUploadException extends InvalidArgumentException {
 }
 
@@ -25,6 +27,141 @@ function throttle(string $bucket, int $max = 5, int $window = 600): bool {
     $hits[] = $now;
     $_SESSION['_throttle'][$bucket] = $hits;
     return true;
+}
+
+/* -------------------------------------------------------------------------
+ * Passwords
+ * ---------------------------------------------------------------------- */
+
+/** Prefer Argon2id; fall back to bcrypt with a strong cost on old PHP builds. */
+function passwordOptions(): array
+{
+    return defined('PASSWORD_ARGON2ID') ? [] : ['cost' => 12];
+}
+
+function passwordAlgorithm(): string
+{
+    return defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_BCRYPT;
+}
+
+function hashPassword(string $plain): string
+{
+    return password_hash($plain, passwordAlgorithm(), passwordOptions());
+}
+
+/**
+ * Verify a password and report whether the stored hash should be upgraded
+ * (for example bcrypt -> Argon2id, or a lower cost).
+ */
+function verifyPassword(string $plain, string $hash, ?bool &$needsRehash = null): bool
+{
+    $needsRehash = false;
+    if ($hash === '' || !password_verify($plain, $hash)) {
+        return false;
+    }
+    $needsRehash = password_needs_rehash($hash, passwordAlgorithm(), passwordOptions());
+    return true;
+}
+
+/** A valid bcrypt hash used only to equalise login timing for unknown emails. */
+const DUMMY_PASSWORD_HASH = '$2y$12$6AKGR.qqnfu/DCW8rgdJTOYTxuQY/bUf13Q1kAFPJ39JVOE1ZtT7W';
+
+/** Human-readable password rule. Returns null when the password is acceptable. */
+function passwordProblem(string $plain): ?string
+{    if (strlen($plain) < 10) {
+        return 'Use at least 10 characters.';
+    }
+    if (strlen($plain) > 200) {
+        return 'Use 200 characters or fewer.';
+    }
+    if (!preg_match('/[A-Za-z]/', $plain) || !preg_match('/\d/', $plain)) {
+        return 'Include at least one letter and one number.';
+    }
+    foreach (['password', '12345678', '87654321', 'qwerty', 'admin123', 'letmein', 'welcome', 'mycareerdream', 'changeme'] as $weak) {
+        if (stripos($plain, $weak) !== false) {
+            return 'That password is too easy to guess. Choose something less common.';
+        }
+    }
+    return null;
+}
+
+/* -------------------------------------------------------------------------
+ * Login throttling (per account and per IP, stored in MySQL)
+ * ---------------------------------------------------------------------- */
+
+function loginIpHash(): string
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    return hash('sha256', $ip . '|' . (defined('DB_NAME') ? DB_NAME : 'mycareerdream'));
+}
+
+function loginIdentifier(string $email): string
+{
+    return hash('sha256', mb_strtolower(trim($email)));
+}
+
+/**
+ * True when this account or this IP has failed too often recently.
+ * Missing table or database trouble never blocks a legitimate login.
+ */
+function loginAttemptBlocked(PDO $pdo, string $bucket, string $email, int $maxPerAccount = 5, int $maxPerIp = 30, int $window = 900): bool
+{
+    try {
+        $stmt = $pdo->prepare(
+            'SELECT
+                SUM(identifier = ?) AS account_hits,
+                COUNT(*) AS ip_hits
+             FROM login_attempts
+             WHERE bucket = ? AND created_at > DATE_SUB(NOW(), INTERVAL ? SECOND) AND (identifier = ? OR ip_hash = ?)'
+        );
+        $identifier = loginIdentifier($email);
+        $stmt->execute([$identifier, $bucket, $window, $identifier, loginIpHash()]);
+        $row = $stmt->fetch() ?: [];
+        return (int) ($row['account_hits'] ?? 0) >= $maxPerAccount
+            || (int) ($row['ip_hits'] ?? 0) >= $maxPerIp;
+    } catch (Throwable $e) {
+        return false;
+    }
+}
+
+function recordLoginFailure(PDO $pdo, string $bucket, string $email): void
+{
+    try {
+        $pdo->prepare('INSERT INTO login_attempts (bucket, identifier, ip_hash) VALUES (?,?,?)')
+            ->execute([$bucket, loginIdentifier($email), loginIpHash()]);
+    } catch (Throwable $e) {
+        // Never break login because the audit table is unavailable.
+    }
+}
+
+function clearLoginFailures(PDO $pdo, string $bucket, string $email): void
+{
+    try {
+        $pdo->prepare('DELETE FROM login_attempts WHERE bucket = ? AND identifier = ?')
+            ->execute([$bucket, loginIdentifier($email)]);
+    } catch (Throwable $e) {
+        // Ignore.
+    }
+}
+
+/** Create the login_attempts table on installations that predate it. */
+function ensureLoginAttemptsTable(PDO $pdo): void
+{
+    try {
+        $pdo->exec(
+            'CREATE TABLE IF NOT EXISTS login_attempts (
+                id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                bucket VARCHAR(32) NOT NULL,
+                identifier CHAR(64) NOT NULL,
+                ip_hash CHAR(64) NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                INDEX idx_login_identifier (bucket, identifier, created_at),
+                INDEX idx_login_ip (bucket, ip_hash, created_at)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4'
+        );
+    } catch (Throwable $e) {
+        // Ignore; the login path handles a missing table gracefully.
+    }
 }
 
 function makeSlug($name, $pdo){

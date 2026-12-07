@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../auth.php';
 
+securityNoStore();
+
 if (!empty($_SESSION['user'])) {
     $target = (($_SESSION['user']['role'] ?? '') === 'school') ? '/school/dashboard.php' : '/admin/dashboard.php';
     header('Location: ' . BASE_URL . $target);
@@ -19,6 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $err = 'Your session expired. Please try again.';
     } elseif (($_SESSION['school_tries'] ?? 0) >= 5 && time() - ($_SESSION['school_last_try'] ?? 0) < 300) {
         $err = 'Too many attempts. Please wait 5 minutes and try again.';
+    } elseif (loginAttemptBlocked($pdo, 'school', $email)) {
+        $err = 'Too many failed attempts for this account or network. Please wait 15 minutes.';
     } else {
         $stmt = $pdo->prepare(
             "SELECT admin_id, name, password_hash, school_id
@@ -29,7 +33,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
-        if ($user && password_verify($password, $user['password_hash'])) {
+        $needsRehash = false;
+        if ($user && verifyPassword($password, (string) $user['password_hash'], $needsRehash)) {
+            if ($needsRehash) {
+                $pdo->prepare('UPDATE admin_users SET password_hash = ? WHERE admin_id = ?')
+                    ->execute([hashPassword($password), (int) $user['admin_id']]);
+            }
+            clearLoginFailures($pdo, 'school', $email);
+
             session_regenerate_id(true);
             $_SESSION['user'] = [
                 'id'        => (int) $user['admin_id'],
@@ -37,6 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'role'      => 'school',
                 'school_id' => (int) $user['school_id'],
             ];
+            $_SESSION['_created'] = time();
+            $_SESSION['_last'] = time();
+            $_SESSION['_regen'] = time();
             $_SESSION['school_tries'] = 0;
             unset($_SESSION['school_last_try']);
 
@@ -44,6 +58,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
+        // Same work for unknown emails, so response time does not reveal accounts.
+        if (!$user) {
+            password_verify($password, DUMMY_PASSWORD_HASH);
+        }
+
+        recordLoginFailure($pdo, 'school', $email);
         $_SESSION['school_tries'] = (int) ($_SESSION['school_tries'] ?? 0) + 1;
         $_SESSION['school_last_try'] = time();
         $err = 'Wrong email or password.';

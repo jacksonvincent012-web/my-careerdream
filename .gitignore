@@ -26,5 +26,8 @@ backups/
 # Generated page cache
 cache/
 
+# Local encryption key storage (never commit keys)
+storage/
+
 # XAMPP / local machine files
 xampp/

@@ -148,6 +148,8 @@ $updated = '7 December 2026';
                 <li>School accounts are restricted to their own learners.</li>
                 <li>Forms are protected against cross-site request forgery, and logins are rate-limited.</li>
                 <li>Access to the admin area requires a login.</li>
+                <li>Sensitive learner answers (for example the reason for choosing a career) are encrypted before they are stored, using AES-256-GCM with a key kept on the server.</li>
+                <li>Database backups are encrypted before they are written to the backups folder.</li>
                 <li>We keep the software updated and take regular backups.</li>
             </ul>
             <p class="guide-note">

@@ -43,7 +43,8 @@ Full instructions for Hostinger, Render and a permanent public link are in
 - **Mobile friendly** — works on phones via QR code.
 - **Help page** — step-by-step guides for learners, teachers and admins.
 - **SEO basics** — branded 404, `robots.txt`, dynamic `sitemap.xml`, favicon and social preview tags.
-- **Safety** - CSRF protection, rate limiting, hardened uploads, scoped school access and security headers.
+- **Safety** - CSRF protection, rate limiting, hardened uploads, scoped school access, hardened sessions and
+  security headers. Sensitive learner answers and database backups are encrypted.
 - **Performance** - cached career directory, query indexes, gzip compression and 30-day caching for
   CSS, fonts and photos.
 - **Backups & tests** — a daily backup script and lint/smoke tests.
@@ -60,6 +61,31 @@ login above is always required.
 
 An administrator creates school logins in **Admin → Schools → Create school / teacher login**.
 School users sign in at `/school/login.php` and only ever see their own learners.
+
+## Security
+
+- Sessions use hardened cookies (HTTP-only, same-site, secure over HTTPS), strict session ids and
+  idle/absolute timeouts.
+- The local admin bypass only accepts loopback requests and never trusts proxy headers.
+- Logins are rate-limited per account and per IP; passwords are re-hashed when needed and must be at
+  least 10 characters with a letter and a number.
+- Sensitive learner answers are encrypted before they are stored (AES-256-GCM, key in `storage/` or
+  `APP_KEY`), and database backups are encrypted before they are written (AES-256-GCM, key in `BACKUP_KEY`
+  or the storage key).
+- Security headers (Content-Security-Policy, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy)
+  are sent by `security.php`.
+- `php tools/migrate_security.php` adds the login-attempt table on older installations.
+
+### Production environment variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `APP_ENV` | `local` when the host is local | `production` hides PHP errors |
+| `FORCE_HTTPS` | unset | set `1` to redirect HTTP to HTTPS |
+| `LOCAL_ADMIN_BYPASS` | `loopback` | set `0` or `lan` for local work |
+| `APP_KEY` | auto-created in `storage/app.key` | encryption key for learner answers |
+| `BACKUP_KEY` | derived from the storage key | encryption key for backups |
+| `DB_HOST` / `DB_NAME` / `DB_USER` / `DB_PASS` / `DB_PORT` | | database credentials |
 
 ## Performance
 

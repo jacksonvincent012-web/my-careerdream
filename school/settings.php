@@ -23,15 +23,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
     $stmt->execute([(int)$u['id'], 'school']);
     $row = $stmt->fetch();
 
-    if (!$row || !password_verify($current, $row['password_hash'])) {
+    $needsRehash = false;
+    if (!$row || !verifyPassword($current, (string) $row['password_hash'], $needsRehash)) {
         $err = 'Your current password is not correct.';
-    } elseif (strlen($new) < 8) {
-        $err = 'The new password must be at least 8 characters.';
+    } elseif (passwordProblem($new) !== null) {
+        $err = 'The new password must be at least 10 characters with a letter and a number.';
     } elseif ($new !== $confirm) {
         $err = 'The new passwords do not match.';
     } else {
         $pdo->prepare('UPDATE admin_users SET password_hash = ? WHERE admin_id = ?')
-            ->execute([password_hash($new, PASSWORD_DEFAULT), (int)$u['id']]);
+            ->execute([hashPassword($new), (int) $u['id']]);
         auditLog($pdo, 'change_password', 'admin_user', (int)$u['id'], null);
         $msg = 'Your password has been changed.';
     }

@@ -61,7 +61,7 @@ $questions = [
     ],
 ];
 
-$submitted = $_SERVER['REQUEST_METHOD'] === 'POST';
+$submitted = ($_SERVER['REQUEST_METHOD'] === 'POST') && csrfCheck($_POST['csrf'] ?? '');
 $answers = [];
 $recommended = [];
 
@@ -128,6 +128,7 @@ if ($submitted) {
         <?php if (!$submitted): ?>
             <section class="guide-section">
                 <form method="post" action="quiz.php">
+                    <input type="hidden" name="csrf" value="<?= csrfToken() ?>">
                     <?php foreach ($questions as $q): ?>
                         <div style="margin-bottom: 22px;">
                             <p style="margin: 0 0 10px; font-weight: 700; color: var(--primary);"><?= e($q['text']) ?></p>

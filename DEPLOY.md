@@ -131,6 +131,24 @@ Now `https://careers.yourdomain.com/mycareerdream/` stays the same forever.
 
 ---
 
+## Security checklist for production
+
+- `security.php` sends hardened headers (Content-Security-Policy, HSTS, X-Frame-Options,
+  Referrer-Policy, Permissions-Policy, COOP, X-Permitted-Cross-Domain-Policies).
+- Sessions use HTTP-only, same-site, secure cookies, strict ids and idle/absolute timeouts
+  (2 hours idle / 12 hours absolute).
+- The admin bypass only works for loopback (or `LOCAL_ADMIN_BYPASS=lan` for a private LAN) and
+  never trusts proxy headers. Set `LOCAL_ADMIN_BYPASS=0` on the real host.
+- HTTPS should be enforced with `FORCE_HTTPS=1` and SSL installed.
+- Logins are rate-limited per account and per IP, with password rehashing (Argon2id where available).
+- New passwords must be at least 10 characters with a letter and a number.
+- Sensitive learner answers are encrypted before storage (AES-256-GCM, key in `storage/` or `APP_KEY`).
+- Backups are encrypted before writing (AES-256-GCM, key in `BACKUP_KEY` or the storage key).
+  Decrypt a backup with `php tools/decrypt_backup.php backups/mycareerdream-...sql.enc [out.sql]`.
+- Run `php tools/migrate_security.php` once on older installations (login-attempt table).
+
+---
+
 ## Backups
 
 A backup script is included:
@@ -139,7 +157,7 @@ A backup script is included:
 php tools/backup.php
 ```
 
-It writes `backups/mycareerdream-YYYY-MM-DD-HHMMSS.sql` and keeps the newest 14.
+It writes `backups/mycareerdream-YYYY-MM-DD-HHMMSS.sql.enc` (encrypted with AES-256-GCM) and keeps the newest 14.
 
 On this PC a Windows Task Scheduler job (**MyCareerDream Backup**) runs it daily at 02:00.
 On a server, add the same command to cron:

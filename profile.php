@@ -3,6 +3,10 @@ $q = $pdo->prepare('SELECT l.*, p.* FROM career_profiles p JOIN learners l USING
 $q->execute([$_GET['s'] ?? '']); $d = $q->fetch();
 if (!$d) { http_response_code(404); die('Profile not found.'); }
 
+$d['career_reason'] = piiDecrypt((string) ($d['career_reason'] ?? ''));
+$d['future_vision'] = piiDecrypt((string) ($d['future_vision'] ?? ''));
+$d['inspiration'] = piiDecrypt((string) ($d['inspiration'] ?? ''));
+
 $subs = $pdo->prepare('SELECT subject FROM learner_subjects WHERE learner_id=?'); $subs->execute([$d['learner_id']]); $subs = $subs->fetchAll(PDO::FETCH_COLUMN);
 $sk = $pdo->prepare('SELECT skill FROM learner_skills WHERE learner_id=?'); $sk->execute([$d['learner_id']]); $sk = $sk->fetchAll(PDO::FETCH_COLUMN);
 

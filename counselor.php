@@ -118,11 +118,13 @@ function counselorReply(string $message, array $careers): string
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $message = trim((string)($_POST['message'] ?? ''));
-    if ($message !== '') {
-        $_SESSION['chat'][] = ['role' => 'user', 'text' => $message];
-        $reply = counselorReply($message, $careers);
-        $_SESSION['chat'][] = ['role' => 'bot', 'text' => $reply];
+    if (csrfCheck($_POST['csrf'] ?? '')) {
+        $message = trim((string)($_POST['message'] ?? ''));
+        if ($message !== '') {
+            $_SESSION['chat'][] = ['role' => 'user', 'text' => $message];
+            $reply = counselorReply($message, $careers);
+            $_SESSION['chat'][] = ['role' => 'bot', 'text' => $reply];
+        }
     }
     // Redirect to avoid resubmission
     header('Location: counselor.php');
@@ -178,6 +180,7 @@ if (isset($_GET['clear'])) {
                 <?php endif; ?>
             </div>
             <form method="post" action="counselor.php" style="display: flex; gap: 10px; padding: 16px 24px; background: #ffffff; border-top: 1px solid #e5e7eb;">
+                <input type="hidden" name="csrf" value="<?= csrfToken() ?>">
                 <input type="text" name="message" placeholder="Ask about a career, subject, or skill..." required style="flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #bfdbfe; font-size: 0.95rem;">
                 <button type="submit" class="guide-btn guide-btn-primary" style="border: none; cursor: pointer;">SEND</button>
             </form>
