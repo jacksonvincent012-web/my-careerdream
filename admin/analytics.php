@@ -58,7 +58,8 @@ include '_header.php'; ?>
         <div class="bar"><span><?= e($s['n']) ?></span><i style="width:<?= round($s['c'] / $sc2 * 100) ?>%"></i><em><?= $s['c'] ?></em></div>
     <?php endforeach; if (!$schoolRows) echo '<p class="hint">No schools yet.</p>'; ?>
 </section>
-<p style="margin-top:14px"><a class="guide-btn guide-btn-outline" href="export.php">Export profiles (CSV)</a></p>
+<p style="margin-top:14px"><a class="guide-btn guide-btn-outline" href="export.php">Export profiles (CSV)</a>
+<a class="guide-btn guide-btn-outline" href="traffic.php">Public site traffic</a></p>
 </main>
 </body>
 

@@ -122,3 +122,16 @@ INSERT INTO careers (career_name, pathway) VALUES
 ('Teacher','SOCIAL SCIENCES'),('Lawyer','SOCIAL SCIENCES'),('Accountant','SOCIAL SCIENCES'),
 ('Journalist','SOCIAL SCIENCES'),('Entrepreneur','SOCIAL SCIENCES'),
 ('Artist','ARTS & SPORTS'),('Athlete','ARTS & SPORTS'),('Musician','ARTS & SPORTS'),('Chef','ARTS & SPORTS');
+CREATE TABLE page_views (
+  view_id INT AUTO_INCREMENT PRIMARY KEY,
+  page VARCHAR(120),
+  path VARCHAR(255),
+  career VARCHAR(120) NULL,
+  query VARCHAR(120) NULL,
+  referrer VARCHAR(255) NULL,
+  ip_hash CHAR(64) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_views_created (created_at),
+  INDEX idx_views_page (page),
+  INDEX idx_views_career (career)
+);

@@ -1,7 +1,9 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 require 'helper.php';
-$updated = '4 December 2026';
+require_once __DIR__ . '/analytics.php';
+trackVisit();
+$updated = '7 December 2026';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -102,9 +104,14 @@ $updated = '4 December 2026';
         <section class="guide-section">
             <h2>5. Cookies and sessions</h2>
             <p>
-                We use one essential cookie — a PHP session cookie — to keep staff logged in and to protect forms
-                against cross-site request forgery. It is removed when you close your browser or log out.
+                We use one essential cookie - a PHP session cookie - to keep staff logged in, to protect forms
+                against cross-site request forgery, and to apply simple anti-spam limits. It is removed when
+                you close your browser or log out.
                 We do not use advertising, analytics or social-media tracking cookies.
+                We do keep our own simple count of page views - the page name, any search words, the
+                referring website and a one-way hash of the visitor's IP address - so we know which career
+                guides are useful and which pages need improving. These counts contain no names or contact
+                details, are never sold, and are never shared with advertisers.
             </p>
         </section>
 
@@ -129,6 +136,7 @@ $updated = '4 December 2026';
                 <li><strong>Career profiles</strong> — kept while the learner is using the service, and for up to 24 months after the last activity, then deleted or anonymised.</li>
                 <li><strong>Staff accounts</strong> — kept while the account is active, then deleted within 90 days of closure.</li>
                 <li><strong>Server logs</strong> — kept for up to 90 days for security purposes.</li>
+                <li><strong>Page-view counts</strong> - kept for up to 12 months, then deleted in bulk.</li>
                 <li><strong>Consent records</strong> — kept for as long as the related profile exists, so we can show that consent was given.</li>
             </ul>
         </section>

@@ -54,3 +54,7 @@ if (PHP_SAPI !== 'cli' && !headers_sent()) {
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 }
+
+/* Privacy-friendly page-view counting (never breaks a page if it fails). */
+require_once __DIR__ . '/analytics.php';
+trackVisit();

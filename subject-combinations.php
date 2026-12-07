@@ -1,6 +1,8 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 require 'helper.php';
+require_once __DIR__ . '/analytics.php';
+trackVisit();
 
 $arts = require __DIR__ . '/subject_combinations_data.php';
 $stem = require __DIR__ . '/stem_combinations_data.php';

@@ -1,6 +1,8 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 require 'helper.php';
+require_once __DIR__ . '/analytics.php';
+trackVisit();
 $scholarships = require __DIR__ . '/scholarships_data.php';
 $level = trim((string)($_GET['level'] ?? ''));
 $filtered = $level === '' ? $scholarships : array_values(array_filter($scholarships, fn($s) => $s['level'] === $level));

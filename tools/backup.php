@@ -6,6 +6,7 @@
  *   php tools/backup.php
  *
  * Writes a timestamped .sql file into /backups and keeps the newest 14.
+ * Also deletes page-view counts older than 12 months.
  * Designed to be run by Windows Task Scheduler once a day.
  */
 if (PHP_SAPI !== 'cli') {
@@ -14,6 +15,19 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require __DIR__ . '/../config.php';
+
+// Analytics retention (see the privacy policy: page-view counts are kept 12 months).
+try {
+    $conn = new PDO(
+        'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+        DB_USER,
+        DB_PASS,
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+    );
+    $conn->exec('DELETE FROM page_views WHERE created_at < DATE_SUB(NOW(), INTERVAL 12 MONTH)');
+} catch (Throwable $e) {
+    fwrite(STDERR, "Page-view cleanup skipped: " . $e->getMessage() . "\n");
+}
 
 $backupDir = __DIR__ . '/../backups';
 if (!is_dir($backupDir) && !mkdir($backupDir, 0775, true) && !is_dir($backupDir)) {

@@ -1,6 +1,8 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
 require 'helper.php';
+require_once __DIR__ . '/analytics.php';
+trackVisit();
 ?>
 <!DOCTYPE html>
 <html lang="en">
