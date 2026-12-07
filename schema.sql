@@ -135,3 +135,33 @@ CREATE TABLE page_views (
   INDEX idx_views_page (page),
   INDEX idx_views_career (career)
 );
+
+CREATE TABLE testimonials (
+  testimonial_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  school VARCHAR(120),
+  career VARCHAR(120),
+  photo VARCHAR(255),
+  photo_alt VARCHAR(255),
+  quote TEXT NOT NULL,
+  status ENUM('published','hidden') DEFAULT 'published',
+  sort_order INT DEFAULT 100,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_testimonials_order (status, sort_order)
+);
+
+CREATE TABLE scholarships (
+  scholarship_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(160) NOT NULL,
+  provider VARCHAR(160),
+  level VARCHAR(60),
+  eligibility TEXT,
+  deadline VARCHAR(80),
+  url VARCHAR(255),
+  status ENUM('published','hidden') DEFAULT 'published',
+  sort_order INT DEFAULT 100,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_scholarships_order (status, sort_order)
+);

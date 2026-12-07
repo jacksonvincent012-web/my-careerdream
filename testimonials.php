@@ -2,8 +2,12 @@
 header('Content-Type: text/html; charset=utf-8');
 require 'helper.php';
 require_once __DIR__ . '/analytics.php';
+require_once __DIR__ . '/content_store.php';
 trackVisit();
-$testimonials = require __DIR__ . '/testimonials_data.php';
+$testimonials = loadPublished('testimonials');
+if ($testimonials === null) {
+    $testimonials = require __DIR__ . '/testimonials_data.php';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">

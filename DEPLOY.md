@@ -16,7 +16,13 @@ This project runs on any PHP 8.2+ host with MySQL/MariaDB. Pick one option below
    C:\xampp\mysql\bin\mysql.exe -u root mycareerdream < career_guide.sql
    ```
 
-4. Open `http://localhost/mycareerdream/`
+4. Load the sample testimonials and scholarships:
+
+   ```bash
+   php tools\seed_content.php
+   ```
+
+5. Open `http://localhost/mycareerdream/`
 
 **Admin account:** `admin@mycareerdream.test` / `AdminVerify123`
 
@@ -35,7 +41,10 @@ This project runs on any PHP 8.2+ host with MySQL/MariaDB. Pick one option below
 3. Open **phpMyAdmin**, select the new database, and import:
    - `schema.sql`
    - `career_guide.sql`
-4. Edit `config.php` (or create a `.env`-style setup) and set:
+4. Load the sample testimonials and scholarships by running
+   `php tools/seed_content.php` over SSH if available. Without a terminal, add
+   your own entries later in **Admin > Testimonials** and **Admin > Scholarships**.
+5. Edit `config.php` (or create a `.env`-style setup) and set:
 
    ```php
    define('DB_HOST', 'localhost');
@@ -46,15 +55,15 @@ This project runs on any PHP 8.2+ host with MySQL/MariaDB. Pick one option below
 
    The file already reads environment variables first, so you can also set
    `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` in hPanel if you prefer.
-5. Open `.htaccess` and change the 404 line to match your install path:
+6. Open `.htaccess` and change the 404 line to match your install path:
 
    ```apache
    ErrorDocument 404 /404.php
    ```
 
    (Use `/mycareerdream/404.php` only if you installed in a subfolder.)
-6. Enable **SSL** in hPanel, then open your domain.
-7. Create your real admin user from the terminal/SSH if available:
+7. Enable **SSL** in hPanel, then open your domain.
+8. Create your real admin user from the terminal/SSH if available:
 
    ```bash
    php create_admin.php "Your Name" you@example.com "a-strong-password"
@@ -168,6 +177,7 @@ GitHub Actions runs the lint test on every push (`.github/workflows/php-lint.yml
 - [ ] Change the default admin password (or create a new admin and delete the default)
 - [ ] Set `DB_*` values for the real database
 - [ ] Import `schema.sql` and `career_guide.sql`
+- [ ] Run `php tools/seed_content.php` (or add content in the admin area)
 - [ ] Confirm `https://` works and redirects from `http://`
 - [ ] Open `privacy.php` and update the contact details if they differ
 - [ ] Test: create a profile, open the career card, log in as a school
