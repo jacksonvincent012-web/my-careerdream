@@ -58,9 +58,16 @@ $levels = array_values(array_unique(array_column($scholarships, 'level')));
 
             <div class="showcase-grid" style="gap: 24px;">
                 <?php foreach ($filtered as $s): ?>
+                    <?php
+                    $cardImage = trim((string)($s['image'] ?? '')) ?: 'images/pexels-kisii-35994427.jpg';
+                    $cardVersion = '';
+                    if (strpos($cardImage, 'http') !== 0 && is_file(__DIR__ . '/' . $cardImage)) {
+                        $cardVersion = '?v=' . filemtime(__DIR__ . '/' . $cardImage);
+                    }
+                    ?>
                     <article class="showcase-card">
                         <div class="showcase-card-img">
-                            <img src="<?= e(trim((string)($s['image'] ?? '')) ?: 'images/pexels-kisii-35994427.jpg') ?>" alt="<?= e($s['name']) ?>" loading="lazy" width="400" height="220">
+                            <img src="<?= e($cardImage . $cardVersion) ?>" alt="<?= e($s['name']) ?>" loading="lazy" width="400" height="220">
                         </div>
                         <div class="showcase-card-body" style="padding: 24px 16px;">
                             <h2><?= e($s['name']) ?></h2>
