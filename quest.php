@@ -372,9 +372,9 @@ $rooms = [
         function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(save)); } catch (e) {} }
 
         var PODIUM = [
-            { label: '1st Place', img: 'images/pexels-nairobi-35839372.jpg', alt: 'Nairobi city skyline' },
-            { label: '2nd Place', img: 'images/pexels-kisii-35994427.jpg', alt: 'Kenyan learners celebrating' },
-            { label: '3rd Place', img: 'images/pexels-kishumundu-9223236.jpg', alt: 'Kenyan learners outside school' }
+            { label: '1st Place', img: 'images/pexels-amos-getanda-244415932-12497062.jpg', alt: 'Kenyan graduate celebrating success' },
+            { label: '2nd Place', img: 'images/hero-home.jpg', alt: 'Learners planning their future careers' },
+            { label: '3rd Place', img: 'images/pexels-kakamega-soccer-12311770.jpg', alt: 'Kenyan students playing football' }
         ];
 
         function renderBoard() {
@@ -386,7 +386,7 @@ $rooms = [
             if (!save.board.length) {
                 podium.innerHTML =
                     '<div class="esc-podium-empty">' +
-                        '<img src="images/pexels-nairobi-athletics-9142229.jpg" alt="Kenyan athletes on track" loading="lazy">' +
+                        '<img src="images/emmanuel-ikwuegbu-VC6MGt9ZoBA-unsplash.jpg" alt="Students studying together" loading="lazy">' +
                         '<div class="esc-podium-empty-copy">' +
                             '<b>No escapes yet</b>' +
                             '<span>Be the first to crack the code and claim the top spot.</span>' +
