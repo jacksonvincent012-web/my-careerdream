@@ -259,7 +259,26 @@ $rooms = [
                     </div>
                     <div class="esc-pick-count"><b id="pickCount">0</b><span>/3 selected</span></div>
                 </div>
-                <div class="esc-subjects" id="subjectGrid"></div>
+                <div class="esc-subject-selects">
+                    <label class="esc-select-card">
+                        <span>Subject 1</span>
+                        <select id="subject1" class="esc-subject-select">
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </label>
+                    <label class="esc-select-card">
+                        <span>Subject 2</span>
+                        <select id="subject2" class="esc-subject-select">
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </label>
+                    <label class="esc-select-card">
+                        <span>Subject 3</span>
+                        <select id="subject3" class="esc-subject-select">
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </label>
+                </div>
                 <div class="esc-pick-note" id="pickNote">Choose 3 subjects to unlock your escape.</div>
             </div>
 
@@ -432,26 +451,50 @@ $rooms = [
 
         function normSubject(s) { return String(s || '').toLowerCase().trim(); }
 
-        function renderSubjects() {
-            var grid = $('subjectGrid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            SUBJECTS.forEach(function (name) {
-                var btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'esc-subject' + (selectedSubjects.indexOf(name) !== -1 ? ' selected' : '');
-                btn.textContent = name;
-                btn.addEventListener('click', function () { toggleSubject(name); });
-                grid.appendChild(btn);
-            });
-            updatePickUi();
+        function subjectSelects() {
+            return ['subject1', 'subject2', 'subject3'].map(function (id) { return $(id); }).filter(Boolean);
         }
 
-        function toggleSubject(name) {
-            var i = selectedSubjects.indexOf(name);
-            if (i !== -1) selectedSubjects.splice(i, 1);
-            else if (selectedSubjects.length < 3) selectedSubjects.push(name);
-            renderSubjects();
+        function readSelectedSubjects() {
+            var vals = [];
+            subjectSelects().forEach(function (sel) {
+                var v = String(sel.value || '').trim();
+                if (v) vals.push(v);
+            });
+            // keep unique values only
+            var seen = {};
+            selectedSubjects = vals.filter(function (v) {
+                var k = normSubject(v);
+                if (seen[k]) return false;
+                seen[k] = true;
+                return true;
+            });
+            return selectedSubjects;
+        }
+
+        function renderSubjects() {
+            var selects = subjectSelects();
+            var current = selects.map(function (sel) { return String(sel.value || ''); });
+            selects.forEach(function (sel, index) {
+                var chosen = current[index];
+                sel.innerHTML = '';
+                var ph = document.createElement('option');
+                ph.value = '';
+                ph.textContent = 'Choose subject ' + (index + 1);
+                sel.appendChild(ph);
+                SUBJECTS.forEach(function (name) {
+                    var usedElsewhere = current.some(function (v, i) { return i !== index && normSubject(v) === normSubject(name); });
+                    if (usedElsewhere) return;
+                    var opt = document.createElement('option');
+                    opt.value = name;
+                    opt.textContent = name;
+                    if (normSubject(chosen) === normSubject(name)) opt.selected = true;
+                    sel.appendChild(opt);
+                });
+                sel.onchange = function () { renderSubjects(); };
+            });
+            readSelectedSubjects();
+            updatePickUi();
         }
 
         function updatePickUi() {
@@ -468,7 +511,9 @@ $rooms = [
         }
 
         function pickForMe() {
-            selectedSubjects = shuffle(SUBJECTS.slice()).slice(0, 3);
+            var picks = shuffle(SUBJECTS.slice()).slice(0, 3);
+            var selects = subjectSelects();
+            selects.forEach(function (sel, i) { sel.value = picks[i] || ''; });
             renderSubjects();
         }
 
