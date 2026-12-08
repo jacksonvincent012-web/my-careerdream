@@ -11,6 +11,20 @@ if (trim($_POST['county'] ?? '') === '') die('County is required. <a href="creat
 if (empty($_POST['guardian_consent'])) die('Guardian or school consent is required. <a href="create.php">Go back</a>');
 if (empty($_POST['privacy_accept'])) die('Please accept the Privacy Policy and Terms of Use. <a href="create.php">Go back</a>');
 
+// One career profile per learner: a student who already created one cannot create another.
+$existingProfile = $pdo->prepare(
+    "SELECT p.profile_slug AS profile_slug
+     FROM career_profiles p
+     JOIN learners l ON l.learner_id = p.learner_id
+     WHERE LOWER(TRIM(l.full_name)) = LOWER(TRIM(?))
+       AND LOWER(TRIM(COALESCE(l.county, ''))) = LOWER(TRIM(?))
+     ORDER BY p.profile_id DESC
+     LIMIT 1"
+)->fetch();
+if ($existingProfile) {
+    die('You already have a career profile. Open it from the share link we sent you, or contact support if you think you are a new learner. <a href="create.php">Go back</a>');
+}
+
 try {
   $photo = savePhoto($_FILES['photo']);
   $career = ($_POST['career'] === '__other') ? trim($_POST['career_other']) : $_POST['career'];
