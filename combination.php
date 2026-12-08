@@ -3,6 +3,13 @@ header('Content-Type: text/html; charset=utf-8');
 require 'db.php';
 require 'helper.php';
 
+// Only visitors with a career profile (or a valid share link / staff session) may open a combination.
+$shareSlug = trim((string) ($_GET['s'] ?? ''));
+if (!hasCareerProfileAccess($pdo, $shareSlug)) {
+    header('Location: ' . BASE_URL . '/create.php');
+    exit;
+}
+
 $code = strtoupper(trim((string)($_GET['code'] ?? '')));
 
 $sets = [

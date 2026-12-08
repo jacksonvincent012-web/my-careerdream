@@ -174,6 +174,32 @@ function makeSlug($name, $pdo){
   return $slug;
 }
 
+/**
+ * True when the current visitor may open learner content such as the
+ * subject combinations. Staff sessions (admin / school) always pass.
+ * Other visitors need a valid public share link (?s=<profile_slug>).
+ */
+function hasCareerProfileAccess(PDO $pdo, string $shareSlug = ''): bool
+{
+    $user = $_SESSION['user'] ?? null;
+    if ($user && in_array($user['role'] ?? '', ['admin', 'school'], true)) {
+        return true;
+    }
+    $slug = trim($shareSlug);
+    if ($slug === '') {
+        return false;
+    }
+    $stmt = $pdo->prepare(
+        'SELECT p.profile_slug AS profile_slug
+         FROM career_profiles p
+         JOIN learners l ON l.learner_id = p.learner_id
+         WHERE p.profile_slug = ? AND l.status = "approved"
+         LIMIT 1'
+    );
+    $stmt->execute([$slug]);
+    return (bool) $stmt->fetch();
+}
+
 function guideLines($text): array
 {
     $parts = preg_split('/\r\n|\r|\n/', (string)$text);

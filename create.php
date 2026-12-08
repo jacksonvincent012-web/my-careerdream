@@ -65,6 +65,7 @@ foreach ($comboSets as $set) {
         <section class="card">
             <h2>A. About me</h2>
             <label>Full name<input name="full_name" required maxlength="120"></label>
+            <label>Email (optional)<input type="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
             <label>Preferred name<input name="preferred_name" maxlength="60"></label>
             <div class="row">
                 <label>Gender<select name="gender">

@@ -36,15 +36,32 @@ $pages = [
 $fail = 0;
 $context = stream_context_create(['http' => ['ignore_errors' => true, 'timeout' => 25]]);
 
+// Pages that now require a career profile and should redirect anonymous visitors to create.php.
+$expectedRedirects = [
+    'subject-combinations.php' => '/create.php',
+    'combination.php?code=SS1006' => '/create.php',
+];
+
 foreach ($pages as $page) {
     $url = $base . $page;
     $body = @file_get_contents($url, false, $context);
     $status = 0;
+    $location = '';
     if (isset($http_response_header[0]) && preg_match('#HTTP/\S+\s+(\d+)#', $http_response_header[0], $m)) {
         $status = (int)$m[1];
     }
+    foreach ($http_response_header as $headerLine) {
+        if (stripos((string)$headerLine, 'location:') === 0) {
+            $location = trim((string)preg_replace('/^location:\s*/i', '', $headerLine));
+        }
+    }
     $problem = '';
-    if ($body === false) {
+    if (isset($expectedRedirects[$page])) {
+        $expected = $expectedRedirects[$page];
+        if ($status !== 302 || stripos($location, $expected) === false) {
+            $problem = 'expected redirect to ' . $expected . ', got HTTP ' . $status;
+        }
+    } elseif ($body === false) {
         $problem = 'no response';
     } elseif ($status !== 200) {
         $problem = "HTTP $status";

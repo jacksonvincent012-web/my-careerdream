@@ -1,8 +1,16 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
+require 'db.php';
 require 'helper.php';
 require_once __DIR__ . '/analytics.php';
 trackVisit();
+
+// Only visitors with a career profile (or a valid share link / staff session) may open the combinations.
+$shareSlug = trim((string) ($_GET['s'] ?? ''));
+if (!hasCareerProfileAccess($pdo, $shareSlug)) {
+    header('Location: ' . BASE_URL . '/create.php');
+    exit;
+}
 
 $arts = require __DIR__ . '/subject_combinations_data.php';
 $stem = require __DIR__ . '/stem_combinations_data.php';
