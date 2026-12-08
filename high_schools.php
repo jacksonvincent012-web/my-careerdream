@@ -15,7 +15,7 @@ return [
         'photo' => 'images/schools/kenya-high-school.jpg',
         'photo_alt' => 'The Kenya High School main gate',
         'description' => 'A leading national girls school with a focus on academic achievement and character development.',
-        'url' => 'https://www.kenyahighschool.ac.ke',
+        'url' => 'http://kenyahigh.ac.ke',
     ],
     [
         'name' => 'Mang\'u High School',
@@ -23,7 +23,7 @@ return [
         'photo' => 'images/schools/mangu-high-school.png',
         'photo_alt' => 'Mang\'u High School administration block',
         'description' => 'A national school recognised for strong performance in sciences and technology.',
-        'url' => 'https://www.manguhighschool.ac.ke',
+        'url' => 'https://www.manguhigh.sc.ke',
     ],
     [
         'name' => 'Starehe Boys\' Centre',
@@ -31,7 +31,7 @@ return [
         'photo' => 'images/pexels-kenya-scouts-18283970.jpg',
         'photo_alt' => 'Kenya Scouts standing in formation',
         'description' => 'A centre of academic excellence that supports bright students from diverse backgrounds.',
-        'url' => 'https://www.stareheboyscentre.ac.ke',
+        'url' => 'https://en.wikipedia.org/wiki/Starehe_Boys%27_Centre_and_School',
     ],
     [
         'name' => 'Precious Blood Riruta',
@@ -39,7 +39,7 @@ return [
         'photo' => 'images/pexels-kishumundu-9223236.jpg',
         'photo_alt' => 'Kenyan learners outside a school',
         'description' => 'A national girls school known for discipline, faith, and academic performance.',
-        'url' => 'https://www.preciousbloodriruta.sc.ke',
+        'url' => 'https://en.wikipedia.org/wiki/Precious_Blood_Secondary_School_(Riruta)',
     ],
     [
         'name' => 'Maranda High School',
@@ -47,6 +47,6 @@ return [
         'photo' => 'images/pexels-amos-getanda-244415932-12497062.jpg',
         'photo_alt' => 'Kenyan graduate wearing a cap and gown',
         'description' => 'A national school with a strong record in academic and co-curricular achievement.',
-        'url' => 'https://www.marandahighschool.ac.ke',
+        'url' => 'https://www.marandahighschool.sc.ke',
     ],
 ];

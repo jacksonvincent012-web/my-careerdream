@@ -55,7 +55,7 @@ return [
         'photo' => 'images/pexels-nairobi-athletics-9142229.jpg',
         'photo_alt' => 'Athletes running on a track in Nairobi, Kenya',
         'description' => 'A technical university focused on engineering, technology, and applied sciences.',
-        'url' => 'https://www.tuk.ac.ke',
+        'url' => 'https://www.tukenya.ac.ke',
     ],
     [
         'name' => 'Kenya Medical Training College',

@@ -75,8 +75,8 @@ $schools = require __DIR__ . '/school_details.php';
         <section class="guide-section">
             <h2>High schools</h2>
             <p class="guide-summary" style="max-width: 70ch; margin-bottom: 18px;">
-                Explore selected Kenyan high schools. Visit each school's website for admissions, programmes,
-                and contacts.
+                Explore selected Kenyan high schools. Visit each school's website or reference page for admissions,
+                programmes, and contacts.
             </p>
             <div class="showcase-grid" style="gap: 24px;">
                 <?php foreach ($highSchools as $s): ?>

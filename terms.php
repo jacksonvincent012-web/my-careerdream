@@ -100,7 +100,7 @@ $updated = '4 December 2026';
             <p>
                 Third-party components (for example the QR-code library, the Poppins font and photographs) remain
                 the property of their owners and are used under their respective licences, listed in
-                <a href="CREDITS.md">CREDITS.md</a>.
+                <a href="credits.php">credits and attributions</a>.
             </p>
         </section>
 
