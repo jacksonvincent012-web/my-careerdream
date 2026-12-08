@@ -200,7 +200,14 @@ $rooms = [
                 <button type="button" id="startGame">ENTER THE CAREER CENTRE</button>
             </div>
             <div class="quest-card esc-board-card">
-                <h3>Hall of Fame</h3>
+                <div class="esc-hall-head">
+                    <div>
+                        <p class="quest-stage">TOP ESCAPERS</p>
+                        <h3>Hall of Fame</h3>
+                    </div>
+                    <p class="esc-hall-note">Fastest minds. Sharpest escapes.</p>
+                </div>
+                <div class="esc-podium" id="boardPodium"></div>
                 <table class="quest-board">
                     <thead><tr><th>#</th><th>Score</th><th>Time left</th><th>Date</th></tr></thead>
                     <tbody id="boardBody"></tbody>
@@ -329,13 +336,47 @@ $rooms = [
         function clock(sec) { return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); }
         function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(save)); } catch (e) {} }
 
+        var PODIUM = [
+            { label: '1st Place', img: 'images/pexels-nairobi-35839372.jpg', alt: 'Nairobi city skyline' },
+            { label: '2nd Place', img: 'images/pexels-kisii-35994427.jpg', alt: 'Kenyan learners celebrating' },
+            { label: '3rd Place', img: 'images/pexels-kishumundu-9223236.jpg', alt: 'Kenyan learners outside school' }
+        ];
+
         function renderBoard() {
             var body = $('boardBody');
+            var podium = $('boardPodium');
             body.innerHTML = '';
+            podium.innerHTML = '';
+
             if (!save.board.length) {
-                body.innerHTML = '<tr><td colspan="4">No escapes yet — be the first.</td></tr>';
+                podium.innerHTML =
+                    '<div class="esc-podium-empty">' +
+                        '<img src="images/pexels-nairobi-athletics-9142229.jpg" alt="Kenyan athletes on track" loading="lazy">' +
+                        '<div class="esc-podium-empty-copy">' +
+                            '<b>No escapes yet</b>' +
+                            '<span>Be the first to crack the code and claim the top spot.</span>' +
+                        '</div>' +
+                    '</div>';
+                body.innerHTML = '<tr><td colspan="4">Your score will appear here after you escape.</td></tr>';
                 return;
             }
+
+            save.board.slice(0, 3).forEach(function (row, i) {
+                var meta = PODIUM[i];
+                var card = document.createElement('div');
+                card.className = 'esc-podium-card rank-' + (i + 1);
+                card.innerHTML =
+                    '<img src="' + meta.img + '" alt="' + esc(meta.alt) + '" loading="lazy">' +
+                    '<div class="esc-podium-overlay"></div>' +
+                    '<div class="esc-podium-rank">' + esc(meta.label) + '</div>' +
+                    '<div class="esc-podium-copy">' +
+                        '<div class="esc-podium-score">' + esc(String(row.score)) + '<small>pts</small></div>' +
+                        '<div class="esc-podium-meta">Time left ' + esc(clock(row.timeLeft)) + '</div>' +
+                        '<div class="esc-podium-date">' + esc(row.date) + '</div>' +
+                    '</div>';
+                podium.appendChild(card);
+            });
+
             save.board.slice(0, 5).forEach(function (row, i) {
                 var tr = document.createElement('tr');
                 tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + esc(String(row.score)) + '</td><td>' + esc(clock(row.timeLeft)) + '</td><td>' + esc(row.date) + '</td>';
