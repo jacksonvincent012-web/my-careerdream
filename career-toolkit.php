@@ -138,7 +138,7 @@ ksort($directory, SORT_NATURAL | SORT_FLAG_CASE);
     <title>Career Guidance Toolkit | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
 
-    <link rel="stylesheet" href="style.css?v=37">
+    <link rel="stylesheet" href="style.css?v=38">
 
     <link rel="stylesheet" href="toolkit.css?v=28">
 

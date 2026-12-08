@@ -32,14 +32,20 @@
 }
 
 .brand-mark {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
     display: grid;
     place-items: center;
     border-radius: 10px;
-    background: #1E2E8A;
-    color: #ffffff;
-    font-size: 0.85rem;
+    background: #ffffff;
+    overflow: hidden;
+    flex: 0 0 42px;
+}
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .brand-name {

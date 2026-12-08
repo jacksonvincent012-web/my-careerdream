@@ -132,7 +132,7 @@ if (!$c) {
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Career not found | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-        <link rel="stylesheet" href="style.css?v=37">
+        <link rel="stylesheet" href="style.css?v=38">
     <link rel="stylesheet" href="mobile.css?v=2">
     </head>
 
@@ -188,7 +188,7 @@ if ($relatedSlugs) {
     <meta name="description" content="<?= e($c['summary']) ?>">
     <title><?= e($c['career_name']) ?> Career Guide | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=37">
+    <link rel="stylesheet" href="style.css?v=38">
 </head>
 
 <body class="create-page guide-page">

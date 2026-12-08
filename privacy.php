@@ -13,8 +13,8 @@ $updated = '7 December 2026';
     <meta name="description" content="How My Career Dream collects, uses, stores and protects learner information under the Kenya Data Protection Act 2019.">
     <title>Privacy Policy | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=37">
-    <link rel="stylesheet" href="home.css?v=31">
+    <link rel="stylesheet" href="style.css?v=38">
+    <link rel="stylesheet" href="home.css?v=32">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 <body class="create-page guide-page">

@@ -46,6 +46,18 @@ body {
 	font-weight: 800;
 	text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
+
+.top h1::before {
+	content: "";
+	display: inline-block;
+	width: 40px;
+	height: 40px;
+	margin-right: 12px;
+	vertical-align: middle;
+	border-radius: 10px;
+	background: #fff url('images/logo-64.png') center/cover no-repeat;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
 .top p {
 	margin: 8px 0 0;
 	opacity: 0.92;

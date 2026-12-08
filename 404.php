@@ -11,8 +11,8 @@ require 'helper.php';
     <meta name="robots" content="noindex">
     <title>Page not found | My Career Dream</title>
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="style.css?v=37">
-    <link rel="stylesheet" href="home.css?v=31">
+    <link rel="stylesheet" href="style.css?v=38">
+    <link rel="stylesheet" href="home.css?v=32">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 <body class="create-page guide-page">

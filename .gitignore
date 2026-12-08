@@ -31,3 +31,6 @@ storage/
 
 # XAMPP / local machine files
 xampp/
+
+!images/logo-64.png
+!images/logo-180.png

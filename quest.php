@@ -180,7 +180,7 @@ $rooms = [
     <meta name="description" content="Play Career Escape Room — solve three career puzzles, collect the key fragments and unlock the exit.">
     <title>Career Escape Room | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=37">
+    <link rel="stylesheet" href="style.css?v=38">
     <link rel="stylesheet" href="quest.css?v=5">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>

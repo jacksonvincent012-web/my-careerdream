@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Login | My Career Dream</title>
-    <link rel="stylesheet" href="../style.css?v=37">
+    <link rel="stylesheet" href="../style.css?v=38">
     <link rel="stylesheet" href="../mobile.css?v=2">
 </head>
 

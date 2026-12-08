@@ -12,8 +12,8 @@ trackVisit();
     <meta name="description" content="Simple step-by-step guide on how to use the My Career Dream website.">
     <title>How to Use | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=37">
-    <link rel="stylesheet" href="home.css?v=31">
+    <link rel="stylesheet" href="style.css?v=38">
+    <link rel="stylesheet" href="home.css?v=32">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 <body class="create-page guide-page">

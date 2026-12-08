@@ -97,7 +97,7 @@ $openedViaLocalhost = in_array(
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Open on phone | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
-    <link rel="stylesheet" href="style.css?v=37">
+    <link rel="stylesheet" href="style.css?v=38">
     <style>
         .mob-wrap {
             max-width: 860px;
