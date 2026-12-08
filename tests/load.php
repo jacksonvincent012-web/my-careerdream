@@ -19,7 +19,7 @@ if (PHP_SAPI !== 'cli') {
 $base = rtrim($argv[1] ?? 'http://localhost/mycareerdream/', '/') . '/';
 $total = max(1, (int)($argv[2] ?? 60));
 $concurrency = max(1, min(50, (int)($argv[3] ?? 6)));
-$pages = ['index.php', 'careers.php', 'career.php?slug=doctor', 'combo_advisor.php'];
+$pages = ['index.php', 'quiz.php', 'quest.php', 'create.php'];
 
 echo "Base: $base\nRequests per page: $total, concurrency: $concurrency\n\n";
 

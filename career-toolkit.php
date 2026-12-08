@@ -6,6 +6,13 @@ require 'db.php';
 
 require 'helper.php';
 
+// Only visitors with a career profile (or a valid share link / staff session) may open this page.
+$shareSlug = trim((string) ($_GET['s'] ?? ''));
+if (!hasCareerProfileAccess($pdo, $shareSlug)) {
+    header('Location: ' . BASE_URL . '/create.php');
+    exit;
+}
+
 
 
 $data = require __DIR__ . '/career_toolkit_data.php';

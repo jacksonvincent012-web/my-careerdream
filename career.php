@@ -4,6 +4,13 @@ require 'db.php';
 require 'helper.php';
 require_once __DIR__ . '/career_catalog.php';
 
+// Only visitors with a career profile (or a valid share link / staff session) may open this page.
+$shareSlug = trim((string) ($_GET['s'] ?? ''));
+if (!hasCareerProfileAccess($pdo, $shareSlug)) {
+    header('Location: ' . BASE_URL . '/create.php');
+    exit;
+}
+
 function tkNorm(string $value): string
 {
     $value = mb_strtolower($value);

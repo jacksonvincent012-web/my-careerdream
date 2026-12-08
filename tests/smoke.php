@@ -40,6 +40,16 @@ $context = stream_context_create(['http' => ['ignore_errors' => true, 'timeout' 
 $expectedRedirects = [
     'subject-combinations.php' => '/create.php',
     'combination.php?code=SS1006' => '/create.php',
+    'careers.php' => '/create.php',
+    'careers.php?page=2' => '/create.php',
+    'careers.php?q=doctor' => '/create.php',
+    'career.php?slug=accountant' => '/create.php',
+    'career.php?name=Diplomat' => '/create.php',
+    'career-toolkit.php' => '/create.php',
+    'career-map.php' => '/create.php',
+    'career-showcase.php' => '/create.php',
+    'compare.php' => '/create.php',
+    'counselor.php' => '/create.php',
 ];
 
 foreach ($pages as $page) {

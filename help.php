@@ -43,7 +43,7 @@ trackVisit();
             <h2>Quick start (4 steps)</h2>
             <ol class="guide-steps-list">
                 <li><strong>Discover</strong> — Play <a href="quest.php">Career Quest</a> or take the <a href="quiz.php">career quiz</a>.</li>
-                <li><strong>Explore</strong> — Read <a href="careers.php">career guides</a>, then open <a href="subject-combinations.php">subject combinations</a> once you have created your profile.</li>
+                <li><strong>Explore</strong> — Read the <a href="careers.php">career guides</a>, open the <a href="career-toolkit.php">career toolkit</a> and <a href="compare.php">compare careers</a>, then choose <a href="subject-combinations.php">subject combinations</a> once you have created your profile.</li>
                 <li><strong>Decide</strong> — <a href="create.php">Create your profile</a> and download your career card.</li>
                 <li><strong>Get help</strong> — Visit <a href="support.php">support</a> or call <a href="tel:+254726542434">0726542434</a>.</li>
             </ol>
@@ -105,7 +105,7 @@ trackVisit();
             <h2>Frequently asked questions</h2>
             <div class="guide-faq">
                 <h4>Do I need to create a profile?</h4>
-                <p>You do not need an account to read the general career guides. You create a profile (through <a href="create.php">Get Started</a>) once you know the career you dream about &mdash; it saves your dream career and gives you a shareable card. To open the <a href="subject-combinations.php">subject combinations</a> and ask the career advisor, you need a profile first.</p>
+                <p>You do not need an account to use the discovery tools &mdash; the <a href="quiz.php">career quiz</a> and <a href="quest.php">Career Quest</a>. You create a profile (through <a href="create.php">Get Started</a>) once you know the career you dream about &mdash; it saves your dream career and gives you a shareable card. To read the <a href="careers.php">career guides</a>, open the <a href="career-toolkit.php">career toolkit</a>, compare careers, or use the subject combinations and advisor, you need a profile first.</p>
                 <h4>Is it free?</h4>
                 <p>Yes — browsing, guides, toolkit, quiz, quest and combinations are all free.</p>
                 <h4>Can I use it on my phone?</h4>
