@@ -659,16 +659,38 @@ $rooms = [
                 html += '<div id="escapeComboPrompt">';
                 html += '<p>Do you want to see your strongest career combinations?</p>';
                 html += '<div class="quest-actions">';
-                html += '<button type="button" id="yesCombos">Yes — show my strongest combinations →</button>';
-                html += '<button type="button" id="noCombos">No — not now</button>';
+                html += '<button type="button" id="yesCombos">Yes - show my strongest combinations</button>';
+                html += '<button type="button" id="noCombos">No - not now</button>';
                 html += '</div>';
                 html += '</div>';
+                html += '<div id="escapeComboResults" class="hidden"></div>';
             } else {
                 html += '<p>Collect a key to reveal a matching subject combination.</p>';
             }
             $('endProfile').innerHTML = html;
             var yesBtn = $('yesCombos');
-            if (yesBtn) yesBtn.addEventListener('click', function () { window.location.href = 'create.php'; });
+            if (yesBtn) yesBtn.addEventListener('click', function () {
+                var box = $('escapeComboResults');
+                if (!box) return;
+                var rows = '';
+                state.keys.forEach(function (k, i) {
+                    rows += '<div class="esc-combo-row">' +
+                        '<span class="esc-combo-rank">' + (i + 1) + '</span>' +
+                        '<div>' +
+                            '<b>' + esc(k.comboCode) + '</b> <span class="esc-combo-career">for ' + esc(k.career) + '</span>' +
+                            '<div class="esc-combo-subjects">' + esc(k.comboSubjects) + '</div>' +
+                        '</div>' +
+                    '</div>';
+                });
+                box.innerHTML =
+                    '<h4 class="esc-combo-title">Your strongest career combinations</h4>' +
+                    rows +
+                    '<p class="esc-combo-note">Create your profile to save these results, get your career card and explore more combinations.</p>' +
+                    '<div class="quest-actions"><a href="create.php">Create my profile</a></div>';
+                box.classList.remove('hidden');
+                var prompt = $('escapeComboPrompt');
+                if (prompt) prompt.style.display = 'none';
+            });
             var noBtn = $('noCombos');
             if (noBtn) noBtn.addEventListener('click', function () {
                 var p = $('escapeComboPrompt');

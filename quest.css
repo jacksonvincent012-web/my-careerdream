@@ -148,6 +148,16 @@
 .quest-profile p { margin: 0 0 10px; color: #374151; font-size: 0.92rem; line-height: 1.55; }
 .quest-profile .quest-actions { margin-top: 12px; }
 
+.esc-combo-title { margin: 14px 0 10px; color: #1E2E8A; font-size: 1rem; }
+.esc-combo-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #dbeafe; }
+.esc-combo-rank {
+    width: 28px; height: 28px; border-radius: 999px; background: #1E2E8A; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; flex: 0 0 28px;
+}
+.esc-combo-career { color: #4b5563; font-size: 0.84rem; font-weight: 600; }
+.esc-combo-subjects { color: #374151; font-size: 0.9rem; margin-top: 2px; line-height: 1.45; }
+.esc-combo-note { margin: 14px 0 0; font-size: 0.84rem; color: #4b5563; }
+
 .esc-board-card { box-shadow: none; margin-top: 18px; background: #f8fbff; }
 .esc-hall-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 .esc-hall-head h3 { margin: 2px 0 0; }
