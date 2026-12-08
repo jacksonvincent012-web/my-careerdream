@@ -55,7 +55,7 @@ if ($testimonials === null) {
                             <div class="showcase-accent purple"></div>
                             <p class="showcase-desc">&ldquo;<?= e($t['quote']) ?>&rdquo;</p>
                             <div class="showcase-category">
-                                <span><?= e($t['school']) ?> &middot; <?= e($t['career']) ?></span>
+                                <span><?= e($t['career']) ?></span>
                             </div>
                         </div>
                     </article>
