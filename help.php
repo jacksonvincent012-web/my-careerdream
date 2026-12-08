@@ -42,7 +42,7 @@ trackVisit();
         <section id="quick" class="guide-section">
             <h2>Quick start (4 steps)</h2>
             <ol class="guide-steps-list">
-                <li><strong>Discover</strong> — Play <a href="quest.php">Career Quest</a> or take the <a href="quiz.php">career quiz</a>.</li>
+                <li><strong>Discover</strong> — Play the <a href="quest.php">Career Escape Room</a> or take the <a href="quiz.php">career quiz</a>.</li>
                 <li><strong>Explore</strong> — Read the <a href="careers.php">career guides</a>, open the <a href="career-toolkit.php">career toolkit</a> and <a href="compare.php">compare careers</a>, then choose <a href="subject-combinations.php">subject combinations</a> once you have created your profile.</li>
                 <li><strong>Decide</strong> — <a href="create.php">Create your profile</a> and download your career card.</li>
                 <li><strong>Get help</strong> — Visit <a href="support.php">support</a> or call <a href="tel:+254726542434">0726542434</a>.</li>
@@ -61,8 +61,8 @@ trackVisit();
             <p>Open <a href="subject-combinations.php">Subject Combinations</a>. Pick a pathway (STEM, Social Sciences or Arts &amp; Sports Science) and browse combinations. Click a combination to see its careers and ask the advisor.</p>
             <h3 class="tk-sub">5. Ask the career advisor</h3>
             <p>On any combination page, scroll to <strong>Ask the career advisor</strong>. Type a question like "Tell me about Doctor" or click <strong>Rate my subjects</strong> to get career recommendations based on your grades.</p>
-            <h3 class="tk-sub">6. Play Career Quest</h3>
-            <p>Open <a href="quest.php">Career Quest</a>. Play the games to unlock combinations — your choices also feed the advisor.</p>
+            <h3 class="tk-sub">6. Play the Career Escape Room</h3>
+            <p>Open the <a href="quest.php">Career Escape Room</a>. Solve three career puzzles, collect the key digits and unlock the exit. Your discoveries also feed the advisor.</p>
             <h3 class="tk-sub">7. Use your phone</h3>
             <p>Open <a href="mobile.php">Mobile page</a> for a QR code that opens the site on your phone.</p>
         </section>
@@ -105,7 +105,7 @@ trackVisit();
             <h2>Frequently asked questions</h2>
             <div class="guide-faq">
                 <h4>Do I need to create a profile?</h4>
-                <p>You do not need an account to use the discovery tools &mdash; the <a href="quiz.php">career quiz</a> and <a href="quest.php">Career Quest</a>. You create a profile (through <a href="create.php">Get Started</a>) once you know the career you dream about &mdash; it saves your dream career and gives you a shareable card. To read the <a href="careers.php">career guides</a>, open the <a href="career-toolkit.php">career toolkit</a>, compare careers, or use the subject combinations and advisor, you need a profile first.</p>
+                <p>You do not need an account to use the discovery tools &mdash; the <a href="quiz.php">career quiz</a> and the <a href="quest.php">Career Escape Room</a>. You create a profile (through <a href="create.php">Get Started</a>) once you know the career you dream about &mdash; it saves your dream career and gives you a shareable card. To read the <a href="careers.php">career guides</a>, open the <a href="career-toolkit.php">career toolkit</a>, compare careers, or use the subject combinations and advisor, you need a profile first.</p>
                 <h4>Is it free?</h4>
                 <p>Yes — browsing, guides, toolkit, quiz, quest and combinations are all free.</p>
                 <h4>Can I use it on my phone?</h4>

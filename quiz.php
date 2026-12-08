@@ -122,7 +122,7 @@ if ($submitted) {
                 Answer five short questions and we will suggest career guides that match your interests,
                 subjects, and work style.
             </p>
-            <p class="guide-note"><a href="quest.php">Play Career Quest to unlock combinations while you discover careers &rarr;</a></p>
+            <p class="guide-note"><a href="quest.php">Play the Career Escape Room to discover careers as you solve puzzles &rarr;</a></p>
         </section>
 
         <?php if (!$submitted): ?>

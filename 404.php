@@ -37,7 +37,7 @@ require 'helper.php';
                 <li><a href="careers.php">Career guides</a> — 199 careers explained.</li>
                 <li><a href="subject-combinations.php">Subject combinations</a> — all 415 combinations.</li>
                 <li><a href="career-toolkit.php">Career toolkit</a> — subjects and pathways.</li>
-                <li><a href="quest.php">Career Quest</a> — play and discover.</li>
+                <li><a href="quest.php">Career Escape Room</a> — play and discover.</li>
                 <li><a href="create.php">Create a profile</a> — get your career card.</li>
                 <li><a href="help.php">How to use the site</a>.</li>
                 <li><a href="support.php">Support and help desk</a>.</li>

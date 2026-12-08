@@ -3,79 +3,269 @@ header('Content-Type: text/html; charset=utf-8');
 require 'db.php';
 require 'helper.php';
 
-$sets = [
-    'STEM' => require __DIR__ . '/stem_combinations_data.php',
-    'Social Sciences' => require __DIR__ . '/social_sciences_combinations_data.php',
-    'Arts & Sports Science' => require __DIR__ . '/subject_combinations_data.php',
+/*
+ * Career Escape Room — three randomly chosen rooms, one key fragment each.
+ * Solve the room's challenge, collect the digit, then enter the three digits
+ * at the exit door. Every room is built around a real career and a real
+ * subject combination from the site's own data.
+ */
+$rooms = [
+    [
+        'id' => 'clinic',
+        'title' => 'The Clinic',
+        'place' => 'Night ward · County Hospital',
+        'career' => 'Medical Doctor',
+        'icon' => 'health',
+        'digit' => '7',
+        'story' => 'The ward lights are dim and the corridor door has locked behind you. A patient chart is clipped to the drug cabinet. The lock needs the resting heart rate written on it — 70 beats per minute.',
+        'question' => 'Which two subjects are essential for a Bachelor of Medicine and Surgery in Kenya?',
+        'options' => ['Biology and Chemistry', 'History and Geography', 'Business and Accounting', 'Fine Arts and Music'],
+        'answer' => 0,
+        'fact' => 'Most medical schools also require Physics or Mathematics as your third subject.',
+        'combo_code' => 'ST1048',
+        'combo_subjects' => 'Biology, Chemistry, Physics',
+    ],
+    [
+        'id' => 'server',
+        'title' => 'The Server Room',
+        'place' => 'Data centre · Tech park',
+        'career' => 'Software Engineer',
+        'icon' => 'code',
+        'digit' => '4',
+        'story' => 'The door clicks shut as the fans spin up. A terminal blinks: “RUN THE RIGHT INSTRUCTION TO RELEASE THE LATCH.” The keypad wants a single digit from the answer.',
+        'question' => 'What do programmers call a step-by-step set of instructions?',
+        'options' => ['An algorithm', 'A blueprint', 'A recipe card', 'A headline'],
+        'answer' => 0,
+        'fact' => 'Algorithms are the foundation of every app, game and website you use.',
+        'combo_code' => 'ST2018',
+        'combo_subjects' => 'Computer Studies, Geography, Physics',
+    ],
+    [
+        'id' => 'studio',
+        'title' => 'The Design Studio',
+        'place' => 'Creative agency · Westlands',
+        'career' => 'Graphic Designer',
+        'icon' => 'design',
+        'digit' => '9',
+        'story' => 'The studio is dark except for one monitor. A logo has to stay sharp on a billboard and on a phone screen before the exit releases.',
+        'question' => 'Which image format stays sharp at any size?',
+        'options' => ['SVG', 'JPG', 'PNG', 'GIF'],
+        'answer' => 0,
+        'fact' => 'SVG is vector art, so it scales without losing quality.',
+        'combo_code' => 'AS1021',
+        'combo_subjects' => 'Computer Studies, Fine Arts, Music & Dance',
+    ],
+    [
+        'id' => 'news',
+        'title' => 'The Newsroom',
+        'place' => 'Broadcast house · Nairobi',
+        'career' => 'Journalist',
+        'icon' => 'news',
+        'digit' => '2',
+        'story' => 'The newsroom clock is stuck at 11:59. A story is ready to publish, but the exit door wants proof that you checked the facts first.',
+        'question' => 'Before publishing a claim, what must a journalist do first?',
+        'options' => ['Verify it with a second reliable source', 'Add a catchy headline', 'Ask a friend', 'Post it quickly'],
+        'answer' => 0,
+        'fact' => 'Verification is what separates journalism from rumour.',
+        'combo_code' => 'SS2004',
+        'combo_subjects' => 'Geography, History & Citizenship, Literature in English',
+    ],
+    [
+        'id' => 'site',
+        'title' => 'The Building Site',
+        'place' => 'Footbridge project · Kisumu',
+        'career' => 'Civil Engineer',
+        'icon' => 'build',
+        'digit' => '6',
+        'story' => 'A half-built footbridge blocks the site gate. The foreman says the lock opens only for someone who understands forces and loads.',
+        'question' => 'Which science subject explains forces and loads on a bridge?',
+        'options' => ['Physics', 'History', 'Music', 'Literature'],
+        'answer' => 0,
+        'fact' => 'Civil engineers combine physics, materials and design to keep structures safe.',
+        'combo_code' => 'ST2075',
+        'combo_subjects' => 'Agriculture, Geography, Physics',
+    ],
+    [
+        'id' => 'kitchen',
+        'title' => 'The Kitchen',
+        'place' => 'Hotel kitchen · Mombasa',
+        'career' => 'Chef',
+        'icon' => 'food',
+        'digit' => '5',
+        'story' => 'Service is over and the walk-in fridge has locked. A prep list is pinned beside the door, and the lock wants the name of a classic knife cut.',
+        'question' => 'Which knife cut makes long, thin strips?',
+        'options' => ['Julienne', 'Dice', 'Mince', 'Mash'],
+        'answer' => 0,
+        'fact' => 'Julienne cuts are used for salads, stir-fries and garnishes.',
+        'combo_code' => 'ST2081',
+        'combo_subjects' => 'Agriculture, Biology, Home Science',
+    ],
+    [
+        'id' => 'court',
+        'title' => 'The Courtroom',
+        'place' => 'Law courts · Nairobi',
+        'career' => 'Lawyer',
+        'icon' => 'law',
+        'digit' => '3',
+        'story' => 'The courtroom is empty. The exit sits behind the witness stand, and its lock is set to the combination that best prepares a learner for law.',
+        'question' => 'Which subject combination best prepares a learner for law?',
+        'options' => ['History & Citizenship, Literature in English and a language or CRE/IRE', 'Biology, Chemistry and Physics', 'Fine Arts, Music and Theatre', 'Agriculture, Biology and Home Science'],
+        'answer' => 0,
+        'fact' => 'Law needs strong reading, writing and argument skills; check each university’s requirements.',
+        'combo_code' => 'SS2082',
+        'combo_subjects' => 'Christian Religious Education, History & Citizenship, Literature in English',
+    ],
+    [
+        'id' => 'farm',
+        'title' => 'The Farm',
+        'place' => 'Hillside farm · Meru',
+        'career' => 'Agronomist',
+        'icon' => 'farm',
+        'digit' => '8',
+        'story' => 'The farm gate is chained. Rain is coming and the soil on the slope is already washing away. The padlock code is the practice that saves it.',
+        'question' => 'Which practice best stops soil washing down a slope?',
+        'options' => ['Terracing', 'Burning the grass', 'Flooding the field', 'Planting one crop everywhere'],
+        'answer' => 0,
+        'fact' => 'Terracing slows water and protects topsoil on hilly farms.',
+        'combo_code' => 'ST1042',
+        'combo_subjects' => 'Agriculture, Biology, Chemistry',
+    ],
+    [
+        'id' => 'workshop',
+        'title' => 'The Workshop',
+        'place' => 'Electrical workshop · Nakuru',
+        'career' => 'Electrician',
+        'icon' => 'bolt',
+        'digit' => '1',
+        'story' => 'The workshop lights cut out. A fuse box hums beside the exit, and the lock wants the number of the safest first step before touching any wire.',
+        'question' => 'What should you do before working on electrical wiring?',
+        'options' => ['Switch off the power and test the circuit', 'Work quickly with wet hands', 'Ignore the warning labels', 'Use any metal tool'],
+        'answer' => 0,
+        'fact' => 'Electricians isolate and test circuits before touching them.',
+        'combo_code' => 'ST3026',
+        'combo_subjects' => 'Electricity, Geography, Physics',
+    ],
+    [
+        'id' => 'bank',
+        'title' => 'The Bank',
+        'place' => 'Savings branch · Eldoret',
+        'career' => 'Accountant',
+        'icon' => 'coin',
+        'digit' => '0',
+        'story' => 'The vault is on a timer. A note on the desk explains how savings grow, and the door releases once you name the idea correctly.',
+        'question' => 'Compound interest means you earn interest on…',
+        'options' => ['Your interest as well as your principal', 'Only your first deposit', 'Only new deposits', 'Nothing at all'],
+        'answer' => 0,
+        'fact' => 'Compounding makes savings grow faster over time.',
+        'combo_code' => 'ST2003',
+        'combo_subjects' => 'Business Studies, Computer Studies, Geography',
+    ],
 ];
-$map = [];
-$pool = [];
-foreach ($sets as $pathway => $set) {
-    foreach ($set['combinations'] as $row) {
-        $subjects = array_map('trim', explode(',', $row['subjects']));
-        foreach ($subjects as $subject) { $pool[mb_strtolower($subject)] = $subject; }
-        $keySubjects = $subjects;
-        sort($keySubjects);
-        $key = implode('|', array_map('mb_strtolower', $keySubjects));
-        if (!isset($map[$key])) {
-            $map[$key] = ['code' => $row['code'], 'pathway' => $pathway, 'track' => $row['track'], 'subjects' => $row['subjects']];
-        }
-    }
-}
-ksort($pool);
-$subjects = array_values($pool);
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Play Career Quest — a timed career challenge game for Kenyan learners.">
-    <title>Career Quest | My Career Dream</title>
+    <meta name="description" content="Play Career Escape Room — solve three career puzzles, collect the key fragments and unlock the exit.">
+    <title>Career Escape Room | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
     <link rel="stylesheet" href="style.css?v=37">
-    <link rel="stylesheet" href="quest.css?v=4">
+    <link rel="stylesheet" href="quest.css?v=5">
     <link rel="stylesheet" href="mobile.css?v=2">
 </head>
 <body class="create-page guide-page">
     <header class="top">
         <h1>MY CAREER DREAM</h1>
-        <p>Career Quest: Pathway Challenge</p>
+        <p>Career Escape Room</p>
     </header>
 
     <main class="quest-shell">
         <section class="quest-head">
-            <h2>🎮 Career Quest: Pathway Challenge</h2>
-            <p>3 worlds. 3 stages each. Timed questions, three lives, streak bonuses — and a boss with 100 HP. Wrong answers heal it. Play smart: your choices quietly build your career profile.</p>
+            <h2>Career Escape Room</h2>
+            <p>You stayed late at the career centre and the doors locked automatically. Three rooms hold three key
+                fragments. Solve each room, collect its digit, then enter the code at the exit.</p>
         </section>
 
         <!-- START SCREEN -->
         <section class="quest-card" id="screenStart">
-            <h3>Choose your world</h3>
-            <p>Each world has a Combo Round, a Detective Round and a Boss Round. Correct hits damage the boss; wrong answers or expired timers cost one life and heal it. Defeat the boss before its 12 questions run out.</p>
-            <div class="world-grid" id="worldGrid"></div>
-            <div class="quest-card" style="box-shadow:none;margin-top:16px">
-                <h3>🏆 Hall of Fame</h3>
-                <table class="quest-board"><thead><tr><th>#</th><th>Score</th><th>World</th><th>Date</th></tr></thead><tbody id="boardBody"></tbody></table>
+            <h3>How to escape</h3>
+            <ul class="esc-rules">
+                <li>You get <strong>6 minutes</strong> and three rooms chosen at random.</li>
+                <li>Each room asks one real career question. Correct answers reveal a <strong>key digit</strong>.</li>
+                <li>Wrong answers cost time and score. Stuck? Use a hint — it also costs time.</li>
+                <li>When all three keys are found, enter their digits in the order you collected them.</li>
+            </ul>
+            <div class="quest-actions">
+                <button type="button" id="startGame">ENTER THE CAREER CENTRE</button>
+            </div>
+            <div class="quest-card esc-board-card">
+                <h3>Hall of Fame</h3>
+                <table class="quest-board">
+                    <thead><tr><th>#</th><th>Score</th><th>Time left</th><th>Date</th></tr></thead>
+                    <tbody id="boardBody"></tbody>
+                </table>
             </div>
         </section>
 
         <!-- PLAY SCREEN -->
         <section class="quest-card hidden" id="screenPlay">
             <div class="quest-hud">
-                <div class="grow"><b id="hudWorld">World</b> · <span id="hudStage">Stage</span></div>
-                <div>⭐ <b id="hudScore">0</b></div>
-                <div>🔥 x<b id="hudStreak">1</b></div>
-                <div class="quest-hearts" id="hudHearts">♥♥♥</div>
+                <div class="grow"><b id="hudRoom">Room</b> · <span id="hudStep">1 of 3</span></div>
+                <div>TIME <b id="hudTime">06:00</b></div>
+                <div>SCORE <b id="hudScore">0</b></div>
+                <div class="esc-keys" id="hudKeys" aria-label="Key fragments"></div>
             </div>
             <div class="quest-timebar"><i id="timeFill"></i></div>
-            <div class="quest-bossbar hidden" id="bossBar">👾 BOSS HP <div class="bar"><i id="bossFill"></i></div><span id="bossHpText">100</span></div>
-            <div class="quest-stage" id="qStageLabel"></div>
-            <div class="quest-question" id="qQuestion"></div>
-            <div class="quest-options" id="qOptions"></div>
-            <div class="quest-feedback hidden" id="qFeedback"></div>
-            <div class="quest-actions hidden" id="qNextWrap">
-                <button type="button" id="qNext">Next challenge →</button>
+
+            <div class="esc-room">
+                <div class="esc-art" id="roomArt">
+                    <span class="esc-roomno" id="roomNo">01</span>
+                    <div class="esc-icon" id="roomIcon"></div>
+                    <p class="esc-place" id="roomPlace"></p>
+                </div>
+                <div class="esc-room-body">
+                    <p class="quest-stage" id="qStageLabel"></p>
+                    <h3 id="qRoomTitle"></h3>
+                    <p class="esc-story" id="qStory"></p>
+                    <div class="quest-question" id="qQuestion"></div>
+                    <div class="quest-options" id="qOptions"></div>
+                    <div class="quest-feedback hidden" id="qFeedback" aria-live="polite"></div>
+                    <div class="esc-room-actions">
+                        <button type="button" class="esc-hint" id="hintBtn">USE A HINT (−20s)</button>
+                        <div class="quest-actions hidden" id="qNextWrap">
+                            <button type="button" id="qNext">Take the key →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOOR SCREEN -->
+        <section class="quest-card hidden" id="screenDoor">
+            <div class="esc-door">
+                <p class="quest-stage">THE EXIT DOOR</p>
+                <h3>Enter the three key fragments</h3>
+                <p class="esc-story">Use the digits in the order you collected them.</p>
+                <div class="esc-code-display" id="codeDisplay"></div>
+                <div class="esc-msg" id="doorMsg" aria-live="polite"></div>
+                <div class="esc-keypad" id="keypad">
+                    <button type="button" data-key="1">1</button>
+                    <button type="button" data-key="2">2</button>
+                    <button type="button" data-key="3">3</button>
+                    <button type="button" data-key="4">4</button>
+                    <button type="button" data-key="5">5</button>
+                    <button type="button" data-key="6">6</button>
+                    <button type="button" data-key="7">7</button>
+                    <button type="button" data-key="8">8</button>
+                    <button type="button" data-key="9">9</button>
+                    <button type="button" data-key="clear" class="esc-keypad-alt">CLEAR</button>
+                    <button type="button" data-key="0">0</button>
+                    <button type="button" data-key="back" class="esc-keypad-alt">⌫</button>
+                </div>
+                <div class="quest-actions">
+                    <button type="button" id="tryDoor">UNLOCK THE DOOR</button>
+                </div>
             </div>
         </section>
 
@@ -89,7 +279,7 @@ $subjects = array_values($pool);
             <div class="quest-profile" id="endProfile"></div>
             <div class="quest-actions">
                 <button type="button" id="playAgain">Play again</button>
-                <button type="button" class="ghost" id="backWorlds">Choose another world</button>
+                <button type="button" class="ghost" id="backStart">Choose a new route</button>
                 <a href="quiz.php">TAKE THE QUIZ TOO</a>
             </div>
         </section>
@@ -98,354 +288,296 @@ $subjects = array_values($pool);
     <script>
     (function () {
         'use strict';
-        var comboMap = <?= json_encode($map, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
-        var subjectPool = <?= json_encode($subjects, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
 
-        var worlds = [
-            { key: 'STEM', name: 'STEM Island', desc: 'Science, technology, engineering, agriculture and technical careers.' },
-            { key: 'Social Sciences', name: 'Social Sciences City', desc: 'Languages, business, law, teaching and community careers.' },
-            { key: 'Arts & Sports Science', name: 'Arts & Sports Arena', desc: 'Music, art, film, design, sports and hospitality careers.' }
-        ];
+        var ROOMS = <?= json_encode($rooms, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+        var TOTAL_TIME = 360;
+        var STORE_KEY = 'mcdEscape1';
 
-        var clues = [
-            { p:'STEM', q:'I calculate loads and materials so a bridge will not collapse. Who am I?', o:['Civil Engineer','Accountant','Journalist','Chef'], a:'Civil Engineer' },
-            { p:'STEM', q:'I write code, test systems and fix security weaknesses. Who am I?', o:['Software Engineer','Teacher','Musician','Farmer'], a:'Software Engineer' },
-            { p:'STEM', q:'I study soil, weather and crop yield to advise farmers. Who am I?', o:['Agronomist','Lawyer','Nurse','Artist'], a:'Agronomist' },
-            { p:'STEM', q:'I examine samples under a microscope and report findings. Who am I?', o:['Lab Technician','Pilot','Accountant','Actor'], a:'Lab Technician' },
-            { p:'STEM', q:'I install wiring and check that buildings meet electrical safety rules. Who am I?', o:['Electrician','Copywriter','Teacher','Chef'], a:'Electrician' },
-            { p:'STEM', q:'I diagnose illness, order tests and prescribe treatment. Who am I?', o:['Doctor','Engineer','Lawyer','Designer'], a:'Doctor' },
-            { p:'Social Sciences', q:'I turn a client brief into words that sell a product or brand. Who am I?', o:['Copywriter','Doctor','Farmer','Electrician'], a:'Copywriter' },
-            { p:'Social Sciences', q:'I keep records, check compliance and prepare financial reports. Who am I?', o:['Accountant','Artist','Nurse','Musician'], a:'Accountant' },
-            { p:'Social Sciences', q:'I argue cases in court and advise people on the law. Who am I?', o:['Lawyer','Teacher','Engineer','Chef'], a:'Lawyer' },
-            { p:'Social Sciences', q:'I help a community resolve conflict and access services. Who am I?', o:['Community Development Officer','Pilot','Scientist','Designer'], a:'Community Development Officer' },
-            { p:'Social Sciences', q:'I plan lessons, assess learners and guide a class through a syllabus. Who am I?', o:['Teacher','Accountant','Doctor','Architect'], a:'Teacher' },
-            { p:'Social Sciences', q:'I report the news and verify facts before publishing. Who am I?', o:['Journalist','Musician','Farmer','Electrician'], a:'Journalist' },
-            { p:'Arts & Sports Science', q:'I compose and record music for films and live performances. Who am I?', o:['Music Producer','Accountant','Nurse','Lawyer'], a:'Music Producer' },
-            { p:'Arts & Sports Science', q:'I design sets and lighting for a stage production. Who am I?', o:['Theatre Designer','Doctor','Farmer','Engineer'], a:'Theatre Designer' },
-            { p:'Arts & Sports Science', q:'I train athletes and plan their fitness programmes. Who am I?', o:['Sports Coach','Chef','Accountant','Journalist'], a:'Sports Coach' },
-            { p:'Arts & Sports Science', q:'I sketch, paint and exhibit original artwork. Who am I?', o:['Artist','Lawyer','Pilot','Teacher'], a:'Artist' },
-            { p:'Arts & Sports Science', q:'I plan meals, manage a kitchen and lead a restaurant team. Who am I?', o:['Chef','Musician','Farmer','Designer'], a:'Chef' },
-            { p:'Arts & Sports Science', q:'I choreograph dance and rehearse performers for a show. Who am I?', o:['Choreographer','Accountant','Doctor','Engineer'], a:'Choreographer' }
-        ];
+        var ICONS = {
+            health: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M32 22v20M22 32h20"/></svg>',
+            code: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 20 12 32l12 12M40 20l12 12-12 12"/></svg>',
+            design: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12l10 24-10 6-10-6z"/><circle cx="32" cy="32" r="3"/><path d="M32 42v10"/></svg>',
+            news: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="18" width="36" height="30" rx="3"/><path d="M20 26h16M20 32h24M20 38h20"/></svg>',
+            build: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46c6-14 16-20 22-20s16 6 22 20"/><path d="M10 46h44M18 46v-8M46 46v-8"/></svg>',
+            food: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 40h28v10H18z"/><path d="M18 40c-8 0-8-12 0-12 0-8 12-10 14-2 2-8 14-6 14 2 8 0 8 12 0 12"/></svg>',
+            law: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12v40M20 52h24"/><path d="M12 22h40"/><path d="M12 22l-6 12h12z"/><path d="M52 22l-6 12h12z"/></svg>',
+            farm: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 52V30"/><path d="M32 34C32 22 22 18 14 20c0 10 8 16 18 14z"/><path d="M32 30c0-10 8-14 16-12 0 8-6 14-16 12z"/></svg>',
+            bolt: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M36 8 18 36h12l-2 20 18-28H34z"/></svg>',
+            coin: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M32 20v24M26 24h9a6 6 0 0 1 0 12h-9"/></svg>'
+        };
 
-        var pathwayQuestions = [
-            { q:'Which pathway includes Technical Studies as a track?', o:['STEM','Social Sciences','Arts & Sports Science'], a:'STEM' },
-            { q:'Which pathway focuses on languages, commerce and human institutions?', o:['Social Sciences','STEM','Arts & Sports Science'], a:'Social Sciences' },
-            { q:'Which pathway includes Music and Dance and Fine Arts?', o:['Arts & Sports Science','STEM','Social Sciences'], a:'Arts & Sports Science' },
-            { q:'How many elective subjects does a learner usually choose in senior school?', o:['3','1','5'], a:'3' },
-            { q:'A learner wants Medicine and Engineering. Which pathway should they start in?', o:['STEM','Social Sciences','Arts & Sports Science'], a:'STEM' },
-            { q:'Which pathway would most likely lead to journalism and translation work?', o:['Social Sciences','STEM','Arts & Sports Science'], a:'Social Sciences' },
-            { q:'Which combination rule is correct?', o:['At least 2 electives from the chosen pathway','All 3 electives must come from one pathway','Electives do not matter'], a:'At least 2 electives from the chosen pathway' },
-            { q:'A career in film production and stage design sits mainly in which pathway?', o:['Arts & Sports Science','STEM','Social Sciences'], a:'Arts & Sports Science' }
-        ];
-
-        var session = null;
-        var save = { badges: [], board: [], picks: {}, careers: {} };
+        var save = { board: [] };
         try {
-            var old = JSON.parse(localStorage.getItem('mcdQuest2') || 'null');
-            if (old && typeof old === 'object') {
-                save.badges = old.badges || [];
-                save.board = old.board || [];
-                save.picks = old.picks || {};
-                save.careers = old.careers || {};
-            }
+            var old = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+            if (old && Array.isArray(old.board)) save.board = old.board;
         } catch (e) {}
 
-        function persist() { try { localStorage.setItem('mcdQuest2', JSON.stringify(save)); } catch (e) {} }
-        function $(id) { return document.getElementById(id); }
-        function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-        function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+        var state = null;
+        var timer = null;
+        var entered = '';
 
-        function badge(name) { if (save.badges.indexOf(name) === -1) { save.badges.push(name); persist(); } }
+        function $(id) { return document.getElementById(id); }
+        function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+        function shuffle(a) {
+            for (var i = a.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = a[i]; a[i] = a[j]; a[j] = t;
+            }
+            return a;
+        }
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function clock(sec) { return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); }
+        function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(save)); } catch (e) {} }
+
         function renderBoard() {
-            var body = $('boardBody'); body.innerHTML = '';
-            if (!save.board.length) { body.innerHTML = '<tr><td colspan="4">No scores yet — be the first!</td></tr>'; return; }
+            var body = $('boardBody');
+            body.innerHTML = '';
+            if (!save.board.length) {
+                body.innerHTML = '<tr><td colspan="4">No escapes yet — be the first.</td></tr>';
+                return;
+            }
             save.board.slice(0, 5).forEach(function (row, i) {
                 var tr = document.createElement('tr');
-                tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + row.score + '</td><td>' + esc(row.world) + '</td><td>' + esc(row.date) + '</td>';
+                tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + esc(String(row.score)) + '</td><td>' + esc(clock(row.timeLeft)) + '</td><td>' + esc(row.date) + '</td>';
                 body.appendChild(tr);
             });
         }
 
-        function buildWorldCards() {
-            var grid = $('worldGrid'); grid.innerHTML = '';
-            worlds.forEach(function (w) {
-                var b = document.createElement('button');
-                b.type = 'button'; b.className = 'world-card';
-                b.innerHTML = '<b>' + esc(w.name) + '</b><span>' + esc(w.desc) + '</span>';
-                b.addEventListener('click', function () { startGame(w); });
-                grid.appendChild(b);
-            });
-        }
-
-        function comboChallenge(world) {
-            var keys = Object.keys(comboMap).filter(function (k) { return comboMap[k].pathway === world.key; });
-            var key = keys[Math.floor(Math.random() * keys.length)];
-            var combo = comboMap[key];
-            var correct = combo.subjects.split(',').map(function (s) { return s.trim(); });
-            var answer = correct.join(' | ');
-            var options = [answer];
-            var guard = 0;
-            while (options.length < 4 && guard < 200) {
-                guard++;
-                var fake = correct.slice();
-                var idx = Math.floor(Math.random() * 3);
-                var replacement = subjectPool[Math.floor(Math.random() * subjectPool.length)];
-                if (replacement === fake[idx]) { continue; }
-                fake[idx] = replacement;
-                var fkey = fake.map(function (s) { return s.toLowerCase(); }).sort().join('|');
-                if (comboMap[fkey]) { continue; }
-                var text = fake.join(' | ');
-                if (options.indexOf(text) !== -1) { continue; }
-                options.push(text);
-            }
-            return {
-                q: 'Which set of 3 subjects is a real ' + world.name + ' combination?',
-                options: shuffle(options), answer: answer, combo: combo, seconds: 25
-            };
-        }
-
-        function clueChallenge(world) {
-            var pool = clues.filter(function (c) { return c.p === world.key; });
-            var c = pool[Math.floor(Math.random() * pool.length)];
-            return { q: c.q, options: shuffle(c.o.slice()), answer: c.a, career: c.a, seconds: 20 };
-        }
-
-        function twoStepChallenge(world) {
-            var keys = Object.keys(comboMap).filter(function (k) { return comboMap[k].pathway === world.key; });
-            var key = keys[Math.floor(Math.random() * keys.length)];
-            var combo = comboMap[key];
-            var correct = combo.subjects.split(',').map(function (s) { return s.trim(); });
-            var firstTwo = [correct[0], correct[1]];
-            var answer = correct.join(' | ');
-            var options = [answer];
-            var guard = 0;
-            while (options.length < 4 && guard < 200) {
-                guard++;
-                var fake = firstTwo.slice();
-                fake.push(subjectPool[Math.floor(Math.random() * subjectPool.length)]);
-                var fkey = fake.map(function (s) { return s.toLowerCase(); }).sort().join('|');
-                if (comboMap[fkey]) { continue; }
-                var text = fake.join(' | ');
-                if (options.indexOf(text) !== -1 || text.indexOf(firstTwo[0]) === -1 || text.indexOf(firstTwo[1]) === -1) { continue; }
-                options.push(text);
-            }
-            return {
-                q: 'A learner enjoys ' + firstTwo[0] + ' and ' + firstTwo[1] + '. Which real ' + world.name + ' combination includes both?',
-                options: shuffle(options), answer: answer, combo: combo, seconds: 8
-            };
-        }
-
-        function oddChallenge(world) {
-            var keys = Object.keys(comboMap).filter(function (k) { return comboMap[k].pathway === world.key; });
-            var key = keys[Math.floor(Math.random() * keys.length)];
-            var combo = comboMap[key];
-            var correct = combo.subjects.split(',').map(function (s) { return s.trim(); });
-            var extra = subjectPool[Math.floor(Math.random() * subjectPool.length)];
-            var guard = 0;
-            while (correct.map(function (s) { return s.toLowerCase(); }).indexOf(extra.toLowerCase()) !== -1 && guard < 100) {
-                extra = subjectPool[Math.floor(Math.random() * subjectPool.length)]; guard++;
-            }
-            return {
-                q: 'Three of these are a real ' + world.name + ' combination. Which one is the INTRUDER?',
-                options: shuffle(correct.concat([extra])), answer: extra, seconds: 6
-            };
-        }
-
-        function bossChallenge(world) {
-            var roll = Math.random();
-            var ch;
-            if (roll < 0.25) { ch = comboChallenge(world); }
-            else if (roll < 0.5) { ch = clueChallenge(world); }
-            else if (roll < 0.75) { ch = twoStepChallenge(world); }
-            else if (roll < 0.9) { ch = oddChallenge(world); }
-            else {
-                var p = pathwayQuestions[Math.floor(Math.random() * pathwayQuestions.length)];
-                ch = { q: p.q, options: shuffle(p.o.slice()), answer: p.a, seconds: 8 };
-            }
-            ch.seconds = session.bossRound > 8 ? 6 : 8;
-            return ch;
-        }
-
-        function startGame(world) {
-            session = {
-                world: world, stage: 0, round: 0, lives: 3, score: 0, streak: 0,
-                challenge: null, answered: false, timer: null, timeLeft: 0,
-                bossRound: 0, bossHp: 100, bossDefeated: false
-            };
-            $('screenStart').classList.add('hidden');
-            $('screenEnd').classList.add('hidden');
-            $('screenPlay').classList.remove('hidden');
-            nextChallenge();
-        }
-
-        function nextChallenge() {
-            if (!session) { return; }
-            clearInterval(session.timer);
-            $('qFeedback').classList.add('hidden');
-            $('qNextWrap').classList.add('hidden');
-
-            if (session.stage === 0 && session.round >= 2) { session.stage = 1; session.round = 0; }
-            if (session.stage === 1 && session.round >= 2) { session.stage = 2; session.round = 0; session.bossRound = 0; }
-            if (session.stage === 2 && session.bossRound >= 12) { finish(session.bossDefeated); return; }
-
-            var ch;
-            if (session.stage === 0) { ch = comboChallenge(session.world); }
-            else if (session.stage === 1) { ch = clueChallenge(session.world); }
-            else { ch = bossChallenge(session.world); session.bossRound++; }
-
-            session.challenge = ch;
-            session.answered = false;
-            session.round++;
-
-            var bossBar = $('bossBar');
-            if (session.stage === 2) {
-                bossBar.classList.remove('hidden');
-                $('bossFill').style.width = Math.max(0, session.bossHp) + '%';
-                $('bossHpText').textContent = Math.max(0, session.bossHp) + ' HP';
-            } else {
-                bossBar.classList.add('hidden');
-            }
-
-            $('hudWorld').textContent = session.world.name;
-            $('hudStage').textContent = session.stage === 0 ? 'COMBO ROUND ' + session.round + '/2'
-                : session.stage === 1 ? 'DETECTIVE ROUND ' + session.round + '/2'
-                : 'BOSS ROUND ' + session.bossRound + '/12';
-            $('qStageLabel').textContent = session.stage === 0 ? 'Round 1 of 3 · Combo Builder'
-                : session.stage === 1 ? 'Round 2 of 3 · Career Detective' : 'Final round · Boss';
-            $('qQuestion').textContent = ch.q;
-            var box = $('qOptions'); box.innerHTML = '';
-            ch.options.forEach(function (opt) {
-                var b = document.createElement('button');
-                b.type = 'button'; b.textContent = opt;
-                b.addEventListener('click', function () { answer(opt, b); });
-                box.appendChild(b);
-            });
-            updateHud();
-            startTimer(ch.seconds);
-        }
-
         function updateHud() {
-            $('hudScore').textContent = session.score;
-            $('hudStreak').textContent = Math.max(1, session.streak);
-            $('hudHearts').textContent = new Array(session.lives + 1).join('♥') + new Array(4 - session.lives).join('·');
+            $('hudTime').textContent = clock(Math.max(0, state.time));
+            $('hudScore').textContent = state.score;
+            $('hudTime').classList.toggle('esc-low', state.time <= 60);
+            $('timeFill').style.width = Math.max(0, (state.time / TOTAL_TIME) * 100) + '%';
+            var keys = $('hudKeys');
+            keys.innerHTML = '';
+            for (var i = 0; i < 3; i++) {
+                var k = document.createElement('span');
+                k.className = 'esc-key' + (state.keys[i] ? ' filled' : '');
+                k.textContent = state.keys[i] ? state.keys[i].digit : '?';
+                keys.appendChild(k);
+            }
         }
 
-        function startTimer(seconds) {
-            clearInterval(session.timer);
-            session.timeLeft = seconds;
-            $('timeFill').style.width = '100%';
-            session.timer = setInterval(function () {
-                session.timeLeft--;
-                $('timeFill').style.width = Math.max(0, session.timeLeft / seconds * 100) + '%';
-                if (session.timeLeft <= 0) {
-                    clearInterval(session.timer);
-                    if (!session.answered) { answer(null, null, true); }
+        function startTimer() {
+            stopTimer();
+            timer = setInterval(function () {
+                if (!state || state.finished) return;
+                state.time--;
+                updateHud();
+                if (state.time <= 0) {
+                    state.time = 0;
+                    finish(false);
                 }
             }, 1000);
         }
+        function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
-        function answer(choice, button, timedOut) {
-            if (session.answered) { return; }
-            session.answered = true;
-            clearInterval(session.timer);
-            var ch = session.challenge;
-            var correct = !timedOut && choice === ch.answer;
-            var buttons = $('qOptions').querySelectorAll('button');
-            buttons.forEach(function (b) {
-                b.disabled = true;
-                if (b.textContent === ch.answer) { b.classList.add('correct'); }
-                else if (b === button) { b.classList.add('wrong'); }
+        function show(screen) {
+            ['screenStart', 'screenPlay', 'screenDoor', 'screenEnd'].forEach(function (id) {
+                $(id).classList.toggle('hidden', id !== screen);
+            });
+        }
+
+        function startGame() {
+            state = {
+                rooms: shuffle(ROOMS.slice()).slice(0, 3),
+                index: 0,
+                keys: [],
+                score: 0,
+                time: TOTAL_TIME,
+                finished: false,
+                hintUsed: false,
+                wrongs: 0
+            };
+            entered = '';
+            show('screenPlay');
+            renderRoom();
+            startTimer();
+        }
+
+        function renderRoom() {
+            var room = state.rooms[state.index];
+            state.hintUsed = false;
+            $('hudRoom').textContent = room.title;
+            $('hudStep').textContent = (state.index + 1) + ' of 3';
+            $('roomNo').textContent = pad(state.index + 1);
+            $('roomIcon').innerHTML = ICONS[room.icon] || '';
+            $('roomPlace').textContent = room.place;
+            $('qStageLabel').textContent = 'ROOM ' + (state.index + 1) + ' · ' + room.career.toUpperCase();
+            $('qRoomTitle').textContent = room.title;
+            $('qStory').textContent = room.story;
+            $('qQuestion').textContent = room.question;
+            $('qFeedback').classList.add('hidden');
+            $('qFeedback').innerHTML = '';
+            $('qNextWrap').classList.add('hidden');
+            $('hintBtn').classList.remove('hidden');
+            $('hintBtn').disabled = false;
+
+            var options = $('qOptions');
+            options.innerHTML = '';
+            var order = shuffle(room.options.map(function (text, i) { return { text: text, correct: i === room.answer }; }));
+            order.forEach(function (item) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = item.text;
+                b.setAttribute('data-correct', item.correct ? '1' : '0');
+                b.addEventListener('click', function () { chooseAnswer(b, item.correct); });
+                options.appendChild(b);
             });
 
+            $('qNext').textContent = state.index < 2 ? 'Take the key →' : 'Head to the exit door →';
+            updateHud();
+        }
+
+        function chooseAnswer(button, correct) {
+            if (state.finished || button.disabled) return;
+            var room = state.rooms[state.index];
             var feedback = $('qFeedback');
-            feedback.classList.remove('hidden');
-            if (correct) {
-                var multiplier = Math.min(3, Math.max(1, session.streak));
-                var gain = 100 + session.timeLeft * 5 + (multiplier - 1) * 25;
-                session.score += gain;
-                session.streak++;
-                if (ch.combo) {
-                    ch.combo.subjects.split(',').map(function (s) { return s.trim(); }).forEach(function (s) {
-                        save.picks[s] = (save.picks[s] || 0) + 1;
-                    });
-                }
-                if (ch.career) { save.careers[ch.career] = (save.careers[ch.career] || 0) + 1; }
-                persist();
-                feedback.textContent = 'Correct! +' + gain + ' points' + (multiplier > 1 ? ' (x' + multiplier + ' streak)' : '') + '. ' + ch.answer + '.';
-                badge('First Strike');
-                if (session.stage === 2) {
-                    var damage = 18 + Math.floor(Math.random() * 9);
-                    session.bossHp -= damage;
-                    if (session.bossHp <= 0) {
-                        session.bossHp = 0;
-                        session.bossDefeated = true;
-                        session.score += 500;
-                        feedback.textContent += ' BOSS DEFEATED! +500 bonus points!';
-                    } else {
-                        feedback.textContent += ' Boss takes ' + damage + ' damage!';
-                    }
-                }
-            } else {
-                session.lives--;
-                session.streak = 0;
-                feedback.textContent = timedOut ? 'Time up! The answer was: ' + ch.answer : 'Wrong answer. The answer was: ' + ch.answer;
-                if (session.stage === 2) {
-                    session.bossHp = Math.min(100, session.bossHp + 10);
-                    feedback.textContent += ' The boss heals 10 HP.';
-                }
+            if (!correct) {
+                state.wrongs++;
+                state.score = Math.max(0, state.score - 20);
+                state.time = Math.max(1, state.time - 10);
+                button.disabled = true;
+                button.classList.add('wrong');
+                updateHud();
+                feedback.classList.remove('hidden');
+                feedback.innerHTML = '<strong>Not quite.</strong> Try again — the clock is running.';
+                return;
             }
-            if (session.stage === 2) {
-                $('bossFill').style.width = Math.max(0, session.bossHp) + '%';
-                $('bossHpText').textContent = Math.max(0, session.bossHp) + ' HP';
+
+            button.classList.add('correct');
+            var all = $('qOptions').querySelectorAll('button');
+            for (var i = 0; i < all.length; i++) all[i].disabled = true;
+            state.score += 150;
+            state.keys.push({ digit: room.digit, career: room.career, comboCode: room.combo_code, comboSubjects: room.combo_subjects });
+            $('hintBtn').classList.add('hidden');
+            feedback.classList.remove('hidden');
+            feedback.innerHTML = '<strong>Key fragment ' + room.digit + ' collected.</strong> ' + esc(room.fact) +
+                '<br><span class="esc-career">Career unlocked: <b>' + esc(room.career) + '</b></span>';
+            $('qNextWrap').classList.remove('hidden');
+            updateHud();
+        }
+
+        function useHint() {
+            if (!state || state.finished || state.hintUsed) return;
+            state.hintUsed = true;
+            state.score = Math.max(0, state.score - 25);
+            state.time = Math.max(1, state.time - 20);
+            $('hintBtn').disabled = true;
+            $('hintBtn').textContent = 'HINT USED';
+            var all = $('qOptions').querySelectorAll('button[data-correct="0"]:not(.wrong)');
+            for (var i = 0; i < all.length && i < 2; i++) {
+                all[i].disabled = true;
+                all[i].classList.add('removed');
             }
             updateHud();
-            if (session.lives <= 0) { setTimeout(function () { finish(false); }, 900); return; }
-            $('qNextWrap').classList.remove('hidden');
         }
 
-        function bestCombo() {
-            var ranked = Object.keys(save.picks).sort(function (a, b) { return save.picks[b] - save.picks[a]; });
-            if (!ranked.length) { return null; }
-            var top = ranked.slice(0, 3).map(function (s) { return s.toLowerCase(); });
-            var best = null, bestScore = 0;
-            Object.keys(comboMap).forEach(function (key) {
-                var parts = key.split('|'); var score = 0;
-                top.forEach(function (t) { if (parts.indexOf(t) !== -1) { score++; } });
-                if (score > bestScore) { bestScore = score; best = comboMap[key]; }
-            });
-            return best;
-        }
-
-        function finish(completed) {
-            clearInterval(session.timer);
-            var board = save.board.slice();
-            board.push({ score: session.score, world: session.world.name, date: new Date().toLocaleDateString() });
-            board.sort(function (a, b) { return b.score - a.score; });
-            save.board = board.slice(0, 5);
-            if (completed) {
-                badge('World Cleared');
-                if (session.lives === 3) { badge('Flawless Victory'); }
-                if (session.bossDefeated) { badge('Boss Slayer'); }
+        function nextRoom() {
+            state.index++;
+            if (state.index >= 3) {
+                stopTimer();
+                openDoor();
+            } else {
+                renderRoom();
             }
-            persist();
+        }
 
-            $('screenPlay').classList.add('hidden');
-            $('screenEnd').classList.remove('hidden');
-            $('endScore').textContent = session.score;
-            $('endMessage').textContent = completed
-                ? 'You cleared ' + session.world.name + ' with ' + session.lives + ' health left.'
-                : 'Game over in ' + session.world.name + '. Try again — the best learners retry.';
-            var badges = $('endBadges'); badges.innerHTML = '';
-            save.badges.forEach(function (b) { var s = document.createElement('span'); s.textContent = '🏅 ' + b; badges.appendChild(s); });
+        function openDoor() {
+            entered = '';
+            $('doorMsg').textContent = '';
+            renderCode();
+            show('screenDoor');
+        }
 
-            var combo = bestCombo();
-            var careers = Object.keys(save.careers).sort(function (a, b) { return save.careers[b] - save.careers[a]; });
-            var html = '<h3>Your hidden career profile</h3>';
-            if (careers.length) { html += '<p>Careers you identified: <strong>' + esc(careers.slice(0, 5).join(', ')) + '</strong>.</p>'; }
+        function renderCode() {
+            var display = $('codeDisplay');
+            display.innerHTML = '';
+            for (var i = 0; i < 3; i++) {
+                var slot = document.createElement('span');
+                slot.className = 'esc-code-slot';
+                slot.textContent = entered[i] || '';
+                display.appendChild(slot);
+            }
+            $('tryDoor').disabled = entered.length !== 3;
+        }
+
+        function pressKey(key) {
+            if (key === 'clear') entered = '';
+            else if (key === 'back') entered = entered.slice(0, -1);
+            else if (entered.length < 3) entered += key;
+            $('doorMsg').textContent = '';
+            renderCode();
+        }
+
+        function tryDoor() {
+            if (entered.length !== 3) return;
+            var code = state.keys.map(function (k) { return k.digit; }).join('');
+            if (entered === code) {
+                finish(true);
+            } else {
+                state.score = Math.max(0, state.score - 15);
+                entered = '';
+                renderCode();
+                $('doorMsg').textContent = 'The lock does not budge. Check the order of your keys.';
+            }
+        }
+
+        function finish(escaped) {
+            if (state.finished) return;
+            state.finished = true;
+            stopTimer();
+
+            var timeBonus = escaped ? state.time * 3 : 0;
+            var escapeBonus = escaped ? 100 : 0;
+            state.score = Math.max(0, state.score + timeBonus + escapeBonus);
+
+            $('endScore').textContent = state.score;
+            $('endMessage').textContent = escaped
+                ? 'You escaped with ' + state.time + ' seconds to spare and collected all three keys.'
+                : 'The lights went out before you escaped — but you still discovered real careers. Try again.';
+            var badges = $('endBadges');
+            badges.innerHTML = '';
+            state.keys.forEach(function (k) {
+                var span = document.createElement('span');
+                span.className = 'esc-badge';
+                span.textContent = k.career + ' · key ' + k.digit;
+                badges.appendChild(span);
+            });
+            if (!state.keys.length) {
+                var none = document.createElement('span');
+                none.className = 'esc-badge esc-badge-muted';
+                none.textContent = 'No keys collected';
+                badges.appendChild(none);
+            }
+
+            if (escaped) {
+                save.board.push({
+                    score: state.score,
+                    timeLeft: state.time,
+                    date: new Date().toISOString().slice(0, 10)
+                });
+                save.board.sort(function (a, b) { return b.score - a.score; });
+                save.board = save.board.slice(0, 5);
+                persist();
+            }
+
+            renderEndProfile();
+            show('screenEnd');
+            renderBoard();
+        }
+
+        function renderEndProfile() {
+            var html = '<h3>Your escape file</h3>';
+            var careers = [];
+            state.keys.forEach(function (k) { if (careers.indexOf(k.career) === -1) careers.push(k.career); });
+            if (careers.length) {
+                html += '<p>Careers you unlocked: <strong>' + esc(careers.join(', ')) + '</strong>.</p>';
+            }
+            var combo = state.keys.length ? state.keys[0] : null;
             if (combo) {
-                html += '<p>Best matching combination: <strong>' + esc(combo.code) + '</strong> — ' + esc(combo.subjects) + '.</p>';
-                html += '<div id="questComboPrompt">';
+                html += '<p>Best matching combination: <strong>' + esc(combo.comboCode) + '</strong> — ' + esc(combo.comboSubjects) + '.</p>';
+                html += '<div id="escapeComboPrompt">';
                 html += '<p>Do you want to see your strongest career combinations?</p>';
                 html += '<div class="quest-actions">';
                 html += '<button type="button" id="yesCombos">Yes — show my strongest combinations →</button>';
@@ -453,35 +585,36 @@ $subjects = array_values($pool);
                 html += '</div>';
                 html += '</div>';
             } else {
-                html += '<p>Play more combo rounds to reveal your best combination.</p>';
+                html += '<p>Collect a key to reveal a matching subject combination.</p>';
             }
             $('endProfile').innerHTML = html;
             var yesBtn = $('yesCombos');
-            if (yesBtn) {
-                yesBtn.addEventListener('click', function () { window.location.href = 'create.php'; });
-            }
+            if (yesBtn) yesBtn.addEventListener('click', function () { window.location.href = 'create.php'; });
             var noBtn = $('noCombos');
-            if (noBtn) {
-                noBtn.addEventListener('click', function () { var p = $('questComboPrompt'); if (p) { p.style.display = 'none'; } });
-            }
-            renderBoard();
+            if (noBtn) noBtn.addEventListener('click', function () {
+                var p = $('escapeComboPrompt');
+                if (p) p.style.display = 'none';
+            });
         }
 
-        $('qNext').addEventListener('click', function () {
-            if (session.bossDefeated) { finish(true); } else { nextChallenge(); }
+        $('startGame').addEventListener('click', startGame);
+        $('qNext').addEventListener('click', nextRoom);
+        $('hintBtn').addEventListener('click', useHint);
+        $('tryDoor').addEventListener('click', tryDoor);
+        $('keypad').addEventListener('click', function (e) {
+            var btn = e.target.closest('button[data-key]');
+            if (btn) pressKey(btn.getAttribute('data-key'));
         });
-        $('playAgain').addEventListener('click', function () { startGame(session.world); });
-        $('backWorlds').addEventListener('click', function () {
-            $('screenEnd').classList.add('hidden');
-            $('screenStart').classList.remove('hidden');
-            buildWorldCards(); renderBoard();
+        $('playAgain').addEventListener('click', startGame);
+        $('backStart').addEventListener('click', function () {
+            stopTimer();
+            state = null;
+            show('screenStart');
+            renderBoard();
         });
 
-        buildWorldCards();
         renderBoard();
     })();
     </script>
 </body>
 </html>
-
-

@@ -137,7 +137,7 @@ $wa = 'https://wa.me/?text=' . rawurlencode($msg);
             <div class="profile-actions">
                 <a class="guide-btn guide-btn-outline" href="<?= $guideSlug ? 'career.php?slug=' . e($guideSlug) : 'careers.php' ?>">CAREER GUIDE</a>
                 <a class="guide-btn guide-btn-outline" href="career-toolkit.php">GUIDANCE TOOLKIT</a>
-                <a class="guide-btn guide-btn-outline" href="quest.php">CAREER QUEST GAME</a>
+                <a class="guide-btn guide-btn-outline" href="quest.php">CAREER ESCAPE ROOM</a>
                 <a class="guide-btn guide-btn-outline" href="subject-combinations.php">SUBJECT COMBINATIONS</a>
                 <a class="guide-btn guide-btn-outline" href="index.php">BACK TO HOME</a>
             </div>

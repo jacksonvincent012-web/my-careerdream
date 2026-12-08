@@ -77,7 +77,7 @@ foreach ([require __DIR__ . '/stem_combinations_data.php', require __DIR__ . '/s
                     <span class="module-step">STEP 1</span>
                     <span class="module-icon">&#127918;</span>
                     <h3>Discover</h3>
-                    <p>Play Career Quest or take the quiz to find careers that fit you.</p>
+                    <p>Play the Career Escape Room or take the quiz to find careers that fit you.</p>
                 </a>
                 <a class="module-card" href="careers.php">
                     <span class="module-step">STEP 2</span>
