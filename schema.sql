@@ -14,6 +14,7 @@ CREATE TABLE learners (
   learner_id INT AUTO_INCREMENT PRIMARY KEY,
   learner_code VARCHAR(20) UNIQUE,
   full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(120) NULL,
   preferred_name VARCHAR(60),
   gender ENUM('Male','Female','Prefer not to say'),
   age TINYINT UNSIGNED,

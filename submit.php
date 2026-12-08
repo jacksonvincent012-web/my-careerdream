@@ -12,15 +12,32 @@ if (empty($_POST['guardian_consent'])) die('Guardian or school consent is requir
 if (empty($_POST['privacy_accept'])) die('Please accept the Privacy Policy and Terms of Use. <a href="create.php">Go back</a>');
 
 // One career profile per learner: a student who already created one cannot create another.
-$existingProfile = $pdo->prepare(
-    "SELECT p.profile_slug AS profile_slug
-     FROM career_profiles p
-     JOIN learners l ON l.learner_id = p.learner_id
-     WHERE LOWER(TRIM(l.full_name)) = LOWER(TRIM(?))
-       AND LOWER(TRIM(COALESCE(l.county, ''))) = LOWER(TRIM(?))
-     ORDER BY p.profile_id DESC
-     LIMIT 1"
-)->fetch();
+$learnerEmail = strtolower(trim((string) ($_POST['email'] ?? '')));
+$emailCheck = $learnerEmail;
+$existingProfile = null;
+if ($emailCheck !== '') {
+    $stmt = $pdo->prepare(
+        "SELECT p.profile_slug AS profile_slug
+         FROM career_profiles p
+         JOIN learners l ON l.learner_id = p.learner_id
+         WHERE LOWER(TRIM(l.email)) = LOWER(TRIM(?))
+         ORDER BY p.profile_id DESC
+         LIMIT 1"
+    );
+    $stmt->execute([$emailCheck]);
+    $existingProfile = $stmt->fetch();
+}
+if (!$existingProfile) {
+    $existingProfile = $pdo->prepare(
+        "SELECT p.profile_slug AS profile_slug
+         FROM career_profiles p
+         JOIN learners l ON l.learner_id = p.learner_id
+         WHERE LOWER(TRIM(l.full_name)) = LOWER(TRIM(?))
+           AND LOWER(TRIM(COALESCE(l.county, ''))) = LOWER(TRIM(?))
+         ORDER BY p.profile_id DESC
+         LIMIT 1"
+    )->fetch();
+}
 if ($existingProfile) {
     die('You already have a career profile. Open it from the share link we sent you, or contact support if you think you are a new learner. <a href="create.php">Go back</a>');
 }
@@ -38,10 +55,10 @@ try {
   $school_id = ctype_digit($_POST['school_id'] ?? '') ? (int) $_POST['school_id'] : null;
 
   $pdo->beginTransaction();
-  $pdo->prepare('INSERT INTO learners (full_name,preferred_name,gender,age,grade,school_id,school_other,county,subcounty,photo_file)
-                 VALUES (?,?,?,?,?,?,?,?,?,?)')
+  $pdo->prepare('INSERT INTO learners (full_name,preferred_name,gender,age,grade,school_id,school_other,county,subcounty,photo_file,email)
+                 VALUES (?,?,?,?,?,?,?,?,?,?,?)')
       ->execute([trim($_POST['full_name']), trim($_POST['preferred_name']), $_POST['gender'], (int)$_POST['age'],
-                 trim($_POST['grade']), $school_id, trim($_POST['school_other'] ?? ''), trim($_POST['county']), trim($_POST['subcounty']), $photo]);
+                 trim($_POST['grade']), $school_id, trim($_POST['school_other'] ?? ''), trim($_POST['county']), trim($_POST['subcounty']), $photo, $learnerEmail !== '' ? $learnerEmail : null]);
   $lid = $pdo->lastInsertId();
   $comboCode = strtoupper(trim((string)($_POST['combination_code'] ?? '')));
   auditLog($pdo, 'create_profile', 'learner', $lid, $career . ' | ' . $comboCode);
