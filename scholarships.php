@@ -60,7 +60,7 @@ $levels = array_values(array_unique(array_column($scholarships, 'level')));
                 <?php foreach ($filtered as $s): ?>
                     <article class="showcase-card">
                         <div class="showcase-card-img">
-                            <img src="<?= e(trim((string)($s['image'] ?? '')) ?: 'images/pexels-kisii-35994427.jpg') ?>" alt="<?= e($s['name']) ?> scholarship" loading="lazy" width="400" height="220">
+                            <img src="<?= e(trim((string)($s['image'] ?? '')) ?: 'images/pexels-kisii-35994427.jpg') ?>" alt="<?= e($s['name']) ?>" loading="lazy" width="400" height="220">
                         </div>
                         <div class="showcase-card-body" style="padding: 24px 16px;">
                             <h2><?= e($s['name']) ?></h2>
@@ -82,6 +82,11 @@ $levels = array_values(array_unique(array_column($scholarships, 'level')));
             <?php if (!$filtered): ?>
                 <p>No scholarships found for this level.</p>
             <?php endif; ?>
+
+            <p style="margin-top: 20px; font-size: 0.85rem; color: #4b5563;">
+                Card images come from each provider's official website and are used to help you recognise the programme.
+                Always confirm eligibility, deadlines and application steps on the official site linked on every card.
+            </p>
         </section>
     </main>
 

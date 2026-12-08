@@ -8,7 +8,7 @@ return [
         'eligibility' => 'Kenyan students admitted to accredited universities and colleges.',
         'deadline' => 'Varies by intake',
         'url' => 'https://www.helb.co.ke',
-        'image' => 'images/pexels-kisii-35994427.jpg',
+        'image' => 'images/scholarships/helb-student-loan.jpg',
     ],
     [
         'name' => 'Equity Wings to Fly',
@@ -17,7 +17,7 @@ return [
         'eligibility' => 'Bright, needy students transitioning to secondary school.',
         'deadline' => 'Annual (check website)',
         'url' => 'https://equitygroupfoundation.com/wings-to-fly/',
-        'image' => 'images/schools/alliance-high-school.jpg',
+        'image' => 'images/scholarships/equity-wings-to-fly.jpg',
     ],
     [
         'name' => 'KCB Foundation Scholarship',
@@ -26,7 +26,7 @@ return [
         'eligibility' => 'Needy students with strong academic performance.',
         'deadline' => 'Annual (check website)',
         'url' => 'https://kcbgroup.com/kcb-foundation/',
-        'image' => 'images/pexels-ladiwayne-18449719.jpg',
+        'image' => 'images/scholarships/kcb-foundation-scholarship.jpg',
     ],
     [
         'name' => 'Jomo Kenyatta Foundation Bursary',
@@ -35,7 +35,7 @@ return [
         'eligibility' => 'Needy students in public secondary schools.',
         'deadline' => 'Annual (check website)',
         'url' => 'https://www.jkf.co.ke',
-        'image' => 'images/students/student-01.jpg',
+        'image' => 'images/scholarships/jkf-bursary.jpg',
     ],
     [
         'name' => 'County Bursary Fund',
@@ -44,7 +44,7 @@ return [
         'eligibility' => 'Residents of the county with financial need.',
         'deadline' => 'Varies by county',
         'url' => 'https://www.kenya.go.ke',
-        'image' => 'images/pexels-kenya-scouts-18283970.jpg',
+        'image' => 'images/scholarships/county-bursary-fund.jpg',
     ],
     [
         'name' => 'Mastercard Foundation Scholars Program',
@@ -53,7 +53,7 @@ return [
         'eligibility' => 'High-achieving, economically disadvantaged students.',
         'deadline' => 'Annual (check website)',
         'url' => 'https://mastercardfdn.org',
-        'image' => 'images/pexels-amos-getanda-244415932-12497062.jpg',
+        'image' => 'images/scholarships/mastercard-scholars.jpg',
     ],
     [
         'name' => 'DAAD Scholarship',
@@ -62,7 +62,7 @@ return [
         'eligibility' => 'Kenyan graduates pursuing masters or PhD in Germany.',
         'deadline' => 'Annual (check website)',
         'url' => 'https://www.daad-kenya.org',
-        'image' => 'images/students/student-02.jpg',
+        'image' => 'images/scholarships/daad-scholarship.jpg',
     ],
     [
         'name' => 'Commonwealth Scholarship',
@@ -71,6 +71,6 @@ return [
         'eligibility' => 'Kenyan citizens for study in the UK.',
         'deadline' => 'Annual (check website)',
         'url' => 'https://cscuk.fcdo.gov.uk',
-        'image' => 'images/students/student-03.jpg',
+        'image' => 'images/scholarships/commonwealth-scholarship.jpg',
     ],
 ];
