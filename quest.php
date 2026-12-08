@@ -425,10 +425,11 @@ $rooms = [
             coin: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M32 20v24M26 24h9a6 6 0 0 1 0 12h-9"/></svg>'
         };
 
-        var save = { board: [] };
+        var save = { board: [], usedRooms: [] };
         try {
             var old = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
             if (old && Array.isArray(old.board)) save.board = old.board;
+            if (old && Array.isArray(old.usedRooms)) save.usedRooms = old.usedRooms;
         } catch (e) {}
 
         var state = null;
@@ -527,12 +528,17 @@ $rooms = [
         }
 
         function roomsForSelection() {
-            var remaining = ROOMS.slice();
+            var used = Array.isArray(save.usedRooms) ? save.usedRooms : [];
+            var fresh = ROOMS.filter(function (r) { return used.indexOf(r.id) === -1; });
+            var pool = fresh.length >= 3 ? fresh : ROOMS.slice();
+            if (fresh.length < 3) { save.usedRooms = []; used = []; pool = ROOMS.slice(); }
+
+            var remaining = pool.slice();
             var chosen = [];
             var uncovered = selectedSubjects.map(normSubject);
             while (chosen.length < 3 && remaining.length) {
                 var bestIndex = 0;
-                var bestScore = -1;
+                var bestScore = -999;
                 var bestTie = 0;
                 for (var i = 0; i < remaining.length; i++) {
                     var room = remaining[i];
@@ -542,7 +548,8 @@ $rooms = [
                         if (uncovered.indexOf(normSubject(s)) !== -1) cover++;
                     });
                     var score = overlap * 10 + cover * 5;
-                    if (score === 0) score = 0;
+                    // small penalty if somehow in used list (when pool reset case)
+                    if (used.indexOf(room.id) !== -1) score -= 2;
                     var tie = Math.random();
                     if (score > bestScore || (score === bestScore && tie > bestTie)) {
                         bestScore = score;
@@ -558,6 +565,14 @@ $rooms = [
                     if (idx !== -1) uncovered.splice(idx, 1);
                 });
             }
+
+            // mark as used for future sessions/plays
+            var newUsed = (save.usedRooms || []).slice();
+            chosen.forEach(function (r) { if (newUsed.indexOf(r.id) === -1) newUsed.push(r.id); });
+            // keep list bounded
+            if (newUsed.length > ROOMS.length - 1) newUsed = chosen.map(function (r) { return r.id; });
+            save.usedRooms = newUsed;
+            persist();
             return chosen.slice(0, 3);
         }
 
