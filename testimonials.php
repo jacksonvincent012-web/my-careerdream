@@ -35,6 +35,12 @@ if ($testimonials === null) {
             <p class="guide-summary">
                 Real stories from Kenyan learners who used the career guides to plan their future.
             </p>
+            <p class="guide-note">
+                These are personal stories shared by learners and schools. They are not official
+                endorsements of any school, career or training provider. Schools and learners can ask for
+                a story to be removed at any time through the admin area or our
+                <a href="privacy.php">privacy contact</a>.
+            </p>
         </section>
 
         <section class="guide-section">
