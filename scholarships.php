@@ -37,7 +37,7 @@ $levels = array_values(array_unique(array_column($scholarships, 'level')));
             <p class="guide-eyebrow">Scholarships</p>
             <h2>Find funding for your studies.</h2>
             <p class="guide-summary">
-                Explore scholarships and bursaries available to Kenyan learners at secondary, university,
+                Explore scholarships and bursaries for Kenyan learners at primary, secondary, university,
                 and postgraduate level.
             </p>
         </section>
