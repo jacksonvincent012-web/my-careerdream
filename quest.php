@@ -12,6 +12,7 @@ require 'helper.php';
 $rooms = [
     [
         'id' => 'clinic',
+        'image' => 'images/careers/doctor.jpg',
         'title' => 'The Clinic',
         'place' => 'Night ward · County Hospital',
         'career' => 'Medical Doctor',
@@ -27,6 +28,7 @@ $rooms = [
     ],
     [
         'id' => 'server',
+        'image' => 'images/careers/ict-specialist.jpg',
         'title' => 'The Server Room',
         'place' => 'Data centre · Tech park',
         'career' => 'Software Engineer',
@@ -42,6 +44,7 @@ $rooms = [
     ],
     [
         'id' => 'studio',
+        'image' => 'images/careers/artist.jpg',
         'title' => 'The Design Studio',
         'place' => 'Creative agency · Westlands',
         'career' => 'Graphic Designer',
@@ -57,6 +60,7 @@ $rooms = [
     ],
     [
         'id' => 'news',
+        'image' => 'images/careers/journalist.jpg',
         'title' => 'The Newsroom',
         'place' => 'Broadcast house · Nairobi',
         'career' => 'Journalist',
@@ -72,6 +76,7 @@ $rooms = [
     ],
     [
         'id' => 'site',
+        'image' => 'images/careers/engineer.jpg',
         'title' => 'The Building Site',
         'place' => 'Footbridge project · Kisumu',
         'career' => 'Civil Engineer',
@@ -87,6 +92,7 @@ $rooms = [
     ],
     [
         'id' => 'kitchen',
+        'image' => 'images/careers/chef.jpg',
         'title' => 'The Kitchen',
         'place' => 'Hotel kitchen · Mombasa',
         'career' => 'Chef',
@@ -102,6 +108,7 @@ $rooms = [
     ],
     [
         'id' => 'court',
+        'image' => 'images/careers/lawyer.jpg',
         'title' => 'The Courtroom',
         'place' => 'Law courts · Nairobi',
         'career' => 'Lawyer',
@@ -117,6 +124,7 @@ $rooms = [
     ],
     [
         'id' => 'farm',
+        'image' => 'images/career-scenes/farmer.jpg',
         'title' => 'The Farm',
         'place' => 'Hillside farm · Meru',
         'career' => 'Agronomist',
@@ -132,6 +140,7 @@ $rooms = [
     ],
     [
         'id' => 'workshop',
+        'image' => 'images/careers/electrician.jpg',
         'title' => 'The Workshop',
         'place' => 'Electrical workshop · Nakuru',
         'career' => 'Electrician',
@@ -147,6 +156,7 @@ $rooms = [
     ],
     [
         'id' => 'bank',
+        'image' => 'images/careers/accountant.jpg',
         'title' => 'The Bank',
         'place' => 'Savings branch · Eldoret',
         'career' => 'Accountant',
@@ -189,6 +199,15 @@ $rooms = [
 
         <!-- START SCREEN -->
         <section class="quest-card" id="screenStart">
+            <div class="esc-hero">
+                <img src="images/pexels-kenya-scouts-18283970.jpg" alt="Kenyan students standing together in formation" loading="eager">
+                <div class="esc-hero-overlay"></div>
+                <div class="esc-hero-copy">
+                    <p class="quest-stage">CAREER CHALLENGE</p>
+                    <h3>Can you escape the Career Centre?</h3>
+                    <p>Three rooms. Three careers. One code to freedom.</p>
+                </div>
+            </div>
             <h3>How to escape</h3>
             <ul class="esc-rules">
                 <li>You get <strong>6 minutes</strong> and three rooms chosen at random.</li>
@@ -227,9 +246,14 @@ $rooms = [
 
             <div class="esc-room">
                 <div class="esc-art" id="roomArt">
-                    <span class="esc-roomno" id="roomNo">01</span>
-                    <div class="esc-icon" id="roomIcon"></div>
-                    <p class="esc-place" id="roomPlace"></p>
+                    <img class="esc-art-photo" id="roomPhoto" src="images/careers/doctor.jpg" alt="" loading="eager">
+                    <div class="esc-art-overlay"></div>
+                    <div class="esc-art-content">
+                        <span class="esc-roomno" id="roomNo">01</span>
+                        <div class="esc-icon" id="roomIcon"></div>
+                        <p class="esc-place" id="roomPlace"></p>
+                        <p class="esc-art-career" id="roomCareer"></p>
+                    </div>
                 </div>
                 <div class="esc-room-body">
                     <p class="quest-stage" id="qStageLabel"></p>
@@ -250,13 +274,23 @@ $rooms = [
 
         <!-- DOOR SCREEN -->
         <section class="quest-card hidden" id="screenDoor">
-            <div class="esc-door">
-                <p class="quest-stage">THE EXIT DOOR</p>
-                <h3>Enter the three key fragments</h3>
-                <p class="esc-story">Use the digits in the order you collected them.</p>
-                <div class="esc-code-display" id="codeDisplay"></div>
-                <div class="esc-msg" id="doorMsg" aria-live="polite"></div>
-                <div class="esc-keypad" id="keypad">
+            <div class="esc-door-wrap">
+                <div class="esc-door-photo">
+                    <img src="images/pexels-ladiwayne-18449719.jpg" alt="Kenyan student looking ahead with confidence" loading="lazy">
+                    <div class="esc-door-photo-overlay"></div>
+                    <div class="esc-door-photo-copy">
+                        <p class="quest-stage">FINAL LOCK</p>
+                        <h3>One code.<br>One way out.</h3>
+                        <p>Use the key fragments you earned in each room.</p>
+                    </div>
+                </div>
+                <div class="esc-door">
+                    <p class="quest-stage">THE EXIT DOOR</p>
+                    <h3>Enter the three key fragments</h3>
+                    <p class="esc-story">Use the digits in the order you collected them.</p>
+                    <div class="esc-code-display" id="codeDisplay"></div>
+                    <div class="esc-msg" id="doorMsg" aria-live="polite"></div>
+                    <div class="esc-keypad" id="keypad">
                     <button type="button" data-key="1">1</button>
                     <button type="button" data-key="2">2</button>
                     <button type="button" data-key="3">3</button>
@@ -272,6 +306,7 @@ $rooms = [
                 </div>
                 <div class="quest-actions">
                     <button type="button" id="tryDoor">UNLOCK THE DOOR</button>
+                </div>
                 </div>
             </div>
         </section>
@@ -444,6 +479,9 @@ $rooms = [
             $('roomNo').textContent = pad(state.index + 1);
             $('roomIcon').innerHTML = ICONS[room.icon] || '';
             $('roomPlace').textContent = room.place;
+            $('roomCareer').textContent = room.career;
+            $('roomPhoto').src = room.image;
+            $('roomPhoto').alt = room.career + ' career photo';
             $('qStageLabel').textContent = 'ROOM ' + (state.index + 1) + ' · ' + room.career.toUpperCase();
             $('qRoomTitle').textContent = room.title;
             $('qStory').textContent = room.story;
