@@ -46,7 +46,7 @@ return [
         'level' => 'Secondary school',
         'eligibility' => 'Needy students with strong academic performance.',
         'deadline' => 'Annual (check website)',
-        'url' => 'https://kcbgroup.com/kcb-foundation/',
+        'url' => 'https://foundation.kcbgroup.com/programs/scholarships/',
         'image' => 'images/scholarships/kcb-foundation-scholarship.jpg',
     ],
     [
