@@ -3,6 +3,37 @@ header('Content-Type: text/html; charset=utf-8');
 require 'db.php';
 require 'helper.php';
 
+$sets = [
+    'STEM' => require __DIR__ . '/stem_combinations_data.php',
+    'Social Sciences' => require __DIR__ . '/social_sciences_combinations_data.php',
+    'Arts & Sports Science' => require __DIR__ . '/subject_combinations_data.php',
+];
+$comboMap = [];
+$subjectPool = [];
+foreach ($sets as $pathway => $set) {
+    foreach ($set['combinations'] as $row) {
+        $subjects = array_map('trim', explode(',', (string)$row['subjects']));
+        foreach ($subjects as $subject) {
+            if ($subject !== '') {
+                $subjectPool[mb_strtolower($subject)] = $subject;
+            }
+        }
+        $keySubjects = $subjects;
+        sort($keySubjects);
+        $key = implode('|', array_map('mb_strtolower', $keySubjects));
+        if (!isset($comboMap[$key])) {
+            $comboMap[$key] = [
+                'code' => $row['code'],
+                'pathway' => $pathway,
+                'track' => $row['track'],
+                'subjects' => $row['subjects'],
+            ];
+        }
+    }
+}
+ksort($subjectPool);
+$subjectList = array_values($subjectPool);
+
 /*
  * Career Escape Room — three randomly chosen rooms, one key fragment each.
  * Solve the room's challenge, collect the digit, then enter the three digits
@@ -13,6 +44,7 @@ $rooms = [
     [
         'id' => 'clinic',
         'image' => 'images/careers/doctor.jpg',
+        'subjects' => ['Biology','Chemistry'],
         'title' => 'The Clinic',
         'place' => 'Night ward · County Hospital',
         'career' => 'Medical Doctor',
@@ -29,6 +61,7 @@ $rooms = [
     [
         'id' => 'server',
         'image' => 'images/careers/ict-specialist.jpg',
+        'subjects' => ['Computer Studies','Physics'],
         'title' => 'The Server Room',
         'place' => 'Data centre · Tech park',
         'career' => 'Software Engineer',
@@ -45,6 +78,7 @@ $rooms = [
     [
         'id' => 'studio',
         'image' => 'images/careers/artist.jpg',
+        'subjects' => ['Fine Arts','Media Technology'],
         'title' => 'The Design Studio',
         'place' => 'Creative agency · Westlands',
         'career' => 'Graphic Designer',
@@ -61,6 +95,7 @@ $rooms = [
     [
         'id' => 'news',
         'image' => 'images/careers/journalist.jpg',
+        'subjects' => ['Literature in English','History & Citizenship'],
         'title' => 'The Newsroom',
         'place' => 'Broadcast house · Nairobi',
         'career' => 'Journalist',
@@ -77,6 +112,7 @@ $rooms = [
     [
         'id' => 'site',
         'image' => 'images/careers/engineer.jpg',
+        'subjects' => ['Physics','Geography'],
         'title' => 'The Building Site',
         'place' => 'Footbridge project · Kisumu',
         'career' => 'Civil Engineer',
@@ -93,6 +129,7 @@ $rooms = [
     [
         'id' => 'kitchen',
         'image' => 'images/careers/chef.jpg',
+        'subjects' => ['Home Science','Biology'],
         'title' => 'The Kitchen',
         'place' => 'Hotel kitchen · Mombasa',
         'career' => 'Chef',
@@ -109,6 +146,7 @@ $rooms = [
     [
         'id' => 'court',
         'image' => 'images/careers/lawyer.jpg',
+        'subjects' => ['History & Citizenship','Literature in English'],
         'title' => 'The Courtroom',
         'place' => 'Law courts · Nairobi',
         'career' => 'Lawyer',
@@ -125,6 +163,7 @@ $rooms = [
     [
         'id' => 'farm',
         'image' => 'images/career-scenes/farmer.jpg',
+        'subjects' => ['Agriculture','Biology'],
         'title' => 'The Farm',
         'place' => 'Hillside farm · Meru',
         'career' => 'Agronomist',
@@ -141,6 +180,7 @@ $rooms = [
     [
         'id' => 'workshop',
         'image' => 'images/careers/electrician.jpg',
+        'subjects' => ['Electricity','Physics'],
         'title' => 'The Workshop',
         'place' => 'Electrical workshop · Nakuru',
         'career' => 'Electrician',
@@ -157,6 +197,7 @@ $rooms = [
     [
         'id' => 'bank',
         'image' => 'images/careers/accountant.jpg',
+        'subjects' => ['Business Studies','Geography'],
         'title' => 'The Bank',
         'place' => 'Savings branch · Eldoret',
         'career' => 'Accountant',
@@ -205,18 +246,32 @@ $rooms = [
                 <div class="esc-hero-copy">
                     <p class="quest-stage">CAREER CHALLENGE</p>
                     <h3>Can you escape the Career Centre?</h3>
-                    <p>Three rooms. Three careers. One code to freedom.</p>
+                    <p>Pick 3 subjects. Face 3 rooms. Find the course that fits you.</p>
                 </div>
             </div>
-            <h3>How to escape</h3>
+
+            <div class="esc-pick-wrap">
+                <div class="esc-pick-head">
+                    <div>
+                        <p class="quest-stage">STEP 1</p>
+                        <h3>Pick 3 subjects you like</h3>
+                        <p class="esc-story">Your 3 choices will decide which rooms you enter and which subject combinations fit you best.</p>
+                    </div>
+                    <div class="esc-pick-count"><b id="pickCount">0</b><span>/3 selected</span></div>
+                </div>
+                <div class="esc-subjects" id="subjectGrid"></div>
+                <div class="esc-pick-note" id="pickNote">Choose 3 subjects to unlock your escape.</div>
+            </div>
+
             <ul class="esc-rules">
-                <li>You get <strong>6 minutes</strong> and three rooms chosen at random.</li>
+                <li>You get <strong>6 minutes</strong> and 3 rooms based on the subjects you picked.</li>
                 <li>Each room asks one real career question. Correct answers reveal a <strong>key digit</strong>.</li>
                 <li>Wrong answers cost time and score. Stuck? Use a hint — it also costs time.</li>
-                <li>When all three keys are found, enter their digits in the order you collected them.</li>
+                <li>When all three keys are found, enter the digits in the order you collected them.</li>
             </ul>
             <div class="quest-actions">
-                <button type="button" id="startGame">ENTER THE CAREER CENTRE</button>
+                <button type="button" id="startGame" disabled>START MY ESCAPE</button>
+                <button type="button" class="ghost" id="pickForMe">PICK 3 FOR ME</button>
             </div>
             <div class="quest-card esc-board-card">
                 <div class="esc-hall-head">
@@ -258,6 +313,7 @@ $rooms = [
                 <div class="esc-room-body">
                     <p class="quest-stage" id="qStageLabel"></p>
                     <h3 id="qRoomTitle"></h3>
+                    <p class="esc-picked" id="qPicked"></p>
                     <p class="esc-story" id="qStory"></p>
                     <div class="quest-question" id="qQuestion"></div>
                     <div class="quest-options" id="qOptions"></div>
@@ -332,8 +388,10 @@ $rooms = [
         'use strict';
 
         var ROOMS = <?= json_encode($rooms, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+        var COMBO_MAP = <?= json_encode($comboMap, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+        var SUBJECTS = <?= json_encode($subjectList, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
         var TOTAL_TIME = 360;
-        var STORE_KEY = 'mcdEscape1';
+        var STORE_KEY = 'mcdEscape2';
 
         var ICONS = {
             health: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M32 22v20M22 32h20"/></svg>',
@@ -357,6 +415,7 @@ $rooms = [
         var state = null;
         var timer = null;
         var entered = '';
+        var selectedSubjects = [];
 
         function $(id) { return document.getElementById(id); }
         function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
@@ -370,6 +429,116 @@ $rooms = [
         function pad(n) { return (n < 10 ? '0' : '') + n; }
         function clock(sec) { return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); }
         function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+        function normSubject(s) { return String(s || '').toLowerCase().trim(); }
+
+        function renderSubjects() {
+            var grid = $('subjectGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            SUBJECTS.forEach(function (name) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'esc-subject' + (selectedSubjects.indexOf(name) !== -1 ? ' selected' : '');
+                btn.textContent = name;
+                btn.addEventListener('click', function () { toggleSubject(name); });
+                grid.appendChild(btn);
+            });
+            updatePickUi();
+        }
+
+        function toggleSubject(name) {
+            var i = selectedSubjects.indexOf(name);
+            if (i !== -1) selectedSubjects.splice(i, 1);
+            else if (selectedSubjects.length < 3) selectedSubjects.push(name);
+            renderSubjects();
+        }
+
+        function updatePickUi() {
+            var count = $('pickCount');
+            var note = $('pickNote');
+            var start = $('startGame');
+            if (count) count.textContent = selectedSubjects.length;
+            if (start) start.disabled = selectedSubjects.length !== 3;
+            if (note) {
+                if (selectedSubjects.length === 0) note.textContent = 'Choose 3 subjects to unlock your escape.';
+                else if (selectedSubjects.length < 3) note.textContent = 'Selected: ' + selectedSubjects.join(', ') + '. Pick ' + (3 - selectedSubjects.length) + ' more.';
+                else note.textContent = 'Ready: ' + selectedSubjects.join(', ') + '. These 3 will shape your rooms and your best combinations.';
+            }
+        }
+
+        function pickForMe() {
+            selectedSubjects = shuffle(SUBJECTS.slice()).slice(0, 3);
+            renderSubjects();
+        }
+
+        function subjectOverlap(room) {
+            var picks = selectedSubjects.map(normSubject);
+            var score = 0;
+            (room.subjects || []).forEach(function (s) {
+                if (picks.indexOf(normSubject(s)) !== -1) score++;
+            });
+            return score;
+        }
+
+        function roomsForSelection() {
+            var remaining = ROOMS.slice();
+            var chosen = [];
+            var uncovered = selectedSubjects.map(normSubject);
+            while (chosen.length < 3 && remaining.length) {
+                var bestIndex = 0;
+                var bestScore = -1;
+                var bestTie = 0;
+                for (var i = 0; i < remaining.length; i++) {
+                    var room = remaining[i];
+                    var overlap = subjectOverlap(room);
+                    var cover = 0;
+                    (room.subjects || []).forEach(function (s) {
+                        if (uncovered.indexOf(normSubject(s)) !== -1) cover++;
+                    });
+                    var score = overlap * 10 + cover * 5;
+                    if (score === 0) score = 0;
+                    var tie = Math.random();
+                    if (score > bestScore || (score === bestScore && tie > bestTie)) {
+                        bestScore = score;
+                        bestTie = tie;
+                        bestIndex = i;
+                    }
+                }
+                var picked = remaining.splice(bestIndex, 1)[0];
+                chosen.push(picked);
+                (picked.subjects || []).forEach(function (s) {
+                    var n = normSubject(s);
+                    var idx = uncovered.indexOf(n);
+                    if (idx !== -1) uncovered.splice(idx, 1);
+                });
+            }
+            return chosen.slice(0, 3);
+        }
+
+        function bestCombosForSelection(limit) {
+            var picks = selectedSubjects.map(normSubject);
+            var out = [];
+            Object.keys(COMBO_MAP).forEach(function (key) {
+                var combo = COMBO_MAP[key];
+                var parts = key.split('|');
+                var score = 0;
+                picks.forEach(function (p) { if (parts.indexOf(p) !== -1) score++; });
+                if (score > 0) out.push({ score: score, combo: combo });
+            });
+            out.sort(function (a, b) {
+                return (b.score - a.score) || String(a.combo.code).localeCompare(String(b.combo.code));
+            });
+            var seen = {};
+            var filtered = [];
+            out.forEach(function (item) {
+                var id = item.combo.code + '|' + item.combo.subjects;
+                if (seen[id]) return;
+                seen[id] = true;
+                filtered.push(item);
+            });
+            return filtered.slice(0, limit || 3);
+        }
 
         var PODIUM = [
             { label: '1st Place', img: 'images/pexels-amos-getanda-244415932-12497062.jpg', alt: 'Kenyan graduate celebrating success' },
@@ -455,8 +624,15 @@ $rooms = [
         }
 
         function startGame() {
+            if (selectedSubjects.length !== 3) {
+                var note = $('pickNote');
+                if (note) note.textContent = 'Pick 3 subjects first so we can choose your rooms.';
+                return;
+            }
             state = {
-                rooms: shuffle(ROOMS.slice()).slice(0, 3),
+                rooms: roomsForSelection(),
+                pickedSubjects: selectedSubjects.slice(),
+                matchedCombos: bestCombosForSelection(3),
                 index: 0,
                 keys: [],
                 score: 0,
@@ -484,6 +660,7 @@ $rooms = [
             $('roomPhoto').alt = room.career + ' career photo';
             $('qStageLabel').textContent = 'ROOM ' + (state.index + 1) + ' · ' + room.career.toUpperCase();
             $('qRoomTitle').textContent = room.title;
+            $('qPicked').textContent = 'Your subjects: ' + (state.pickedSubjects || []).join(', ');
             $('qStory').textContent = room.story;
             $('qQuestion').textContent = room.question;
             $('qFeedback').classList.add('hidden');
@@ -650,12 +827,17 @@ $rooms = [
             var html = '<h3>Your escape file</h3>';
             var careers = [];
             state.keys.forEach(function (k) { if (careers.indexOf(k.career) === -1) careers.push(k.career); });
+            if (state.pickedSubjects && state.pickedSubjects.length) {
+                html += '<p>Subjects you picked: <strong>' + esc(state.pickedSubjects.join(', ')) + '</strong>.</p>';
+            }
             if (careers.length) {
                 html += '<p>Careers you unlocked: <strong>' + esc(careers.join(', ')) + '</strong>.</p>';
             }
-            var combo = state.keys.length ? state.keys[0] : null;
-            if (combo) {
-                html += '<p>Best matching combination: <strong>' + esc(combo.comboCode) + '</strong> — ' + esc(combo.comboSubjects) + '.</p>';
+
+            var matches = (state.matchedCombos && state.matchedCombos.length) ? state.matchedCombos : [];
+            if (matches.length) {
+                var top = matches[0].combo;
+                html += '<p>Best matching combination: <strong>' + esc(top.code) + '</strong> - ' + esc(top.subjects) + '.</p>';
                 html += '<div id="escapeComboPrompt">';
                 html += '<p>Do you want to see your strongest career combinations?</p>';
                 html += '<div class="quest-actions">';
@@ -665,27 +847,31 @@ $rooms = [
                 html += '</div>';
                 html += '<div id="escapeComboResults" class="hidden"></div>';
             } else {
-                html += '<p>Collect a key to reveal a matching subject combination.</p>';
+                html += '<p>Pick 3 subjects and play to reveal your strongest combinations.</p>';
             }
             $('endProfile').innerHTML = html;
+
             var yesBtn = $('yesCombos');
             if (yesBtn) yesBtn.addEventListener('click', function () {
                 var box = $('escapeComboResults');
                 if (!box) return;
                 var rows = '';
-                state.keys.forEach(function (k, i) {
+                matches.forEach(function (item, i) {
+                    var k = item.combo;
+                    var label = item.score === 3 ? 'Perfect match' : (item.score + ' of 3 subjects match');
                     rows += '<div class="esc-combo-row">' +
                         '<span class="esc-combo-rank">' + (i + 1) + '</span>' +
                         '<div>' +
-                            '<b>' + esc(k.comboCode) + '</b> <span class="esc-combo-career">for ' + esc(k.career) + '</span>' +
-                            '<div class="esc-combo-subjects">' + esc(k.comboSubjects) + '</div>' +
+                            '<b>' + esc(k.code) + '</b> <span class="esc-combo-career">' + esc(label) + '</span>' +
+                            '<div class="esc-combo-subjects">' + esc(k.subjects) + '</div>' +
+                            '<div class="esc-combo-career">Pathway: ' + esc(k.pathway) + (k.track ? ' / ' + esc(k.track) : '') + '</div>' +
                         '</div>' +
                     '</div>';
                 });
                 box.innerHTML =
                     '<h4 class="esc-combo-title">Your strongest career combinations</h4>' +
                     rows +
-                    '<p class="esc-combo-note">Create your profile to save these results, get your career card and explore more combinations.</p>' +
+                    '<p class="esc-combo-note">These combinations match the 3 subjects you picked. Create your profile to save these results, get your career card and explore more courses.</p>' +
                     '<div class="quest-actions"><a href="create.php">Create my profile</a></div>';
                 box.classList.remove('hidden');
                 var prompt = $('escapeComboPrompt');
@@ -706,14 +892,20 @@ $rooms = [
             var btn = e.target.closest('button[data-key]');
             if (btn) pressKey(btn.getAttribute('data-key'));
         });
-        $('playAgain').addEventListener('click', startGame);
+        $('playAgain').addEventListener('click', function () {
+            if (selectedSubjects.length !== 3) { show('screenStart'); return; }
+            startGame();
+        });
         $('backStart').addEventListener('click', function () {
             stopTimer();
             state = null;
             show('screenStart');
             renderBoard();
         });
+        var pickForMeBtn = $('pickForMe');
+        if (pickForMeBtn) pickForMeBtn.addEventListener('click', pickForMe);
 
+        renderSubjects();
         renderBoard();
     })();
     </script>

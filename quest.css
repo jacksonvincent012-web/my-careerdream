@@ -31,6 +31,23 @@
 .esc-hero-copy h3 { margin: 8px 0 10px; color: #fff; font-size: 2rem; line-height: 1.15; }
 .esc-hero-copy p:last-child { margin: 0; color: #e5edff; font-size: 1rem; line-height: 1.6; }
 
+.esc-pick-wrap { margin: 4px 0 18px; padding: 18px; border: 1px solid #dbeafe; border-radius: 16px; background: #f8fbff; }
+.esc-pick-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; }
+.esc-pick-head h3 { margin: 4px 0 6px; }
+.esc-pick-count { background: #1E2E8A; color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; min-width: 96px; text-align: center; }
+.esc-pick-count b { font-size: 1.4rem; margin-right: 4px; }
+.esc-pick-count span { font-size: 0.8rem; opacity: 0.92; }
+.esc-subjects { display: flex; flex-wrap: wrap; gap: 10px; }
+.esc-subject {
+    border: 1px solid #bfdbfe; background: #fff; color: #1c2430; border-radius: 999px;
+    padding: 10px 14px; font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+}
+.esc-subject:hover { border-color: #1E2E8A; color: #1E2E8A; }
+.esc-subject.selected { background: #1E2E8A; color: #fff; border-color: #1E2E8A; box-shadow: 0 6px 16px rgba(30,46,138,0.18); }
+.esc-pick-note { margin-top: 14px; font-size: 0.88rem; color: #374151; font-weight: 600; }
+.esc-picked { margin: 0 0 10px; color: #1E2E8A; font-size: 0.82rem; font-weight: 700; }
+.quest-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+
 .esc-rules { margin: 0 0 16px; padding-left: 20px; color: #374151; font-size: 0.92rem; line-height: 1.65; }
 .esc-rules li { margin-bottom: 6px; }
 
