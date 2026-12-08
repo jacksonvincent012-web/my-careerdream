@@ -175,6 +175,13 @@ if ($submitted) {
                     <a class="guide-btn guide-btn-primary" href="quiz.php">RETAKE QUIZ</a>
                     <a class="guide-btn guide-btn-outline" href="careers.php">BROWSE ALL CAREERS</a>
                 </div>
+                <div class="guide-cta" style="margin-top: 26px;" id="comboPrompt">
+                    <p class="guide-summary">Do you want to see your strongest career combinations?</p>
+                    <div class="guide-cta">
+                        <a class="guide-btn guide-btn-primary" href="create.php">YES &mdash; SHOW MY STRONGEST COMBINATIONS</a>
+                        <button type="button" class="guide-btn guide-btn-outline" id="noCombosBtn">NO &mdash; NOT NOW</button>
+                    </div>
+                </div>
             </section>
         <?php endif; ?>
     </main>
@@ -197,6 +204,12 @@ if ($submitted) {
         }
         rotateBackground();
         setInterval(rotateBackground, 10000);
+
+        var comboPrompt = document.getElementById('comboPrompt');
+        var noCombosBtn = document.getElementById('noCombosBtn');
+        if (noCombosBtn && comboPrompt) {
+            noCombosBtn.addEventListener('click', function () { comboPrompt.style.display = 'none'; });
+        }
     </script>
 </body>
 

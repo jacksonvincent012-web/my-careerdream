@@ -445,14 +445,24 @@ $subjects = array_values($pool);
             if (careers.length) { html += '<p>Careers you identified: <strong>' + esc(careers.slice(0, 5).join(', ')) + '</strong>.</p>'; }
             if (combo) {
                 html += '<p>Best matching combination: <strong>' + esc(combo.code) + '</strong> — ' + esc(combo.subjects) + '.</p>';
-                html += '<div class="quest-actions"><button type="button" id="useResults">Use my quest results →</button></div>';
+                html += '<div id="questComboPrompt">';
+                html += '<p>Do you want to see your strongest career combinations?</p>';
+                html += '<div class="quest-actions">';
+                html += '<button type="button" id="yesCombos">Yes — show my strongest combinations →</button>';
+                html += '<button type="button" id="noCombos">No — not now</button>';
+                html += '</div>';
+                html += '</div>';
             } else {
                 html += '<p>Play more combo rounds to reveal your best combination.</p>';
             }
             $('endProfile').innerHTML = html;
-            var useBtn = $('useResults');
-            if (useBtn && combo) {
-                useBtn.addEventListener('click', function () { window.location.href = 'combination.php?code=' + encodeURIComponent(combo.code); });
+            var yesBtn = $('yesCombos');
+            if (yesBtn) {
+                yesBtn.addEventListener('click', function () { window.location.href = 'create.php'; });
+            }
+            var noBtn = $('noCombos');
+            if (noBtn) {
+                noBtn.addEventListener('click', function () { var p = $('questComboPrompt'); if (p) { p.style.display = 'none'; } });
             }
             renderBoard();
         }
