@@ -31,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
     $status      = ($_POST['status'] ?? '') === 'hidden' ? 'hidden' : 'published';
     $sortOrder   = (int)($_POST['sort_order'] ?? 100);
     $link        = cleanLink($url);
+    $image       = cleanImageRef($_POST['image'] ?? '') ?? (string)($row['image'] ?? '');
 
     if ($name === '') {
         $err = 'A scholarship name is required.';
@@ -42,8 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
     } else {
         $pdo->prepare(
             'UPDATE scholarships SET name = ?, provider = ?, level = ?, eligibility = ?, deadline = ?,
-                    url = ?, status = ?, sort_order = ? WHERE scholarship_id = ?'
-        )->execute([$name, $provider, $level, $eligibility, $deadline, $link, $status, $sortOrder, $id]);
+                    url = ?, image = ?, status = ?, sort_order = ? WHERE scholarship_id = ?'
+        )->execute([$name, $provider, $level, $eligibility, $deadline, $link, $image, $status, $sortOrder, $id]);
 
         auditLog($pdo, 'edit_scholarship', 'scholarship', $id, $name);
         $msg = 'Scholarship updated.';
@@ -77,6 +78,7 @@ include '_header.php';
 
     <label>Who qualifies<textarea name="eligibility" rows="4" maxlength="2000"><?= e($row['eligibility']) ?></textarea></label>
     <label>Official link<input type="url" name="url" value="<?= e($row['url']) ?>" maxlength="255"></label>
+    <label>Scholarship image (path like images/students/student-01.jpg or an https:// URL)<input name="image" maxlength="255" value="<?= e($row['image'] ?? '') ?>"></label>
 
     <div class="row">
         <label>Status

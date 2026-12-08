@@ -160,6 +160,7 @@ CREATE TABLE scholarships (
   eligibility TEXT,
   deadline VARCHAR(80),
   url VARCHAR(255),
+  image VARCHAR(255),
   status ENUM('published','hidden') DEFAULT 'published',
   sort_order INT DEFAULT 100,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

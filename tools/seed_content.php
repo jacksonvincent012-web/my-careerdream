@@ -54,8 +54,8 @@ if ((int)$pdo->query('SELECT COUNT(*) FROM testimonials')->fetchColumn() === 0) 
 if ((int)$pdo->query('SELECT COUNT(*) FROM scholarships')->fetchColumn() === 0) {
     $items = require __DIR__ . '/../scholarships_data.php';
     $stmt = $pdo->prepare(
-        'INSERT INTO scholarships (name, provider, level, eligibility, deadline, url, status, sort_order)
-         VALUES (?, ?, ?, ?, ?, ?, \'published\', ?)'
+        'INSERT INTO scholarships (name, provider, level, eligibility, deadline, url, image, status, sort_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, \'published\', ?)'
     );
     foreach ($items as $i => $s) {
         $stmt->execute([
@@ -65,6 +65,7 @@ if ((int)$pdo->query('SELECT COUNT(*) FROM scholarships')->fetchColumn() === 0) 
             $s['eligibility'] ?? '',
             $s['deadline'] ?? '',
             $s['url'] ?? '',
+            $s['image'] ?? '',
             ($i + 1) * 10,
         ]);
         $seeded++;

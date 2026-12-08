@@ -7,7 +7,7 @@ $msg = '';
 $err = '';
 $form = [
     'name' => '', 'provider' => '', 'level' => '', 'eligibility' => '',
-    'deadline' => '', 'url' => '', 'status' => 'published', 'sort_order' => 100,
+    'deadline' => '', 'url' => '', 'image' => '', 'status' => 'published', 'sort_order' => 100,
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
             'eligibility' => trim((string)($_POST['eligibility'] ?? '')),
             'deadline'    => trim((string)($_POST['deadline'] ?? '')),
             'url'         => trim((string)($_POST['url'] ?? '')),
+            'image'       => cleanImageRef($_POST['image'] ?? '') ?? '',
             'status'      => ($_POST['status'] ?? '') === 'hidden' ? 'hidden' : 'published',
             'sort_order'  => (int)($_POST['sort_order'] ?? 100),
         ];
@@ -36,17 +37,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfCheck($_POST['csrf'] ?? '')) {
             $err = 'The link must be a full http(s) address, for example https://www.helb.co.ke.';
         } else {
             $pdo->prepare(
-                'INSERT INTO scholarships (name, provider, level, eligibility, deadline, url, status, sort_order)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+                'INSERT INTO scholarships (name, provider, level, eligibility, deadline, url, image, status, sort_order)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
             )->execute([
                 $form['name'], $form['provider'], $form['level'], $form['eligibility'],
-                $form['deadline'], $link, $form['status'], $form['sort_order'],
+                $form['deadline'], $link, $form['image'], $form['status'], $form['sort_order'],
             ]);
             auditLog($pdo, 'add_scholarship', 'scholarship', (int)$pdo->lastInsertId(), $form['name']);
             $msg = 'Scholarship added.';
             $form = [
                 'name' => '', 'provider' => '', 'level' => '', 'eligibility' => '',
-                'deadline' => '', 'url' => '', 'status' => 'published', 'sort_order' => 100,
+                'deadline' => '', 'url' => '', 'image' => '', 'status' => 'published', 'sort_order' => 100,
             ];
         }
     } elseif ($do === 'toggle') {

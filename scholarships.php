@@ -59,6 +59,9 @@ $levels = array_values(array_unique(array_column($scholarships, 'level')));
             <div class="showcase-grid" style="gap: 24px;">
                 <?php foreach ($filtered as $s): ?>
                     <article class="showcase-card">
+                        <div class="showcase-card-img">
+                            <img src="<?= e(trim((string)($s['image'] ?? '')) ?: 'images/pexels-kisii-35994427.jpg') ?>" alt="<?= e($s['name']) ?> scholarship" loading="lazy" width="400" height="220">
+                        </div>
                         <div class="showcase-card-body" style="padding: 24px 16px;">
                             <h2><?= e($s['name']) ?></h2>
                             <div class="showcase-accent purple"></div>
