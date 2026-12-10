@@ -47,7 +47,13 @@ if (!$institution) {
                 <h2><?= e($institution['name']) ?></h2>
                 <p class="guide-summary" style="max-width: 70ch;">
                     <?= e($institution['type']) ?> &middot; <?= e($institution['location']) ?> &middot;
-                    <?= !empty($institution['source']) ? ' Source: ' . e($institution['source']) : '' ?>
+                    <?php if (!empty($institution['source'])): ?>
+                        <?php if (preg_match('#^https?://#i', $institution['source'])): ?>
+                            Source: <a href="<?= e($institution['source']) ?>" target="_blank" rel="noopener noreferrer">official programme page</a>
+                        <?php else: ?>
+                            Source: <?= e($institution['source']) ?>
+                        <?php endif; ?>
+                    <?php endif; ?>
                 </p>
 
                 <div class="uni-how">
@@ -59,8 +65,13 @@ if (!$institution) {
 
                 <h3>Courses offered</h3>
                 <?php if (!empty($institution['courses'])): ?>
+                    <?php
+                        $checkedRaw = $institution['courses_checked'] ?? '';
+                        $checkedTs = $checkedRaw !== '' ? strtotime($checkedRaw) : false;
+                        $checkedLabel = $checkedTs ? date('j F Y', $checkedTs) : '9 December 2026';
+                    ?>
                     <p class="guide-summary" style="max-width: 80ch;">
-                        Courses were listed from the institution's official website and checked on 9 December 2026.
+                        Courses were listed from the institution's official website and checked on <?= e($checkedLabel) ?>.
                         They are indicative &mdash; always confirm with the institution.
                     </p>
                     <ol class="course-list">
