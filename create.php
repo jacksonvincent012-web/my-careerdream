@@ -1,5 +1,6 @@
 <?php header('Content-Type: text/html; charset=utf-8'); require 'db.php'; require 'helper.php';
-$schools = $pdo->query('SELECT school_id, school_name FROM schools ORDER BY school_name')->fetchAll();
+$regions = require __DIR__ . '/kenya_counties.php';
+$schoolsByCounty = json_decode((string) @file_get_contents(__DIR__ . '/schools_by_county.json'), true) ?: [];
 
 /* Careers and subjects come from both the site guides and the guidance toolkit. */
 $toolkit = require __DIR__ . '/career_toolkit_data.php';
@@ -65,7 +66,9 @@ foreach ($comboSets as $set) {
         <section class="card">
             <h2>A. About me</h2>
             <label>Full name<input name="full_name" required maxlength="120"></label>
-            <label>Email (optional)<input type="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
+            <label>Email address (optional)<input type="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
+                <small style="font-weight:400; color:#6b7280;">Only if you have one &mdash; we use it to recognise your profile if you return, and so your school can contact you. Leave blank if you don&rsquo;t have an email.</small>
+            </label>
             <label>Preferred name<input name="preferred_name" maxlength="60"></label>
             <div class="row">
                 <label>Gender<select name="gender">
@@ -77,14 +80,27 @@ foreach ($comboSets as $set) {
             </div>
             <label>Grade<select
                     name="grade"><?php foreach (['Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'] as $g) { echo "<option>$g</option>"; } ?></select></label>
-            <label>School<select name="school_id">
-                    <option value=""> Select </option>
-                    <?php foreach ($schools as $s) { echo '<option value="'.$s['school_id'].'">'.e($s['school_name']).'</option>'; } ?>
-                    <option value="other">My school is not listed</option>
+            <div class="row">
+                <label>County<select name="county" id="createCounty" required>
+                        <option value=""> Select county </option>
+                        <?php foreach ($regions as $region => $regionCounties): ?>
+                            <optgroup label="<?= e($region) ?>">
+                                <?php foreach ($regionCounties as $countyName): ?>
+                                    <option value="<?= e($countyName) ?>"><?= e($countyName) ?></option>
+                                <?php endforeach; ?>
+                            </optgroup>
+                        <?php endforeach; ?>
+                    </select></label>
+                <label>Sub-county<select name="subcounty" id="createSubcounty" required disabled>
+                        <option value="">Choose a county first</option>
+                    </select></label>
+            </div>
+            <label>School<select id="createSchool" required disabled>
+                    <option value="">Choose a sub-county first</option>
                 </select></label>
-            <label id="otherSchool" hidden>School name<input name="school_other" maxlength="150"></label>
-            <div class="row"><label>County<input name="county" maxlength="60" required></label><label>Sub-county<input
-                        name="subcounty" maxlength="60"></label></div>
+            <label id="otherSchool" hidden>School name<input id="otherSchoolName" maxlength="150"></label>
+            <input type="hidden" name="school_id" value="">
+            <input type="hidden" name="school_other" id="schoolOtherHidden">
         </section>
 
         <section class="card">
@@ -164,6 +180,90 @@ foreach ($comboSets as $set) {
         <button class="btn" type="submit"> CREATE MY CAREER PROFILE</button>
     </form>
     <script src="form.js"></script>
+    <script>
+    (function () {
+        var county = document.getElementById('createCounty');
+        var sub = document.getElementById('createSubcounty');
+        var school = document.getElementById('createSchool');
+        var other = document.getElementById('otherSchoolName');
+        var hidden = document.getElementById('schoolOtherHidden');
+        var form = document.getElementById('dreamForm');
+        if (!county || !sub || !school || !hidden || !form) return;
+
+        var cache = null;
+        var pending = null;
+
+        function load() {
+            if (cache) return Promise.resolve(cache);
+            if (!pending) {
+                pending = fetch('schools_by_county.json')
+                    .then(function (r) { return r.json(); })
+                    .then(function (json) { cache = json; return cache; })
+                    .catch(function () { return {}; });
+            }
+            return pending;
+        }
+
+        function fillSubs() {
+            var groups = (cache && cache[county.value]) || {};
+            var names = Object.keys(groups).sort(function (a, b) { return a.localeCompare(b); });
+            sub.innerHTML = '';
+            sub.add(new Option(names.length ? 'Select sub-county' : 'No sub-counties found', ''));
+            names.forEach(function (name) { sub.add(new Option(name, name)); });
+            sub.disabled = names.length === 0;
+            school.innerHTML = '<option value="">Choose a sub-county first</option>';
+            school.disabled = true;
+        }
+
+        function fillSchools() {
+            var groups = (cache && cache[county.value] && cache[county.value][sub.value]) || {};
+            var names = [];
+            var seen = {};
+            Object.keys(groups).forEach(function (district) {
+                groups[district].forEach(function (item) {
+                    if (!seen[item[0]]) { seen[item[0]] = true; names.push(item[0]); }
+                });
+            });
+            names.sort(function (a, b) { return a.localeCompare(b); });
+            school.innerHTML = '';
+            school.add(new Option(names.length ? 'Select school' : 'No schools found', ''));
+            names.forEach(function (name) { school.add(new Option(name, name)); });
+            school.add(new Option('My school is not listed', '__other'));
+            school.disabled = false;
+        }
+
+        county.addEventListener('change', function () {
+            sub.disabled = true;
+            sub.innerHTML = '<option value="">Loading sub-counties...</option>';
+            load().then(function () { fillSubs(); sub.focus(); });
+        });
+
+        sub.addEventListener('change', function () {
+            fillSchools();
+            school.focus();
+        });
+
+        form.addEventListener('submit', function (ev) {
+            if (school.value === '__other') {
+                var typed = (other.value || '').trim();
+                if (typed === '') {
+                    ev.preventDefault();
+                    alert('Please type your school name.');
+                    other.focus();
+                    return;
+                }
+                hidden.value = typed;
+            } else {
+                hidden.value = school.value || '';
+            }
+        });
+
+        if (county.value) {
+            load().then(function () { fillSubs(); if (sub.value) fillSchools(); });
+        }
+    })();
+    </script>
+
     <script>
     const backgrounds = [
         "images/pexels-kisii-35994427.jpg",

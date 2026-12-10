@@ -13,6 +13,9 @@ if (empty($_POST['privacy_accept'])) die('Please accept the Privacy Policy and T
 
 // One career profile per learner: a student who already created one cannot create another.
 $learnerEmail = strtolower(trim((string) ($_POST['email'] ?? '')));
+if ($learnerEmail !== '' && !filter_var($learnerEmail, FILTER_VALIDATE_EMAIL)) {
+    die('Please enter a valid email address, or leave the email field blank. <a href="create.php">Go back</a>');
+}
 $emailCheck = $learnerEmail;
 $existingProfile = null;
 if ($emailCheck !== '') {
@@ -28,7 +31,7 @@ if ($emailCheck !== '') {
     $existingProfile = $stmt->fetch();
 }
 if (!$existingProfile) {
-    $existingProfile = $pdo->prepare(
+    $nameCountyStmt = $pdo->prepare(
         "SELECT p.profile_slug AS profile_slug
          FROM career_profiles p
          JOIN learners l ON l.learner_id = p.learner_id
@@ -36,7 +39,9 @@ if (!$existingProfile) {
            AND LOWER(TRIM(COALESCE(l.county, ''))) = LOWER(TRIM(?))
          ORDER BY p.profile_id DESC
          LIMIT 1"
-    )->fetch();
+    );
+    $nameCountyStmt->execute([trim((string) ($_POST['full_name'] ?? '')), trim((string) ($_POST['county'] ?? ''))]);
+    $existingProfile = $nameCountyStmt->fetch();
 }
 if ($existingProfile) {
     die('You already have a career profile. Open it from the share link we sent you, or contact support if you think you are a new learner. <a href="create.php">Go back</a>');

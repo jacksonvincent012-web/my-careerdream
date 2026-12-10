@@ -77,7 +77,7 @@ $total = count($combined);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Explore career guides for Kenyan learners: duties, required subjects, skills, training, institutions, salary ranges, and demand.">
+    <meta name="description" content="Explore career guides for Kenyan learners: duties, required subjects, skills, training, universities and colleges you can apply to, salary ranges, and demand.">
     <title>Career Guides | My Career Dream</title>
     <?php include __DIR__ . '/_meta.php'; ?>
     <link rel="stylesheet" href="style.css?v=38">
@@ -169,7 +169,7 @@ $total = count($combined);
             <p class="guide-eyebrow">Career guide</p>
             <h2>Explore careers that fit your future.</h2>
             <p class="guide-summary">
-                Read what each career involves, the subjects and skills you need, where to study in Kenya,
+                Read what each career involves, the subjects and skills you need, the universities and colleges you can apply to if you meet the entry requirements,
                 and what the work can pay. Then create your career profile.
             </p>
 

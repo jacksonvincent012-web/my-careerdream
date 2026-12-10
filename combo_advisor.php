@@ -1,7 +1,7 @@
 <?php
 /**
  * Combination advisor endpoint.
- * Rich, data-driven guidance — no external AI key required.
+ * Rich, data-driven guidance - no external AI key required.
  */
 header('Content-Type: application/json; charset=utf-8');
 require __DIR__ . '/combo_knowledge.php';
@@ -197,13 +197,13 @@ function recommendReply(array $kb, array $grades, array $interests): string
     usort($ranked, fn($a, $b) => $b['fit'] <=> $a['fit']);
     $top = array_slice($ranked, 0, 4);
 
-    $out = "**Your best-fit careers**\n\nBased on what you told me — strong in **$strongLine**, needs work in **$weakLine** — these careers fit you best:\n\n";
+    $out = "**Your best-fit careers**\n\nBased on what you told me - strong in **$strongLine**, needs work in **$weakLine** - these careers fit you best:\n\n";
     $lines = [];
     foreach ($top as $i => $row) {
         $info = $row['info'];
-        $line = ($i + 1) . ". **{$row['name']}** — match {$row['fit']}/10";
+        $line = ($i + 1) . ". **{$row['name']}** - match {$row['fit']}/10";
         if ($info && !empty($info['summary'])) {
-            $line .= " — {$info['summary']}";
+            $line .= " - {$info['summary']}";
         }
         if ($info && !empty($info['salary_range'])) {
             $line .= " · {$info['salary_range']}";
@@ -233,9 +233,9 @@ function recommendReply(array $kb, array $grades, array $interests): string
         $out .= "**To strengthen your path to {$best['name']}:** focus on " . implode(', ', $gaps) . ". A stronger grade there raises your fit.\n\n";
     }
     if ($weak) {
-        $out .= "Your weaker areas ($weakLine) do not close doors — many careers accept alternative subject routes. Use the guides above to check each entry requirement.\n\n";
+        $out .= "Your weaker areas ($weakLine) do not close doors - many careers accept alternative subject routes. Use the guides above to check each entry requirement.\n\n";
     }
-    $out .= "**My advice:** shortlist the top 2 careers, read their full guides, then check that **$code** is offered at your school. Your interests and consistency matter as much as grades. Ask me “Tell me about {$best['name']}” for the full profile.";
+    $out .= "**My advice:** shortlist the top 2 careers, read their full guides, then check that **$code** is offered at your school. Your interests and consistency matter as much as grades. Ask me \"Tell me about {$best['name']}\" for the full profile.";
     return $out;
 }
 
@@ -275,7 +275,7 @@ function advisorReply(array $kb, string $question): string
 
     // Capabilities
     if (preg_match('/\b(what can you do|help|capabilities|how do you work|who are you)\b/', $q)) {
-        return "I can advise you on:\n\n• Every career linked to **$code**, with what the job involves\n• Required school subjects, training and universities\n• Typical pay and job demand in Kenya\n• What each of your subjects involves\n• Your pathway, track and how to choose\n• Your next steps\n\nTry: “Tell me about Doctor”, “Which careers pay most?”, or “Where can I study?”";
+        return "I can advise you on:\n\n- Every career linked to **$code**, with what the job involves\n- Required school subjects, training and universities\n- Typical pay and job demand in Kenya\n- What each of your subjects involves\n- Your pathway, track and how to choose\n- Your next steps\n\nTry: \"Tell me about Doctor\", \"Which careers pay most?\", or \"Where can I study?\"";
     }
 
     // Performance given in free text: "I am good at maths, weak in English"
@@ -312,13 +312,13 @@ function advisorReply(array $kb, string $question): string
             ? "This career **is linked to your combination $code**."
             : "This career is covered in the site guides but is not directly linked to $code.";
         $out = "**$name**";
-        if (!empty($career['summary'])) { $out .= " — {$career['summary']}"; }
+        if (!empty($career['summary'])) { $out .= " - {$career['summary']}"; }
         $out .= "\n\n$linkedText\n\n";
         if (!empty($career['description'])) {
             $out .= "What the work involves: {$career['description']}\n\n";
         }
         if (!empty($career['duties'])) {
-            $out .= "Typical duties:\n• " . implode("\n• ", array_slice($career['duties'], 0, 5)) . "\n\n";
+            $out .= "Typical duties:\n- " . implode("\n- ", array_slice($career['duties'], 0, 5)) . "\n\n";
         }
         if (!empty($career['required_subjects'])) {
             $out .= "School subjects needed: **{$career['required_subjects']}**\n\n";
@@ -327,10 +327,10 @@ function advisorReply(array $kb, string $question): string
             $out .= "Key skills: " . implode(', ', array_slice($career['skills'], 0, 6)) . "\n\n";
         }
         if (!empty($career['training'])) {
-            $out .= "Training route:\n• " . implode("\n• ", array_slice($career['training'], 0, 4)) . "\n\n";
+            $out .= "Training route:\n- " . implode("\n- ", array_slice($career['training'], 0, 4)) . "\n\n";
         }
         if (!empty($career['institutions'])) {
-            $out .= "Where to study in Kenya: " . implode(', ', array_slice($career['institutions'], 0, 5)) . "\n\n";
+            $out .= "If you meet the entry requirements, you can apply to: " . implode(', ', array_slice($career['institutions'], 0, 5)) . "\n\n";
         }
         if (!empty($career['salary_range'])) {
             $out .= "Typical pay: **{$career['salary_range']}**\n";
@@ -352,13 +352,13 @@ function advisorReply(array $kb, string $question): string
         }
         usort($withPay, fn($a, $b) => $b['v'] <=> $a['v']);
         if (!$withPay) {
-            return "I do not have salary data for the careers linked to **$code**. Open a linked career guide above — each guide includes typical pay in Kenya.";
+            return "I do not have salary data for the careers linked to **$code**. Open a linked career guide above - each guide includes typical pay in Kenya.";
         }
         $lines = [];
         foreach (array_slice($withPay, 0, 8) as $row) {
-            $lines[] = "• **{$row['name']}** — {$row['s']}";
+            $lines[] = "- **{$row['name']}** - {$row['s']}";
         }
-        return "Careers linked to **$code** with the highest typical pay:\n\n" . implode("\n", $lines) . "\n\nPay depends on experience, location and employer. Ask “Tell me about [career]” for the full profile.";
+        return "Careers linked to **$code** with the highest typical pay:\n\n" . implode("\n", $lines) . "\n\nPay depends on experience, location and employer. Ask \"Tell me about [career]\" for the full profile.";
     }
 
     // Demand
@@ -377,7 +377,7 @@ function advisorReply(array $kb, string $question): string
         $shown = $high ? $high : $rows;
         $lines = [];
         foreach (array_slice($shown, 0, 10) as $r) {
-            $lines[] = "• **{$r['name']}** — {$r['d']}";
+            $lines[] = "- **{$r['name']}** - {$r['d']}";
         }
         return "Job demand for careers from **$code**:\n\n" . implode("\n", $lines) . "\n\nDemand shifts over time, so check current vacancies and county needs before you decide.";
     }
@@ -396,11 +396,11 @@ function advisorReply(array $kb, string $question): string
             }
         }
         if (!$institutions) {
-            return "I do not have institution data for these careers yet. Open a linked career guide above — each guide lists where to study in Kenya.";
+            return "I do not have institution data for these careers yet. Open a linked career guide above - each guide lists where you can study in Kenya.";
         }
         $list = array_keys($institutions);
         sort($list, SORT_NATURAL | SORT_FLAG_CASE);
-        return "Careers from **$code** can be studied at institutions such as:\n\n• " . implode("\n• ", array_slice($list, 0, 10)) . "\n\nThese train learners for careers including " . joinList($related, 6) . ". Entry requirements differ by course — ask “Tell me about [career]” for the exact training route.";
+        return "If you meet the entry requirements, you can apply to institutions such as:\n\n- " . implode("\n- ", array_slice($list, 0, 10)) . "\n\nThese train learners for careers including " . joinList($related, 6) . ". Entry requirements differ by course - ask \"Tell me about [career]\" for the exact training route.";
     }
 
     // Required subjects
@@ -411,7 +411,7 @@ function advisorReply(array $kb, string $question): string
             $info = $kb['careerInfo'][mb_strtolower($name)] ?? null;
             if ($info && $info['required_subjects'] && !isset($seen[$info['required_subjects']])) {
                 $seen[$info['required_subjects']] = true;
-                $lines[] = "• **$name** — {$info['required_subjects']}";
+                $lines[] = "- **$name** - {$info['required_subjects']}";
             }
             if (count($lines) >= 8) {
                 break;
@@ -465,7 +465,7 @@ function advisorReply(array $kb, string $question): string
     if (preg_match('/\b(how (do|should) i choose|choose a combination|selection|rules|assess|criteria|guidance|tips)\b/', $q)) {
         $out = "Here is how the toolkit recommends choosing a combination:\n\n";
         foreach (array_slice($kb['selectionRules'], 0, 5) as $r) {
-            $out .= "• **{$r['rule']}** — {$r['explanation']}\n";
+            $out .= "- **{$r['rule']}** - {$r['explanation']}\n";
         }
         $out .= "\nThink about your own " . implode(', ', array_column($kb['assessment'], 'dimension')) . ". Talk to your teacher and parents before you decide.";
         return $out;
@@ -480,18 +480,18 @@ function advisorReply(array $kb, string $question): string
                 $withInfo[] = $info;
             }
         }
-        $out = "With **$code** — $subjectLine — the toolkit links this combination to **$count career paths**. The strongest subject links are **$topSubjects**.\n\n";
+        $out = "With **$code** - $subjectLine - the toolkit links this combination to **$count career paths**. The strongest subject links are **$topSubjects**.\n\n";
         if ($withInfo) {
             $out .= "Careers with full guides here include:\n";
             foreach (array_slice($withInfo, 0, 6) as $info) {
                 $pay = $info['salary_range'] ? ' · ' . $info['salary_range'] : '';
-                $out .= "• **{$info['name']}** — {$info['summary']}$pay\n";
+                $out .= "- **{$info['name']}** - {$info['summary']}$pay\n";
             }
             $out .= "\nOther linked paths: " . joinList(array_slice($careers, 6), 10) . ".\n\n";
         } else {
             $out .= "Linked careers: **" . joinList($careers, 14) . "**.\n\n";
         }
-        $out .= "Ask “Tell me about a career” to name one, or “Which careers pay most?” to compare.";
+        $out .= "Ask \"Tell me about a career\" to name one, or \"Which careers pay most?\" to compare.";
         return $out;
     }
 
@@ -522,25 +522,25 @@ function advisorReply(array $kb, string $question): string
         if ($checked) {
             $verb = $covered === 1 ? 'needs' : 'need';
             $noun = $checked === 1 ? 'career' : 'careers';
-            $out .= "Of $checked $noun with published entry requirements, $covered $verb at least one of your subjects — so this combination keeps many doors open. ";
+            $out .= "Of $checked $noun with published entry requirements, $covered $verb at least one of your subjects - so this combination keeps many doors open. ";
         }
         $out .= "It suits you best if you enjoy these subjects and can picture yourself in one of the linked careers.\n\n";
-        $out .= "Shortlist 2–3 combinations, talk to your teacher and parents, check your school offers them, and read the career guides before deciding. There is no “best” pathway — all careers deserve respect.";
+        $out .= "Shortlist 2-3 combinations, talk to your teacher and parents, check your school offers them, and read the career guides before deciding. There is no \"best\" pathway - all careers deserve respect.";
         return $out;
     }
 
     // Further study
     if (preg_match('/\b(further study|degree|training|qualification)\b/', $q)) {
-        return "Most careers linked to **$code** need further study after senior school — a university degree, college diploma or technical qualification. Your subjects ($subjectLine) prepare you for the relevant courses.\n\nAsk “Where can I study?” for institutions, “Required subjects” for entry requirements, or “Tell me about [career]” for the exact training route.";
+        return "Most careers linked to **$code** need further study after senior school - a university degree, college diploma or technical qualification. Your subjects ($subjectLine) prepare you for the relevant courses.\n\nAsk \"Where can I study?\" for institutions, \"Required subjects\" for entry requirements, or \"Tell me about [career]\" for the exact training route.";
     }
 
     // Next steps
     if (preg_match('/\b(next|steps|now|do next|proceed|plan|apply|prepare)\b/', $q)) {
-        return "Here is a practical plan for **$code**:\n\n1. Talk to your career teacher or parent about this combination.\n2. Confirm your school actually offers it.\n3. Read 2–3 linked career guides — check subjects, skills and pay.\n4. Ask me “Which careers pay most?” and “Where can I study?”\n5. Create your career profile so your teacher can support you.\n6. Print this page from the admin dashboard for your records.\n\nSmall steps now make the choice much clearer.";
+        return "Here is a practical plan for **$code**:\n\n1. Talk to your career teacher or parent about this combination.\n2. Confirm your school actually offers it.\n3. Read 2-3 linked career guides - check subjects, skills and pay.\n4. Ask me \"Which careers pay most?\" and \"Where can I study?\"\n5. Create your career profile so your teacher can support you.\n6. Print this page from the admin dashboard for your records.\n\nSmall steps now make the choice much clearer.";
     }
 
     // Smart default
-    return "For **$code** ($subjectLine): it is a **{$kb['pathway']}** combination under **{$kb['track']}**, linked to **$count career paths** including **" . joinList($careers, 8) . "**.\n\nI have full guides with duties, subjects, training, pay and demand. Ask me:\n• “Tell me about [career]”\n• “What does each subject involve?”\n• “Which careers pay most?”\n• “Where can I study?”\n• “Is it right for me?”";
+    return "For **$code** ($subjectLine): it is a **{$kb['pathway']}** combination under **{$kb['track']}**, linked to **$count career paths** including **\" . joinList($careers, 8) . \"**.\n\nI have full guides with duties, subjects, training, pay and demand. Ask me:\n- \"Tell me about [career]\"\n- \"What does each subject involve?\"\n- \"Which careers pay most?\"\n- \"Where can I study?\"\n- \"Is it right for me?\"";
 }
 
 $intent = strtolower(trim((string)($_POST['intent'] ?? $_GET['intent'] ?? '')));

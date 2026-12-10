@@ -93,6 +93,21 @@ CREATE TABLE admin_users (
   school_id INT NULL
 );
 
+-- One-time password-reset tokens for admin/school accounts. Only the SHA-256
+-- hash of each token is stored; links expire after 60 minutes and single use.
+CREATE TABLE password_resets (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  admin_id INT NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME NULL,
+  ip_hash CHAR(64) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_pwreset_token (token_hash),
+  INDEX idx_pwreset_admin (admin_id, created_at),
+  CONSTRAINT fk_pwreset_user FOREIGN KEY (admin_id) REFERENCES admin_users(admin_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE school_requests (
   request_id INT AUTO_INCREMENT PRIMARY KEY,
   school_name VARCHAR(150) NOT NULL,

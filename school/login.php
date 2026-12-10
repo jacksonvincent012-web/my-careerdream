@@ -132,6 +132,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php if ($err !== ''): ?>
             <p class="err" role="alert"><?= e($err) ?></p>
             <?php endif; ?>
+            <?php if (($_GET['reset'] ?? '') === '1'): ?>
+            <p class="ok" role="status">Password changed. Please sign in with your new password.</p>
+            <?php endif; ?>
 
             <input type="hidden" name="csrf" value="<?= csrfToken() ?>">
 
@@ -148,6 +151,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <p class="auth-links">
+            <a href="../forgot-password.php">Forgot password?</a>
+            <span>&middot;</span>
             <a href="../admin/login.php">Administrator login</a>
             <span>&middot;</span>
             <a href="../create.php">Career form</a>

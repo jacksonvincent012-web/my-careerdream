@@ -1,5 +1,7 @@
 <?php
-// Selected Kenyan universities and colleges for the public schools directory.
+// Selected Kenyan universities and colleges for the public study guide.
+// This is a curated starting list, not a complete directory or a ranking.
+// "fields" is a controlled vocabulary used by the university filter.
 return [
     [
         'name' => 'University of Nairobi',
@@ -8,6 +10,8 @@ return [
         'photo_alt' => 'Kenyan learners working together at a table',
         'description' => 'Kenya\'s oldest university, offering a wide range of programmes in sciences, arts, law, and medicine.',
         'url' => 'https://www.uonbi.ac.ke',
+        'type' => 'Public',
+        'fields' => ['Medicine & Health', 'Engineering & Technology', 'Computing & IT', 'Business & Management', 'Education', 'Arts & Social Sciences', 'Law', 'Agriculture & Environment'],
     ],
     [
         'name' => 'Kenyatta University',
@@ -16,6 +20,8 @@ return [
         'photo_alt' => 'Kenyan graduate wearing a cap and gown',
         'description' => 'A public university with strong programmes in education, health sciences, and technology.',
         'url' => 'https://www.ku.ac.ke',
+        'type' => 'Public',
+        'fields' => ['Medicine & Health', 'Engineering & Technology', 'Computing & IT', 'Business & Management', 'Education', 'Arts & Social Sciences'],
     ],
     [
         'name' => 'Strathmore University',
@@ -24,6 +30,8 @@ return [
         'photo_alt' => 'Kenyan learner smiling outside a school',
         'description' => 'A private university known for business, IT, and law programmes with industry links.',
         'url' => 'https://www.strathmore.edu',
+        'type' => 'Private',
+        'fields' => ['Business & Management', 'Computing & IT', 'Law'],
     ],
     [
         'name' => 'USIU-Africa',
@@ -32,6 +40,8 @@ return [
         'photo_alt' => 'Kenya Scouts standing in formation',
         'description' => 'An international university offering programmes in business, science, technology, and the arts.',
         'url' => 'https://www.usiu.ac.ke',
+        'type' => 'Private',
+        'fields' => ['Business & Management', 'Computing & IT', 'Arts & Social Sciences'],
     ],
     [
         'name' => 'JKUAT',
@@ -40,6 +50,8 @@ return [
         'photo_alt' => 'Kenyan learners walking to school',
         'description' => 'A public university strong in engineering, agriculture, and applied sciences.',
         'url' => 'https://www.jkuat.ac.ke',
+        'type' => 'Public',
+        'fields' => ['Engineering & Technology', 'Computing & IT', 'Agriculture & Environment', 'Business & Management'],
     ],
     [
         'name' => 'Moi University',
@@ -48,6 +60,8 @@ return [
         'photo_alt' => 'Kenyan learners outside a school',
         'description' => 'A public university with programmes in medicine, engineering, education, and the arts.',
         'url' => 'https://www.mu.ac.ke',
+        'type' => 'Public',
+        'fields' => ['Medicine & Health', 'Engineering & Technology', 'Education', 'Arts & Social Sciences'],
     ],
     [
         'name' => 'Technical University of Kenya',
@@ -56,6 +70,18 @@ return [
         'photo_alt' => 'Athletes running on a track in Nairobi, Kenya',
         'description' => 'A technical university focused on engineering, technology, and applied sciences.',
         'url' => 'https://www.tukenya.ac.ke',
+        'type' => 'Public',
+        'fields' => ['Engineering & Technology', 'Computing & IT', 'Business & Management', 'Arts & Social Sciences'],
+    ],
+    [
+        'name' => 'Mount Kenya University (MKU)',
+        'location' => 'Thika, Kiambu County (campuses nationwide)',
+        'photo' => 'images/schools/mount-kenya-university.jpg',
+        'photo_alt' => 'Students learning with laptops in a lecture hall at Mount Kenya University',
+        'description' => 'A chartered private university offering programmes in health sciences, business, education, IT, and law across many campuses.',
+        'url' => 'https://www.mku.ac.ke',
+        'type' => 'Private',
+        'fields' => ['Medicine & Health', 'Business & Management', 'Education', 'Computing & IT', 'Law', 'Arts & Social Sciences'],
     ],
     [
         'name' => 'Kenya Medical Training College',
@@ -64,5 +90,7 @@ return [
         'photo_alt' => 'Kenyan learners working together at a table',
         'description' => 'A college training health professionals in nursing, pharmacy, and clinical medicine.',
         'url' => 'https://www.kmtc.ac.ke',
+        'type' => 'Technical & TVET',
+        'fields' => ['Medicine & Health'],
     ],
 ];

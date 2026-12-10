@@ -164,6 +164,73 @@ function ensureLoginAttemptsTable(PDO $pdo): void
     }
 }
 
+/** Create the password_resets table on installations that predate it. */
+function ensurePasswordResetsTable(PDO $pdo): void
+{
+    try {
+        $pdo->exec(
+            'CREATE TABLE IF NOT EXISTS password_resets (
+                id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                admin_id INT NOT NULL,
+                token_hash CHAR(64) NOT NULL,
+                expires_at DATETIME NOT NULL,
+                used_at DATETIME NULL,
+                ip_hash CHAR(64) NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                INDEX idx_pwreset_token (token_hash),
+                INDEX idx_pwreset_admin (admin_id, created_at),
+                CONSTRAINT fk_pwreset_user FOREIGN KEY (admin_id) REFERENCES admin_users(admin_id) ON DELETE CASCADE
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4'
+        );
+    } catch (Throwable $e) {
+        // Ignore; the reset pages handle a missing table gracefully.
+    }
+}
+
+/** Address shown as the sender of password-reset mail (override with MAIL_FROM). */
+function passwordResetMailFrom(): string
+{
+    $from = trim((string) (getenv('MAIL_FROM') ?: 'support@mycareerdream.co.ke'));
+    $from = str_replace(["\r", "\n"], '', $from);
+    return filter_var($from, FILTER_VALIDATE_EMAIL) ? $from : 'support@mycareerdream.co.ke';
+}
+
+/**
+ * Email a password-reset link to an admin/school account. When outgoing mail
+ * is not configured on this server (the local demo), the link is also written
+ * to storage/password-reset-links.log, which the web server refuses to serve
+ * (.htaccess blocks /storage and *.log), so only the server owner can read it.
+ */
+function sendPasswordResetEmail(array $account, string $url): bool
+{
+    $to = (string) ($account['email'] ?? '');
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
+    $name = trim((string) ($account['name'] ?? ''));
+    $from = passwordResetMailFrom();
+    $subject = 'Reset your My Career Dream password';
+    $body = "Hello" . ($name !== '' ? " $name" : '') . ",\n\n"
+        . "We received a request to reset the password for your My Career Dream account ($to).\n\n"
+        . "Open this link within 60 minutes to choose a new password:\n$url\n\n"
+        . "This link can be used once. If you did not ask for this, ignore this email - your password will not change.\n\n"
+        . "My Career Dream\nsupport@mycareerdream.co.ke\n";
+    $headers = "From: My Career Dream <$from>\r\n"
+        . "Reply-To: $from\r\n"
+        . "Content-Type: text/plain; charset=UTF-8\r\n"
+        . "X-Mailer: My Career Dream";
+    $sent = @mail($to, $subject, $body, $headers);
+    if (!$sent) {
+        $log = __DIR__ . '/storage/password-reset-links.log';
+        @file_put_contents(
+            $log,
+            date('Y-m-d H:i:s') . ' | ' . $to . ' | ' . $url . "\n",
+            FILE_APPEND | LOCK_EX
+        );
+    }
+    return (bool) $sent;
+}
+
 function makeSlug($name, $pdo){
   $base = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $name), '-'));
   do {

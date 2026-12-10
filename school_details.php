@@ -30,7 +30,7 @@ return [
         'related' => ['scientist', 'teacher', 'lawyer', 'data-analyst'],
     ],
     'business' => [
-        'name' => 'Chandaria School of Business',
+        'name' => 'School of Business',
         'tag' => 'Business & Administration',
         'photo' => 'images/pexels-nairobi-35839372.jpg',
         'photo_alt' => 'Kenyan learners working together at a table',

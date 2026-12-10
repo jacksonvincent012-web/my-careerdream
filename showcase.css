@@ -179,3 +179,299 @@ body {
     height: 18px;
     flex-shrink: 0;
 }
+
+/* Secondary schools by county directory */
+.school-dir {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.school-dir-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid #e3e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    text-decoration: none;
+    color: #12233f;
+    transition: border-color .15s ease, background .15s ease;
+}
+
+.school-dir-item:hover,
+.school-dir-item:focus {
+    border-color: #1f4fa0;
+    background: #f5f9ff;
+}
+
+.school-dir-name {
+    font-weight: 600;
+    font-size: .95rem;
+    line-height: 1.3;
+}
+
+.school-dir-meta {
+    font-size: .8rem;
+    color: #5b6b82;
+}
+
+.school-dir-open {
+    font-size: .75rem;
+    font-weight: 600;
+    color: #1f4fa0;
+}
+
+/* Readable controls inside the white schools section */
+#secondary-schools .guide-search input,
+#secondary-schools .guide-search select {
+    background: #ffffff;
+    color: #12233f;
+    border-color: #cbd5e1;
+}
+
+#secondary-schools .guide-search select option {
+    color: #12233f;
+    background: #ffffff;
+}
+
+#secondary-schools .guide-search input::placeholder {
+    color: #64748b;
+}
+
+#secondary-schools .school-search select {
+    flex: 1 1 190px;
+}
+
+#secondary-schools .school-search button {
+    flex: 0 0 auto;
+}
+
+/* Two clear actions on each school entry */
+.school-dir-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.school-dir-actions a {
+    font-size: .75rem;
+    font-weight: 600;
+    color: #1f4fa0;
+    text-decoration: none;
+}
+
+.school-dir-actions a:hover,
+.school-dir-actions a:focus {
+    text-decoration: underline;
+}
+
+/* University study-area and type filters */
+.uni-how {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border-left: 4px solid #1f4fa0;
+    border-radius: 8px;
+    background: #f5f9ff;
+    color: #12233f;
+    font-size: .92rem;
+    line-height: 1.55;
+}
+
+.uni-count {
+    align-self: center;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #12233f;
+    white-space: nowrap;
+}
+
+#universities .guide-search select {
+    background: #ffffff;
+    color: #12233f;
+    border-color: #cbd5e1;
+}
+
+#universities .guide-search select option {
+    color: #12233f;
+    background: #ffffff;
+}
+
+
+/* Study pathway tabs */
+.guide-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 20px;
+}
+
+.guide-tab {
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid #c7d2fe;
+    background: #ffffff;
+    color: #1e2e8a;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+}
+
+.guide-tab:hover {
+    background: #eef2ff;
+}
+
+.guide-tab.active {
+    background: #1e2e8a;
+    color: #ffffff;
+}
+
+.guide-tab-panel {
+    display: block;
+}
+
+.guide-tab-panel[hidden] {
+    display: none;
+}
+
+#tab-universities,
+#tab-colleges,
+#tab-schools {
+    margin-top: 0;
+}
+
+#tab-schools {
+    margin-top: 20px;
+}
+
+.uni-card-img-fallback {
+    height: 220px;
+    background: #1e2e8a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.uni-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.uni-card-actions a {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1f4fa0;
+}
+
+.uni-card-actions a:hover,
+.uni-card-actions a:focus {
+    text-decoration: underline;
+}
+
+#tab-colleges .showcase-grid,
+#tab-universities .showcase-grid {
+    margin-top: 0;
+}
+
+.college-reference {
+    margin-top: 22px;
+    background: #f5f9ff;
+    border: 1px solid #e3e8f0;
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+
+.college-reference summary {
+    font-weight: 700;
+    color: #12233f;
+    cursor: pointer;
+}
+
+.college-reference ul {
+    columns: 2;
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.college-reference li {
+    margin: 0 0 6px;
+    color: #5b6b82;
+    font-size: 0.88rem;
+}
+
+#tab-universities .uni-filters,
+#tab-universities .guide-search {
+    margin-top: 0;
+}
+
+@media (max-width: 720px) {
+    #tab-universities .guide-search,
+    .uni-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .guide-tab {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}
+
+
+/* Institution detail page */
+.course-list {
+    margin: 18px 0 0;
+    padding-left: 22px;
+    color: #12233f;
+}
+
+.course-list li {
+    margin: 0 0 10px;
+    line-height: 1.7;
+}
+
+
+/* School crest badge for institution cards */
+.uni-crest {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--crest-bg, #1e2e8a);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    box-shadow: 0 10px 24px rgba(22, 38, 79, 0.28);
+}
+
+.uni-crest span {
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+}
+
+.uni-card .showcase-card-body {
+    text-align: center;
+}
+
+.uni-card .showcase-card-body .showcase-desc {
+    text-align: left;
+}
+
+.uni-card .showcase-card-body .guide-cta {
+    justify-content: center;
+}

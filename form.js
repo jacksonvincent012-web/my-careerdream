@@ -1,7 +1,10 @@
 const $ = (s) => document.querySelector(s);
-$("select[name=school_id]").addEventListener("change", (e) => {
-	$("#otherSchool").hidden = e.target.value !== "other";
-});
+const schoolPicker = $("#createSchool");
+if (schoolPicker) {
+	schoolPicker.addEventListener("change", (e) => {
+		$("#otherSchool").hidden = e.target.value !== "__other";
+	});
+}
 $("#career").addEventListener("change", (e) => {
 	$("#otherCareer").hidden = e.target.value !== "__other";
 });

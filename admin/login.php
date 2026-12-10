@@ -82,10 +82,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form class="wrap" method="post" style="max-width:420px">
         <div class="card">
             <?php if ($err) echo '<p class="err" role="alert">' . e($err) . '</p>'; ?>
+            <?php if (($_GET['reset'] ?? '') === '1') echo '<p class="ok" role="status">Password changed. Please sign in with your new password.</p>'; ?>
             <input type="hidden" name="csrf" value="<?= csrfToken() ?>">
             <label>Email<input type="email" name="email" value="<?= e($email) ?>" autocomplete="username" required autofocus></label>
             <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
             <button class="btn" type="submit">LOGIN</button>
+            <p style="text-align:center; margin:14px 0 0; font-size:.9rem;">
+                <a href="../forgot-password.php" style="color: var(--primary); font-weight:700; text-decoration:none;">Forgot your password?</a>
+            </p>
         </div>
     </form>
 </body>

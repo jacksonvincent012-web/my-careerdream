@@ -52,11 +52,11 @@ trackVisit();
         <section id="learner" class="guide-section">
             <h2>For learners (step by step)</h2>
             <h3 class="tk-sub">1. Create your career profile</h3>
-            <p>Go to <a href="create.php">Get Started</a>. Enter your name, grade, school, subjects and the career you dream about. Click <strong>Save</strong>.</p>
+            <p>Go to <a href="create.php">Get Started</a>. Enter your name, grade, and your county, sub-county and school, then the subjects and career you dream about. Click <strong>Save</strong>.</p>
             <h3 class="tk-sub">2. Get your career card</h3>
             <p>After saving, your profile page shows a digital card with your name, career, and a QR code. Click <strong>Download card</strong> or <strong>Share on WhatsApp</strong>.</p>
             <h3 class="tk-sub">3. Read career guides</h3>
-            <p>Open <a href="careers.php">Career Guides</a>. Click any career to read what the work involves, subjects needed, where to study in Kenya and typical pay.</p>
+            <p>Open <a href="careers.php">Career Guides</a>. Click any career to read what the work involves, subjects needed, the institutions you can apply to if you meet the entry requirements, and typical pay. See <a href="schools.php">study pathways</a> for the full list of institutions, colleges and schools.</p>
             <h3 class="tk-sub">4. Choose subject combinations</h3>
             <p>Open <a href="subject-combinations.php">Subject Combinations</a>. Pick a pathway (STEM, Social Sciences or Arts &amp; Sports Science) and browse combinations. Click a combination to see its careers and ask the advisor.</p>
             <h3 class="tk-sub">5. Ask the career advisor</h3>
@@ -65,6 +65,38 @@ trackVisit();
             <p>Open the <a href="quest.php">Career Escape Room</a>. Solve three career puzzles, collect the key digits and unlock the exit. Your discoveries also feed the advisor.</p>
             <h3 class="tk-sub">7. Use your phone</h3>
             <p>Open <a href="mobile.php">Mobile page</a> for a QR code that opens the site on your phone.</p>
+        </section>
+
+        <section id="find-school" class="guide-section">
+            <h2>Finding your school</h2>
+            <p>On the <a href="schools.php">Schools page</a>, scroll to <strong>Secondary schools by county</strong>.</p>
+            <ol class="guide-steps-list">
+                <li>Choose your <strong>county</strong> from the first list. Counties are grouped by region.</li>
+                <li>Choose your <strong>sub-county</strong> from the second list.</li>
+                <li>Type part of your school's name to filter the list, or scroll through all the schools in that sub-county.</li>
+                <li>Select your school and press <strong>Enter</strong> (or click <strong>OPEN SCHOOL</strong>) to open its verified official website where available, otherwise its map pin.</li>
+                <li>Use the <strong>Official website</strong> link on a card when shown. If a card shows <strong>Find info</strong> instead, that link searches for the school's own website or contact page.</li>
+            </ol>
+            <p>Every secondary school in Kenya is listed under its county and sub-county — no school is featured or
+                ranked. The lists come from the Ministry of Education school records. Each school has a
+                <strong>Location</strong> link (a map pin made from its recorded position). A direct
+                <strong>Official website</strong> link is added only for schools whose website we have checked and
+                verified; all others keep a clearly labelled <strong>Find info</strong> search link — we never guess
+                or invent an official school website.
+                If your school is missing, choose
+                <strong>My school is not listed</strong> on the <a href="create.php">profile form</a> and type its name.</p>
+        </section>
+
+        <section id="institutions" class="guide-section">
+            <h2>Institutions, colleges and universities</h2>
+            <p>The <a href="schools.php">Schools page</a> includes a <strong>Study pathways</strong> section with three
+                tabs. Use it to explore further study options:</p>
+            <ul class="guide-list">
+                <li><strong>Universities</strong> — all institutions are listed with their study areas, type and how to get in. Use the filters (study area, institution type, search) to narrow the list. Click a card to open that institution's <strong>course list</strong>.</li>
+                <li><strong>Colleges</strong> — a short list of verified institutions in higher-learning colleges and technical institutes, plus a reference list of more names mentioned in educational listings.</li>
+                <li><strong>Schools</strong> — the full directory of secondary schools is under <strong>Secondary schools by county</strong> below.</li>
+            </ul>
+            <p>Each university card keeps its <strong>Official website</strong> and <strong>Find info</strong> links, and each institution page lists courses where they could be verified from the official site.</p>
         </section>
 
         <section id="teacher" class="guide-section">
@@ -120,6 +152,8 @@ trackVisit();
                 <p>Yes. A parent, guardian or school can ask us to correct or delete a learner's data at any time.
                     Email <a href="mailto:support@mycareerdream.co.ke">support@mycareerdream.co.ke</a> or call
                     <a href="tel:+254726542434">0726542434</a>.</p>
+                <h4>I forgot my admin or school password. How do I reset it?</h4>
+                <p>On the <a href="admin/login.php">admin login</a> or <a href="school/login.php">school login</a> page, click <strong>Forgot password?</strong> and enter the email address of your account. You will receive a secure reset link (valid for 60 minutes, usable once) &mdash; open it, choose a new password of at least 10 characters with at least one letter and one number, then sign in with the new password. If no email arrives on this local server (outgoing email may not be configured yet), ask the site administrator to retrieve the reset link from the server. Learner profiles do not have passwords &mdash; learners should ask their school or teacher for help; an administrator can also reset a school account from the admin panel under <strong>Schools</strong>.</p>
                 <h4>Who do I contact for help?</h4>
                 <p>Call <a href="tel:+254726542434">0726542434</a> or email <a href="mailto:support@mycareerdream.co.ke">support@mycareerdream.co.ke</a>.</p>
             </div>
